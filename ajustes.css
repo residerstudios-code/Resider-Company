@@ -8,3 +8,5 @@ html body .sizes button.sz.esgotado{opacity:.4!important}
 /* contorno azul de foco: só para quem navega pelo teclado (Tab) */
 html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.teclado) body :is(a,button,input,select,summary):focus-visible{outline:0!important}
 html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(20,20,40,.1)!important}
+/* tamanhos menores no celular (no computador já são compactos) */
+@media(max-width:860px){html body .sizes button.sz,html body .hero .sizes button.sz{height:34px!important;min-height:0!important;min-width:0!important;max-width:52px!important;font-size:12px!important}}
