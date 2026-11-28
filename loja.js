@@ -61,3 +61,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(q&&im&&im.dataset.nome)q.setAttribute('aria-label','Escolher cor e tamanho: '+im.dataset.nome);
   });
 });
+
+// o contorno de foco aparece quando a pessoa usa o teclado
+addEventListener('keydown',function(e){if(e.key==='Tab')document.documentElement.classList.add('teclado')},true);
+addEventListener('pointerdown',function(){document.documentElement.classList.remove('teclado')},true);
