@@ -130,7 +130,9 @@ function formulario(o, tipos) {
 
 addEventListener('rc-pago', () => { if (tela && !tela.hidden) carrega(); });
 
-/* acessos: janela da conta, sacola, rodapé e endereço /#pedidos */
+$('#ordBtn')?.addEventListener('click', abre);
+
+/* acessos: topo, janela da conta, sacola, rodapé e endereço /#pedidos */
 const naConta = botao('pill abtn mp-abrir', 'Meus pedidos', abre);
 $('#acList').after(naConta);
 const naSacola = botao('mp-link mp-abrir', 'Meus pedidos', abre);
