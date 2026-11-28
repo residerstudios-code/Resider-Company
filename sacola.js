@@ -86,57 +86,6 @@ if (L.vendasAtivas) {
   wrap.append(input); $('.dfoot').prepend(wrap);
 }
 
-/* ---------- pedidos na conta ---------- */
-const KIND = {cancelamento:'Cancelamento', troca:'Troca', devolucao:'Devolução'};
-const REQ = {aberto:'em análise', aprovado:'aprovado', recusado:'recusado', concluido:'concluído'};
-let loading = 0;
-async function renderOrders() {
-  let box = $('#acOrders');
-  if (!box) { box = el('div'); box.id = 'acOrders'; $('#acList').after(box); }
-  const mine = ++loading;
-  box.replaceChildren(el('p', 'frete', 'Carregando pedidos…'));
-  let orders, reqs;
-  try {
-    [orders, reqs] = await Promise.all([
-      rest('orders?select=id,status,total_cents,created_at,tracking_code,carrier,order_items(product_name,color,size,quantity)&order=created_at.desc&limit=20'),
-      rest('order_requests?select=order_id,kind,status,admin_reply&order=created_at.desc&limit=100')]);
-  } catch {
-    if (mine !== loading) return;
-    const again = el('button', 'alink', 'Tentar de novo'); again.type = 'button'; again.onclick = renderOrders;
-    box.replaceChildren(el('p', 'frete', 'Não foi possível carregar os pedidos.'), again); return;
-  }
-  if (mine !== loading) return;
-  box.replaceChildren();
-  const last = $('#acList').lastElementChild;   // a lista completa substitui o resumo
-  if (orders?.length && last?.previousElementSibling?.textContent === 'Pedidos') { last.previousElementSibling.remove(); last.remove(); }
-  if (orders?.length) box.append(el('h3', null, 'Meus pedidos'));
-  (orders || []).forEach(o => {
-    const d = el('details', 'ped');
-    d.append(el('summary', null, `Nº ${o.id} · ${brl(o.total_cents / 100)} · ${STATUS[o.status] || o.status}`));
-    d.append(el('p', null, new Date(o.created_at).toLocaleDateString('pt-BR')));
-    (o.order_items || []).forEach(i => d.append(el('p', null, `${i.quantity}× ${i.product_name} ${i.color} ${i.size}`)));
-    if (o.tracking_code) d.append(el('p', null, `Rastreio${o.carrier ? ' (' + o.carrier + ')' : ''}: ${o.tracking_code}`));
-    const sent = (reqs || []).filter(r => r.order_id === o.id);
-    sent.forEach(r => d.append(el('p', null, `${KIND[r.kind]} ${REQ[r.status]}${r.admin_reply ? ': ' + r.admin_reply : ''}`)));
-    const kinds = ({aguardando_pagamento:['cancelamento'], pago:['cancelamento'], enviado:['troca','devolucao'], entregue:['troca','devolucao']}[o.status] || []).filter(k => !sent.some(r => r.kind === k && r.status === 'aberto'));
-    if (kinds.length) {
-      const f = el('form'), sel = el('select'), txt = el('textarea'), btn = el('button', 'alink', 'Enviar pedido de análise');
-      kinds.forEach(k => sel.add(new Option(KIND[k], k))); sel.setAttribute('aria-label', 'Tipo de solicitação');
-      txt.required = true; txt.minLength = 5; txt.maxLength = 1000; txt.placeholder = 'Conte o motivo'; txt.setAttribute('aria-label', 'Motivo');
-      f.append(sel, txt, btn);
-      f.onsubmit = async e => {
-        e.preventDefault(); if (btn.disabled) return; btn.disabled = true;
-        try { await rest('order_requests', {method:'POST', body:{order_id: o.id, kind: sel.value, reason: txt.value.trim()}}); toast('Solicitação enviada'); renderOrders(); }
-        catch { toast('Não foi possível enviar. Tente de novo.'); btn.disabled = false; }
-      };
-      d.append(f);
-    }
-    box.append(d);
-  });
-}
-const account = openAccount;
-openAccount = async function () { await account(); if (authUser && $('#auth').classList.contains('on')) renderOrders(); };
-
 /* volta do Mercado Pago: a confirmação de verdade vem do servidor, não deste endereço */
 const back = new URLSearchParams(location.search).get('payment');
 restore();

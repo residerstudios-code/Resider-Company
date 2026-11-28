@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var L=window.LOJA;
   var linhas=[['Responsável',L.nomeLegal],['CNPJ/CPF',L.documento],['Endereço',L.endereco],['E-mail',L.email],['WhatsApp',L.whatsapp]];
   var txt=linhas.filter(function(l){return l[1]}).map(function(l){return l[0]+': '+l[1]}).join('\n');
-  document.querySelectorAll('[data-loja="id"]').forEach(function(el){el.textContent=txt||'Loja em preparação. Vendas ainda não abertas.'});
+  document.querySelectorAll('[data-loja="id"]').forEach(function(el){el.textContent=txt||'Dados da loja indisponíveis.'});
 });
 
 // aviso de cookies, teclado e textos alternativos (só na página da loja)

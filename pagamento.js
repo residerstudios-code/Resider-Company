@@ -117,10 +117,13 @@
       stopCountdown(); overlay.querySelector(".rcpix-countdown").style.display = "none";
       setStatus("Pagamento confirmado! Seu pedido foi aprovado.");
       qr.hidden = true; code.hidden = true; copy.hidden = true; retry.hidden = true;
-      if (Array.isArray(bag)) bag = [];
-      try { localStorage.removeItem("rc_bag"); } catch {}
-      if (typeof renderBag === "function") renderBag();
-      pending = null;
+      if (pending && String(pending.id) === String(currentOrderId)) {   // só esvazia a sacola do pedido recém-feito
+        if (Array.isArray(bag)) bag = [];
+        try { localStorage.removeItem("rc_bag"); } catch {}
+        if (typeof renderBag === "function") renderBag();
+        pending = null;
+      }
+      dispatchEvent(new Event("rc-pago"));
       if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       if (typeof toast === "function") toast("Pix confirmado! Seu pedido está pago.");
     } else if (["rejected", "cancelled"].includes(status)) {
@@ -162,6 +165,7 @@
   async function pollStatus(orderId) {
     try {
       const data = await callPayment(orderId, "status");
+      if (orderId !== currentOrderId) return;
       showPayment(data);
       if (data.status === "approved" || ["rejected", "cancelled"].includes(data.status)) {
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
@@ -194,6 +198,8 @@
       retry.hidden = false;
     }
   }
+
+  window.rcPagar = startPayment;
 
   const runCheckout = async (event) => {
     const button = event.target.closest("#rvOk");
