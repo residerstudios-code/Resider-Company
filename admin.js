@@ -121,7 +121,7 @@ const orderTable = a => table(['Pedido','Data','Cliente','Total','Status',''], a
 
 const VIEWS = {
   Resumo: async () => {
-    const [os, vs, rq, re] = await Promise.all([orders(), list('product_variants?select=stock,available'), list('order_requests?select=id&status=eq.aberto'), list('order_requests?select=id&kind=eq.cancelamento&status=eq.aprovado&refund_cents=gt.0')]);
+    const [os, vs, rq, re] = await Promise.all([orders(), list('product_variants?select=stock,available'), list('order_requests?select=id&status=eq.aberto'), list('order_requests?select=id&kind=in.(cancelamento,devolucao)&status=eq.aprovado&refund_cents=gt.0')]);
     const paid = os.filter(o => PAID.includes(o.status)), today = key(Date.now());
     const week = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); return [d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}), sum(paid.filter(o => key(sale(o)) === key(d)))]; });
     const prod = {}, cli = {};
@@ -166,7 +166,7 @@ const VIEWS = {
   Entregas: async () => { const os = await orders(); return card('Para enviar', orderTable(os.filter(o => o.status === 'pago'))) + card('A caminho', orderTable(os.filter(o => o.status === 'enviado'))); },
   Devoluções: async () => {
     const rs = await list('order_requests?select=*&order=created_at.desc&limit=300');
-    return '<p class="mut">Cancelamentos, trocas e devoluções. O reembolso do dinheiro é feito no Mercado Pago; aqui você registra a decisão.</p>' + (rs.length ? rs.map(r => `<form class="card" data-request="${r.id}"><h2>#${r.order_id} · ${esc(r.kind)} ${tag(r.status)}</h2><p>${esc(r.reason)}</p><p class="mut">${day(r.created_at)}</p><div class="row"><label>Situação<select name="status">${['aberto','aprovado','recusado','concluido'].map(s => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${NAMES[s]}</option>`).join('')}</select></label><label>Valor reembolsado (R$)<input name="refund" inputmode="decimal" value="${r.refund_cents == null ? '' : dec(r.refund_cents)}"></label></div><label>Resposta ao cliente<textarea name="reply" maxlength="1000">${esc(r.admin_reply)}</textarea></label><button>Salvar</button> <button type="button" class="sec" data-order="${r.order_id}">Ver pedido</button></form>`).join('') : card('Solicitações', '<p class="mut">Nenhuma solicitação.</p>'));
+    return '<p class="mut">Cancelamentos, trocas e devoluções. Cancelamento antes do envio é reembolsado sozinho. Na devolução, use o botão de reembolso somente depois de receber a peça de volta.</p>' + (rs.length ? rs.map(r => `<form class="card" data-request="${r.id}"><h2>#${r.order_id} · ${esc(r.kind)} ${tag(r.status)}</h2><p>${esc(r.reason)}</p><p class="mut">${day(r.created_at)}</p><div class="row"><label>Situação<select name="status">${['aberto','aprovado','recusado','concluido'].map(s => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${NAMES[s]}</option>`).join('')}</select></label><label>Valor reembolsado (R$)<input name="refund" inputmode="decimal" value="${r.refund_cents == null ? '' : dec(r.refund_cents)}"></label></div><label>Resposta ao cliente<textarea name="reply" maxlength="1000">${esc(r.admin_reply)}</textarea></label><button>Salvar</button> ${r.kind !== 'troca' && ['aberto','aprovado'].includes(r.status) ? `<button type="button" data-refund="${r.id}">Reembolsar pelo Mercado Pago</button> ` : ''}<button type="button" class="sec" data-order="${r.order_id}">Ver pedido</button></form>`).join('') : card('Solicitações', '<p class="mut">Nenhuma solicitação.</p>'));
   },
   Configurações: async () => card('Situação da loja', table(['Item','Estado'], [['Cadastro de clientes', L.contasAtivas ? 'Ligado' : 'Desligado'], ['Vendas', L.vendasAtivas ? 'Abertas' : 'Fechadas'], ['E-mail de atendimento', esc(L.email || '—')]])) + '<p class="mut">Abrir cadastro e vendas depende também do banco, do e-mail e do Mercado Pago. Chaves secretas ficam só nos Secrets do Supabase.</p><div><button id="out2">Sair do painel</button></div>'
 };
@@ -227,6 +227,14 @@ function wire() {
     if (refund !== null && !(refund >= 0)) throw new Error('Valor inválido.');
     await write('order_requests?id=eq.' + el.dataset.request, 'PATCH', {status: f.status, refund_cents: refund, admin_reply: f.reply}); say('Solicitação salva.'); await show(current);
   }));
+  document.querySelectorAll('[data-refund]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
+    const typed = b.closest('form').querySelector('[name=refund]').value.trim();
+    const amount = typed ? cents(typed) : null;
+    if (typed && !(amount > 0)) throw new Error('Valor inválido.');
+    if (!confirm(`Enviar o reembolso ${amount ? 'de ' + money(amount) : 'no valor registrado (ou o total do pedido)'} pelo Mercado Pago? Isso não pode ser desfeito.`)) return;
+    const out = await call('/functions/v1/refund-order', {method:'POST', body:{request_id: Number(b.dataset.refund), ...(amount ? {amount_cents: amount} : {})}});
+    await show(current); say(out.status === 'refunded' ? 'Reembolso feito.' : 'Reembolso em processamento no Mercado Pago.');
+  })));
   document.querySelectorAll('[data-stock-mode]').forEach(sel => sel.addEventListener('change', () => {
     const qty = $(`[data-stock-qty="${sel.dataset.stockMode}"]`);
     const status = $(`[data-stock-status="${sel.dataset.stockMode}"]`);

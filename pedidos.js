@@ -39,8 +39,8 @@ async function carrega() {
   lista.replaceChildren(el('p', 'mp-vazio', 'Carregando pedidos…'));
   try {
     const dados = await Promise.all([
-      rest('orders?select=id,status,total_cents,shipping_cents,discount_cents,created_at,paid_at,tracking_code,carrier,order_items(product_name,color,size,quantity,unit_price_cents)&order=created_at.desc&limit=50'),
-      rest('order_requests?select=order_id,kind,status,admin_reply,refund_cents,created_at&order=created_at.desc&limit=200')]);
+      rest('orders?select=id,status,total_cents,shipping_cents,discount_cents,created_at,paid_at,tracking_code,carrier,received_at,order_items(product_name,color,size,quantity,unit_price_cents)&order=created_at.desc&limit=50'),
+      rest('order_requests?select=order_id,kind,status,reason,admin_reply,refund_cents,created_at&order=created_at.desc&limit=200')]);
     if (minha !== vez) return;
     pedidos = dados[0] || []; pedidosReq = dados[1] || [];
     desenha();
@@ -79,12 +79,22 @@ function item(i) {
   return d;
 }
 
+/* reembolso automático: o servidor confere o pedido e chama o Mercado Pago */
+async function reembolsa(id) {
+  try {
+    const r = await fetch(window.LOJA.supabaseUrl + '/functions/v1/refund-order', {method: 'POST', headers: {apikey: window.LOJA.supabaseKey, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify({order_id: id})});
+    const d = await r.json().catch(() => ({}));
+    return r.ok && d.status === 'refunded';
+  } catch { return false; }
+}
+
 /* cancelamento direto: só antes do envio (o banco também recusa depois) */
 async function cancela(o, b) {
   if (b.disabled) return; b.disabled = true; b.textContent = 'Cancelando…';
   try {
     const r = await rest('rpc/cancel_my_order', {method: 'POST', body: {p_order: o.id}});
-    toast(r === 'reembolso' ? 'Pedido cancelado. Reembolso registrado.' : 'Pedido cancelado');
+    if (r !== 'reembolso') toast('Pedido cancelado');
+    else { b.textContent = 'Fazendo o reembolso…'; toast(await reembolsa(o.id) ? 'Pedido cancelado e reembolso feito' : 'Pedido cancelado. O reembolso ficou pendente.'); }
   } catch { toast('Não foi possível cancelar. Confira o status do pedido.'); }
   carrega();
 }
@@ -117,10 +127,11 @@ function cartao(o) {
   const enviados = pedidosReq.filter(r => r.order_id === o.id);
   if (enviados.length) c.append(bloco(...enviados.map(r => {
     const s = el('div', 'mp-sol');
-    const reembolso = r.kind === 'cancelamento' && r.refund_cents != null && r.status !== 'recusado';
-    const titulo = reembolso ? (r.status === 'concluido' ? 'Reembolso concluído' : 'Reembolso aguardando a loja') : `${KIND[r.kind]}: ${REQ[r.status] || r.status}`;
+    const reembolso = r.kind !== 'troca' && r.refund_cents != null && r.status !== 'recusado';
+    const titulo = reembolso ? (r.status === 'concluido' ? 'Reembolso concluído' : 'Reembolso pendente') : `${KIND[r.kind]}: ${REQ[r.status] || r.status}`;
     s.append(el('b', null, titulo), el('p', 'mp-fraco', 'Registrado em ' + dia(r.created_at)));
     if (r.refund_cents != null && r.status !== 'recusado') s.append(el('p', null, 'Valor do reembolso: ' + money(r.refund_cents)));
+    if (r.kind !== 'cancelamento' && r.reason) s.append(el('p', null, 'Motivo: ' + r.reason));
     if (r.admin_reply) s.append(el('p', null, 'Resposta da loja: ' + r.admin_reply));
     return s;
   })));
@@ -132,30 +143,65 @@ function cartao(o) {
     else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
   }
   if (['aguardando_pagamento', 'pago'].includes(o.status)) acoes.push(botao('mp-btn sec perigo', 'Cancelar pedido', e => cancela(o, e.currentTarget)));
+  if (o.status === 'cancelado' && o.paid_at && enviados.some(r => r.kind === 'cancelamento' && r.status === 'aprovado' && r.refund_cents > 0)) {
+    acoes.push(botao('mp-btn', 'Receber o reembolso agora', async e => {
+      const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'Fazendo o reembolso…';
+      toast(await reembolsa(o.id) ? 'Reembolso feito' : 'Ainda não foi possível. Fale com a loja.'); carrega();
+    }));
+  }
   if (o.status === 'enviado') acoes.push(el('p', 'mp-fraco', 'Pedido enviado: não é mais possível cancelar.'));
-  if (o.status === 'entregue') {
-    const tipos = ['troca', 'devolucao'].filter(k => !enviados.some(r => r.kind === k && r.status === 'aberto'));
-    if (tipos.length) acoes.push(formulario(o, tipos));
+  if (o.status === 'enviado' || (o.status === 'entregue' && !o.received_at)) {
+    acoes.push(botao('mp-btn', 'Confirmar que recebi', e => recebi(o, e.currentTarget)),
+      el('p', 'mp-fraco', 'Ao confirmar, começa o prazo de 7 dias para pedir reembolso ou troca.'));
+  } else if (o.status === 'entregue') {
+    const limite = new Date(new Date(o.received_at).getTime() + PRAZO_DEVOLUCAO);
+    acoes.push(el('p', 'mp-fraco', 'Recebimento confirmado em ' + dia(o.received_at) + '.'));
+    if (!enviados.some(r => r.kind !== 'cancelamento' && r.status !== 'recusado')) {
+      if (Date.now() <= limite) acoes.push(formulario(o, limite));
+      else {
+        const ajuda = el('a', 'mp-link', 'Produto com defeito? Veja como falar com a loja'); ajuda.href = '/trocas.html';
+        acoes.push(el('p', 'mp-fraco', 'O prazo de 7 dias para pedir reembolso terminou em ' + hora(limite) + '.'), ajuda);
+      }
+    }
   }
   if (acoes.length) c.append(bloco(...acoes));
   return c;
 }
 
-function formulario(o, tipos) {
-  const d = el('details'), f = el('form'), sel = el('select'), txt = el('textarea'), b = el('button', 'mp-btn', 'Enviar solicitação');
-  d.append(el('summary', null, 'Trocar ou devolver'));
-  tipos.forEach(k => sel.add(new Option(KIND[k], k)));
-  sel.setAttribute('aria-label', 'Tipo de solicitação');
-  txt.required = true; txt.minLength = 5; txt.maxLength = 1000; txt.placeholder = 'Conte o motivo'; txt.setAttribute('aria-label', 'Motivo');
-  f.append(sel, txt, b, el('p', 'mp-fraco', 'A loja analisa e responde aqui. Enviar a solicitação não faz o estorno na hora.'));
+const PRAZO_DEVOLUCAO = 7 * 864e5;   // contado da confirmação de recebimento (o banco confere de novo)
+const MOTIVOS = ['Desisti da compra', 'Tamanho não serviu', 'Produto com defeito', 'Chegou danificado', 'Recebi item, cor ou tamanho errado', 'Diferente do anunciado', 'Outro motivo'];
+const hora = d => new Date(d).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+
+function formulario(o, limite) {
+  const d = el('details'), f = el('form'), tipo = el('select'), motivo = el('select'), txt = el('textarea'), b = el('button', 'mp-btn', 'Enviar pedido');
+  d.append(el('summary', null, 'Pedir reembolso ou troca'), el('p', 'mp-fraco', 'Disponível até ' + hora(limite) + '.'));
+  tipo.add(new Option('Devolver e receber reembolso', 'devolucao'));
+  tipo.add(new Option('Trocar a peça', 'troca'));
+  tipo.setAttribute('aria-label', 'O que você quer fazer');
+  const vazio = new Option('Escolha o motivo', ''); vazio.disabled = true; vazio.selected = true; motivo.add(vazio);
+  MOTIVOS.forEach(m => motivo.add(new Option(m, m)));
+  motivo.required = true; motivo.setAttribute('aria-label', 'Motivo');
+  txt.maxLength = 900; txt.placeholder = 'Detalhes (opcional)'; txt.setAttribute('aria-label', 'Detalhes');
+  motivo.onchange = () => { const outro = motivo.value === 'Outro motivo'; txt.required = outro; txt.minLength = outro ? 5 : 0; txt.placeholder = outro ? 'Explique o motivo' : 'Detalhes (opcional)'; };
+  f.append(tipo, motivo, txt, b, el('p', 'mp-fraco', 'A loja envia as instruções de devolução. O reembolso é feito depois que a loja aprovar.'));
   f.onsubmit = async e => {
     e.preventDefault(); if (b.disabled) return; b.disabled = true;
-    try { await rest('order_requests', {method:'POST', body:{order_id: o.id, kind: sel.value, reason: txt.value.trim()}}); toast('Solicitação enviada'); carrega(); }
-    catch { toast('Não foi possível enviar. Tente de novo.'); b.disabled = false; }
+    const detalhe = txt.value.trim();
+    try { await rest('order_requests', {method:'POST', body:{order_id: o.id, kind: tipo.value, reason: motivo.value + (detalhe ? ' — ' + detalhe : '')}}); toast('Pedido enviado à loja'); carrega(); }
+    catch { toast('Não foi possível enviar. Confira o prazo e o motivo.'); b.disabled = false; }
   };
   const regras = el('a', 'mp-link', 'Regras de troca e devolução'); regras.href = '/trocas.html';
   d.append(f, regras);
   return d;
+}
+
+/* depois de enviado: o cliente confirma que recebeu e o prazo de 7 dias começa */
+async function recebi(o, b) {
+  if (b.disabled || !confirm('Você já está com o pedido nº ' + o.id + ' em mãos?')) return;
+  b.disabled = true;
+  try { await rest('rpc/confirm_receipt', {method: 'POST', body: {p_order: o.id}}); toast('Recebimento confirmado'); }
+  catch { toast('Não foi possível confirmar. Tente de novo.'); }
+  carrega();
 }
 
 addEventListener('rc-pago', () => { if (tela && !tela.hidden) carrega(); });
