@@ -2,8 +2,8 @@
 @media(max-width:700px){html body header .round,html body header #curBtn{width:44px}html body header .hr{gap:5px}html body header .brand{padding-left:10px;padding-right:10px}}
 @media(max-width:420px){html body header .round,html body header #curBtn{width:38px;height:38px}html body header .hr{gap:4px}}
 /* ===== botões minimalistas: vidro transparente e liso, sem degradê ===== */
-html body :is(header .glass,.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(16,34,70,.06)!important}
-html body :is(header .glass,.hero .glass:not(.panel),.nav-arrow,.sz,.sw,.sd,.mp-x)::after{background-image:none!important;box-shadow:none!important;opacity:0!important}
+html body :is(.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel):not(header *){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(16,34,70,.06)!important}
+html body :is(.hero .glass:not(.panel),.nav-arrow,.sz,.sw,.sd,.mp-x):not(header *)::after{background-image:none!important;box-shadow:none!important;opacity:0!important}
 html body :is(.sz:not(.sel),.sd:not(.sel),.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link):not(#_){color:#102246!important}
 html body .sw.sel:not(#_){border:2px solid #102246!important}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel){background-color:rgba(16,34,70,.9)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 2px 10px rgba(16,34,70,.14)!important}
@@ -19,7 +19,6 @@ html body :is(.glass,.nav-arrow,.sz,.sd,.qty button,.sw,.mp-aba:not([aria-presse
 html body :is(.glass,.nav-arrow,.sz,.sd,.sw,.mp-x):not(header *):not(.panel):not(#_)::after{content:none!important}
 html body .sw.sw.sw.sel:not(#_):not(#__){border:2px solid #102246!important}
 /* teste no celular (?topo=nativo): vidro do próprio navegador, sem distorção, acompanha a rolagem */
-html body :is(header .glass,.brand):not(#_){background-color:rgba(255,255,255,.55)!important}
 html.topo-nativo body header .glass{-webkit-backdrop-filter:blur(3px) saturate(1.4)!important;backdrop-filter:blur(3px) saturate(1.4)!important}
 /* contorno azul de foco: só para quem navega pelo teclado (Tab) */
 html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.teclado) body :is(a,button,input,select,summary):focus-visible{outline:0!important}
