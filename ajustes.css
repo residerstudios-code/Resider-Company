@@ -1,13 +1,18 @@
 /* Meus pedidos no topo: no celular os botões ficam um pouco mais estreitos para caber */
 @media(max-width:700px){html body header .round,html body header #curBtn{width:44px}html body header .hr{gap:5px}html body header .brand{padding-left:10px;padding-right:10px}}
 @media(max-width:420px){html body header .round,html body header #curBtn{width:38px;height:38px}html body header .hr{gap:4px}}
-/* vidro líquido nos botões azuis: mantém a cor, ganha transparência, aro de luz e toque elástico */
-html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn,.mp-aba[aria-pressed=true],.rcpix button){background:linear-gradient(180deg,rgba(52,74,128,.9),rgba(16,34,70,.9) 55%,rgba(24,46,92,.9))!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 1.5px 2px 2px -1px rgba(255,255,255,.75),inset -1.5px -2px 2px -1px rgba(255,255,255,.35),inset 0 -10px 14px -9px rgba(130,165,255,.7),inset 0 9px 14px -9px rgba(255,255,255,.7),0 8px 20px rgba(16,34,70,.25)!important}
-/* vidro líquido nos botões claros da aba Meus pedidos */
-html body :is(.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link){background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(150,165,205,.16) 52%,rgba(255,255,255,.55))!important;color:#102246!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.1)!important;border-radius:999px!important;box-shadow:inset 1.5px 2px 2px -1px #fff,inset -1.5px -2px 2px -1px rgba(255,255,255,.85),inset 0 -10px 14px -9px rgba(90,115,175,.42),inset 0 9px 14px -9px #fff,0 4px 12px rgba(20,20,40,.12)!important}
+/* ===== botões minimalistas: vidro transparente e liso, sem degradê ===== */
+html body :is(header .glass,.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(16,34,70,.06)!important}
+html body :is(header .glass,.hero .glass:not(.panel),.nav-arrow,.sz,.sw,.sd,.mp-x)::after{background-image:none!important;box-shadow:none!important;opacity:0!important}
+html body :is(.sz:not(.sel),.sd:not(.sel),.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link):not(#_){color:#102246!important}
+html body .sw.sel:not(#_){border:2px solid #102246!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel){background-color:rgba(16,34,70,.9)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 2px 10px rgba(16,34,70,.14)!important}
 html body .mp-abas{padding-bottom:18px}
-html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button){transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
-html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button):active{transform:scale(.95)}
+html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button){transition:transform .18s ease,background-color .18s ease!important}
+html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button):active{transform:scale(.96)}
+/* teste no celular (?topo=nativo): vidro do próprio navegador, sem distorção, acompanha a rolagem */
+html body :is(header .glass,.brand):not(#_){background-color:rgba(255,255,255,.55)!important}
+html.topo-nativo body header .glass{-webkit-backdrop-filter:blur(3px) saturate(1.4)!important;backdrop-filter:blur(3px) saturate(1.4)!important}
 /* contorno azul de foco: só para quem navega pelo teclado (Tab) */
 html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.teclado) body :is(a,button,input,select,summary):focus-visible{outline:0!important}
 html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(20,20,40,.1)!important}
