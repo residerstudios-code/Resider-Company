@@ -10,6 +10,14 @@ html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-presse
 html body .mp-abas{padding-bottom:18px}
 html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button){transition:transform .18s ease,background-color .18s ease!important}
 html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button):active{transform:scale(.96)}
+/* azul: cor chapada e parada, sem brilho, degradê ou lente */
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__){background:#102246!important;border:1px solid #102246!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;text-shadow:none!important;filter:none!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::before,html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::after{content:none!important}
+html body :is(.btn.dark,.abtn,.sz.sel,.sd.sel)>canvas{display:none!important}
+/* demais botões fora do topo: vidro simples, só um desfoque leve */
+html body :is(.glass,.nav-arrow,.sz,.sd,.qty button,.sw,.mp-aba:not([aria-pressed=true]),.mp-x,.mp-btn.sec,.mp-link):not(header *):not(.panel):not(.dark):not(.abtn):not(.sel):not(.toast):not(#_){background:rgba(255,255,255,.3)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 0 0 1px rgba(16,34,70,.09)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+html body :is(.glass,.nav-arrow,.sz,.sd,.sw,.mp-x):not(header *):not(.panel):not(#_)::after{content:none!important}
+html body .sw.sw.sw.sel:not(#_):not(#__){border:2px solid #102246!important}
 /* teste no celular (?topo=nativo): vidro do próprio navegador, sem distorção, acompanha a rolagem */
 html body :is(header .glass,.brand):not(#_){background-color:rgba(255,255,255,.55)!important}
 html.topo-nativo body header .glass{-webkit-backdrop-filter:blur(3px) saturate(1.4)!important;backdrop-filter:blur(3px) saturate(1.4)!important}
