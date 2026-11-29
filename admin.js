@@ -121,13 +121,13 @@ const orderTable = a => table(['Pedido','Data','Cliente','Total','Status',''], a
 
 const VIEWS = {
   Resumo: async () => {
-    const [os, vs, rq] = await Promise.all([orders(), list('product_variants?select=stock,available'), list('order_requests?select=id&status=eq.aberto')]);
+    const [os, vs, rq, re] = await Promise.all([orders(), list('product_variants?select=stock,available'), list('order_requests?select=id&status=eq.aberto'), list('order_requests?select=id&kind=eq.cancelamento&status=eq.aprovado&refund_cents=gt.0')]);
     const paid = os.filter(o => PAID.includes(o.status)), today = key(Date.now());
     const week = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); return [d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}), sum(paid.filter(o => key(sale(o)) === key(d)))]; });
     const prod = {}, cli = {};
     paid.forEach(o => { cli[who(o)] = (cli[who(o)] || 0) + o.total_cents; o.order_items.forEach(i => prod[i.product_name] = (prod[i.product_name] || 0) + i.quantity); });
     const count = {}; os.forEach(o => count[o.status] = (count[o.status] || 0) + 1);
-    return kpis([['Pedidos', os.length], ['Vendas hoje', money(sum(paid.filter(o => key(sale(o)) === today)))], ['Faturamento', money(sum(paid))], ['Ticket médio', money(paid.length ? sum(paid) / paid.length : 0)], ['Estoque baixo (≤2)', vs.filter(v => v.available && v.stock <= 2).length], ['Solicitações abertas', rq.length]])
+    return kpis([['Pedidos', os.length], ['Vendas hoje', money(sum(paid.filter(o => key(sale(o)) === today)))], ['Faturamento', money(sum(paid))], ['Ticket médio', money(paid.length ? sum(paid) / paid.length : 0)], ['Estoque baixo (≤2)', vs.filter(v => v.available && v.stock <= 2).length], ['Solicitações abertas', rq.length], ['Reembolsos a fazer', re.length]])
       + `<div class="cols">${card('Vendas nos últimos 7 dias', chart(week))}${card('Pedidos por status', table(['Status','Qtd.'], Object.entries(count).map(([s, n]) => [tag(s), n])))}${card('Produtos mais vendidos', table(['Produto','Unid.'], top(prod).map(([n, q]) => [esc(n), q])))}${card('Melhores clientes', table(['Cliente','Total'], top(cli).map(([n, v]) => [esc(n), money(v)])))}</div>`
       + card('Últimos pedidos', orderTable(os.slice(0, 8)));
   },

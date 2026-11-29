@@ -65,3 +65,13 @@ document.addEventListener('DOMContentLoaded',function(){
 // o contorno de foco aparece quando a pessoa usa o teclado
 addEventListener('keydown',function(e){if(e.key==='Tab')document.documentElement.classList.add('teclado')},true);
 addEventListener('pointerdown',function(){document.documentElement.classList.remove('teclado')},true);
+
+/* abrir o site com ?diag mostra como o vidro do topo está funcionando neste aparelho */
+if (/[?&]diag/.test(location.search)) addEventListener('load', () => setTimeout(() => {
+  const modo = document.documentElement.classList, telas = [...document.querySelectorAll('header canvas')].filter(c => c.offsetWidth);
+  let gl = false; try { gl = !!document.createElement('canvas').getContext('webgl'); } catch {}
+  const d = document.createElement('div');
+  d.textContent = `vidro: ${modo.contains('lg') ? 'lg' : modo.contains('lgjs') ? 'lgjs' : 'desligado'} · webgl: ${gl ? 'sim' : 'não'} · telas: ${telas.length} · ${navigator.userAgent}`;
+  d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#000;color:#fff;padding:10px;border-radius:10px;font:12px/1.4 monospace;word-break:break-all';
+  document.body.append(d);
+}, 4000));

@@ -4,7 +4,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const botao = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; if (fn) b.onclick = fn; return b; };
 const money = c => brl(c / 100);
 const dia = d => new Date(d).toLocaleDateString('pt-BR');
-const NOME = {aguardando_pagamento:'Aguardando pagamento', pago:'Pago', enviado:'Enviado', entregue:'Entregue', cancelado:'Cancelado'};
+const NOME = {aguardando_pagamento:'Aguardando pagamento', pago:'Preparando', enviado:'Enviado', entregue:'Entregue', cancelado:'Cancelado'};
 const KIND = {cancelamento:'Cancelamento ou reembolso', troca:'Troca', devolucao:'Devolução e reembolso'};
 const REQ = {aberto:'em análise', aprovado:'aprovado', recusado:'recusado', concluido:'concluído'};
 const FILTROS = [['todos','Todos'],['aguardando_pagamento','A pagar'],['andamento','Em andamento'],['entregue','Concluídos'],['cancelado','Cancelados']];
@@ -60,25 +60,49 @@ function desenha() {
 }
 
 function linhaDoTempo(o) {
-  const passos = ['Pedido feito', 'Pago', 'Enviado', 'Entregue'];
+  const passos = ['Feito', 'Preparando', 'Enviado', 'Entregue'];
   const feito = {aguardando_pagamento: 0, pago: 1, enviado: 2, entregue: 3}[o.status];
   const ol = el('ol', 'mp-tempo');
   passos.forEach((n, i) => { const li = el('li', i <= feito ? 'ok' : '', n); if (i === feito) li.setAttribute('aria-current', 'step'); ol.append(li); });
   return ol;
 }
+const bloco = (...filhos) => { const s = el('div', 'mp-sec'); s.append(...filhos); return s; };
+const linha = (nome, valor, cls = '') => { const l = el('div', 'mp-linha ' + cls); l.append(el('span', null, nome), el('span', null, valor)); return l; };
+
+function item(i) {
+  const d = el('div', 'mp-item'), meio = el('div');
+  const p = P.find(x => x.n === i.product_name), cor = String(i.color || '').toLowerCase();
+  let foto = el('div', 'mp-semfoto');
+  if (p && p.colors[cor]) { foto = el('img'); foto.src = `img/${p.colors[cor]}.webp`; foto.alt = ''; }
+  meio.append(el('b', null, i.product_name), el('small', null, `${i.color} · Tamanho ${i.size} · ${i.quantity} un.`));
+  d.append(foto, meio, el('span', null, money(i.unit_price_cents * i.quantity)));
+  return d;
+}
+
+/* cancelamento direto: só antes do envio (o banco também recusa depois) */
+async function cancela(o, b) {
+  if (b.disabled) return; b.disabled = true; b.textContent = 'Cancelando…';
+  try {
+    const r = await rest('rpc/cancel_my_order', {method: 'POST', body: {p_order: o.id}});
+    toast(r === 'reembolso' ? 'Pedido cancelado. Reembolso registrado.' : 'Pedido cancelado');
+  } catch { toast('Não foi possível cancelar. Confira o status do pedido.'); }
+  carrega();
+}
 
 function cartao(o) {
-  const c = el('article', 'mp-ped'), cab = el('div', 'mp-cab');
-  cab.append(el('b', null, 'Pedido nº ' + o.id), el('span', 'mp-selo s-' + o.status, NOME[o.status] || o.status));
-  c.append(cab, el('p', 'mp-fraco', dia(o.created_at) + ' · Total ' + money(o.total_cents)));
-  if (o.status !== 'cancelado') c.append(linhaDoTempo(o));
+  const c = el('article', 'mp-ped'), cab = el('div', 'mp-cab'), nome = el('div');
+  nome.append(el('b', null, 'Pedido nº ' + o.id), el('span', 'mp-fraco', dia(o.created_at)));
+  cab.append(nome, el('span', 'mp-selo s-' + o.status, NOME[o.status] || o.status));
+  c.append(bloco(cab));
+  if (o.status !== 'cancelado') c.append(bloco(linhaDoTempo(o)));
+  c.append(bloco(...(o.order_items || []).map(item)));
 
-  const det = el('details'); det.append(el('summary', null, 'Ver itens'));
-  (o.order_items || []).forEach(i => det.append(el('p', null, `${i.quantity}× ${i.product_name} · ${i.color} · ${i.size} · ${money(i.unit_price_cents)} cada`)));
-  if (o.discount_cents) det.append(el('p', null, 'Desconto: ' + money(o.discount_cents)));
-  if (o.shipping_cents) det.append(el('p', null, 'Frete: ' + money(o.shipping_cents)));
-  if (o.paid_at) det.append(el('p', null, 'Pago em ' + dia(o.paid_at)));
-  c.append(det);
+  const valores = [];
+  if (o.discount_cents) valores.push(linha('Desconto', '- ' + money(o.discount_cents)));
+  if (o.shipping_cents) valores.push(linha('Frete', money(o.shipping_cents)));
+  if (o.paid_at) valores.push(linha('Pago em', dia(o.paid_at)));
+  valores.push(linha('Total', money(o.total_cents), 'total'));
+  c.append(bloco(...valores));
 
   if (o.tracking_code) {
     const r = el('div', 'mp-rastreio');
@@ -87,34 +111,40 @@ function cartao(o) {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(o.tracking_code); b.textContent = 'Copiado'; } catch { toast('Selecione o código para copiar'); }
     }));
-    c.append(r);
-  }
-
-  if (o.status === 'aguardando_pagamento') {
-    if (!window.LOJA.vendasAtivas || !window.rcPagar) c.append(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
-    else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) c.append(botao('mp-btn', 'Pagar agora com Pix', () => window.rcPagar(o.id)));
-    else c.append(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
+    c.append(bloco(r));
   }
 
   const enviados = pedidosReq.filter(r => r.order_id === o.id);
-  enviados.forEach(r => {
+  if (enviados.length) c.append(bloco(...enviados.map(r => {
     const s = el('div', 'mp-sol');
-    s.append(el('b', null, `${KIND[r.kind]}: ${REQ[r.status] || r.status}`), el('p', 'mp-fraco', 'Solicitado em ' + dia(r.created_at)));
+    const reembolso = r.kind === 'cancelamento' && r.refund_cents != null && r.status !== 'recusado';
+    const titulo = reembolso ? (r.status === 'concluido' ? 'Reembolso concluído' : 'Reembolso aguardando a loja') : `${KIND[r.kind]}: ${REQ[r.status] || r.status}`;
+    s.append(el('b', null, titulo), el('p', 'mp-fraco', 'Registrado em ' + dia(r.created_at)));
     if (r.refund_cents != null && r.status !== 'recusado') s.append(el('p', null, 'Valor do reembolso: ' + money(r.refund_cents)));
     if (r.admin_reply) s.append(el('p', null, 'Resposta da loja: ' + r.admin_reply));
-    c.append(s);
-  });
+    return s;
+  })));
 
-  const tipos = ({aguardando_pagamento:['cancelamento'], pago:['cancelamento'], enviado:['troca','devolucao'], entregue:['troca','devolucao']}[o.status] || [])
-    .filter(k => !enviados.some(r => r.kind === k && r.status === 'aberto'));
-  if (tipos.length) c.append(formulario(o, tipos));
+  const acoes = [];
+  if (o.status === 'aguardando_pagamento') {
+    if (!window.LOJA.vendasAtivas || !window.rcPagar) acoes.push(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
+    else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora com Pix', () => window.rcPagar(o.id)));
+    else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
+  }
+  if (['aguardando_pagamento', 'pago'].includes(o.status)) acoes.push(botao('mp-btn sec perigo', 'Cancelar pedido', e => cancela(o, e.currentTarget)));
+  if (o.status === 'enviado') acoes.push(el('p', 'mp-fraco', 'Pedido enviado: não é mais possível cancelar.'));
+  if (o.status === 'entregue') {
+    const tipos = ['troca', 'devolucao'].filter(k => !enviados.some(r => r.kind === k && r.status === 'aberto'));
+    if (tipos.length) acoes.push(formulario(o, tipos));
+  }
+  if (acoes.length) c.append(bloco(...acoes));
   return c;
 }
 
 function formulario(o, tipos) {
-  const d = el('details'), f = el('form'), sel = el('select'), txt = el('textarea'), b = el('button', 'mp-btn sec', 'Enviar solicitação');
-  d.append(el('summary', null, o.status === 'aguardando_pagamento' ? 'Cancelar pedido' : o.status === 'pago' ? 'Cancelar e pedir reembolso' : 'Trocar, devolver ou pedir reembolso'));
-  tipos.forEach(k => sel.add(new Option(o.status === 'aguardando_pagamento' ? 'Cancelamento' : KIND[k], k)));
+  const d = el('details'), f = el('form'), sel = el('select'), txt = el('textarea'), b = el('button', 'mp-btn', 'Enviar solicitação');
+  d.append(el('summary', null, 'Trocar ou devolver'));
+  tipos.forEach(k => sel.add(new Option(KIND[k], k)));
   sel.setAttribute('aria-label', 'Tipo de solicitação');
   txt.required = true; txt.minLength = 5; txt.maxLength = 1000; txt.placeholder = 'Conte o motivo'; txt.setAttribute('aria-label', 'Motivo');
   f.append(sel, txt, b, el('p', 'mp-fraco', 'A loja analisa e responde aqui. Enviar a solicitação não faz o estorno na hora.'));

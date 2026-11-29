@@ -1,0 +1,50 @@
+/* ===== painéis no celular: folha que sobe, fundo sólido e blocos separados ===== */
+@media(max-width:860px){
+html body #drawer.drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:92dvh;max-height:92dvh;border-radius:28px 28px 0 0!important;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(8,14,30,.22)!important;transform:translateY(105%)}
+html body #drawer.drawer.on{transform:none}
+#drawer::before,#search::before{content:""!important;display:block;flex:none;width:38px;height:5px;border-radius:9px;background:#cfcfd7;margin:0 auto 10px;position:static!important;opacity:1!important}
+#drawer::after,#search::after{content:none!important}
+html body #drawer#drawer .dh{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+html body #drawer#drawer .dh h3{font-size:22px;font-weight:600;letter-spacing:-.01em;text-transform:none;margin:0;color:#101014}
+html body #drawer#drawer #dClose,html body #drawer#drawer .ln>[data-a=x]{background:#e6e6ec!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-width:0!important;min-height:0!important;padding:0!important}
+html body #drawer#drawer #dClose{width:36px!important;height:36px!important}
+html body #drawer#drawer .lines{margin:0;padding:0 0 8px;gap:10px;min-height:0}
+html body #drawer#drawer .ln{grid-template-columns:84px 1fr;gap:14px;align-items:start;position:relative;flex:none;padding:12px;background:#fff;border:0;border-radius:20px}
+#drawer#drawer .ln img{width:84px;border-radius:14px;background:#f2f2f5}
+#drawer#drawer .ln b{font-size:15px;font-weight:600;padding-right:34px;color:#101014}
+#drawer#drawer .ln small{display:block;font-size:12.5px;margin-top:3px}
+#drawer#drawer .ln small.sub{font-size:14px;font-weight:600;color:#101014;margin-top:8px}
+html body #drawer#drawer .ln>[data-a=x]{position:absolute;top:10px;right:10px;width:28px!important;height:28px!important}
+#drawer#drawer .ln>[data-a=x] svg{width:13px;height:13px}
+html body #drawer#drawer .ln .qty{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px;border-radius:999px;background:#f2f2f5}
+html body #drawer#drawer .ln .qty button{width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:0!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#drawer#drawer .ln .qty span{min-width:26px;text-align:center;font-weight:600}
+#drawer#drawer .lines .frete{margin:0 4px}
+html body #drawer#drawer .dfoot{flex:none;margin:0;padding:14px;gap:10px;background:#fff;border:0;border-radius:22px}
+#drawer#drawer .dfoot .tot{font-size:18px;font-weight:600}
+#drawer#drawer .dfoot .cupom input{background:#f2f2f5;border:0}
+html body #drawer#drawer #checkout{min-height:50px;margin:0}
+html body #drawer#drawer .dfoot .mp-abrir{margin:0;min-height:30px;padding:4px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-decoration:underline!important}
+
+html body #search.search{top:auto!important;bottom:0;left:0;width:100%;transform:translateY(105%);border-radius:28px 28px 0 0!important;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;height:86dvh;display:flex;flex-direction:column;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(8,14,30,.22)!important}
+html body #search.search.on{transform:none}
+#search input{flex:none;background:#fff;font-size:16px;border-radius:16px}
+#search .sres{flex:1;max-height:none;gap:8px;margin-top:12px}
+#search .sres button{background:#fff;border-radius:18px;padding:10px;flex:none;width:100%}
+#search .sres img{width:62px;height:62px;border-radius:12px;background:#f2f2f5}
+
+/* conta, cadastro e entrega: cartão sólido e campos simples */
+html body #auth.auth{background:#f2f2f5}
+html body #auth#auth .abg{display:none}
+html body #auth#auth .acard{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:28px!important;box-shadow:0 14px 40px rgba(16,34,70,.1)!important}
+html body #auth#auth .acard::before,html body #auth#auth .acard::after,html body #auth#auth .af::after,html body #auth#auth .ff::after{content:none!important}
+html body #auth#auth .af,html body #auth#auth .ff,html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{background:#f4f4f7!important;border:1.5px solid #f4f4f7!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:16px}
+html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#102246!important;background:#fff!important}
+html body #auth#auth .af[aria-invalid=true],html body #auth#auth .ff[aria-invalid=true]{border-color:#c0392b!important}
+html body #auth#auth .af>canvas,html body #auth#auth .ff>canvas,html body #auth#auth .glass>canvas{display:none!important}
+html body #auth#auth .glass:not(.panel):not(.abtn):not(.sel):not(.toast){background:#ececf1!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#auth#auth .rvl{background:#f4f4f7;border-radius:18px;padding:6px 14px}
+}
+/* banner: a barra de vidro some quando o verso está na frente */
+.rb-card.verso .rb-dock{visibility:hidden!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media(max-width:860px){#auth#auth .vacct .lead:first-child{padding-right:52px}html body #auth#auth #acEdit{background:#ececf1!important;border-color:#ececf1!important;color:#102246!important}}
