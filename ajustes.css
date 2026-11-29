@@ -13,3 +13,15 @@ html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.tecla
 html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(20,20,40,.1)!important}
 /* tamanhos menores no celular (no computador já são compactos) */
 @media(max-width:860px){html body .sizes button.sz,html body .hero .sizes button.sz{height:34px!important;min-height:0!important;min-width:0!important;max-width:52px!important;font-size:12px!important}}
+/* PC: banner na horizontal, com o nome bem grande sobre o lado esquerdo da foto */
+@media(min-width:861px){
+  html body .rb-in{display:block;position:relative;max-width:1800px}
+  html body .rb-in .rb-3d{width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:2/1}
+  html body .rb-in .rb-card{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+  html body .rb-card .rb-face.front img{object-fit:cover}
+  html body .rb-in .rb-txt{position:absolute;left:5%;top:50%;transform:translateY(-50%);z-index:4;text-align:left;pointer-events:none}
+  html body .rb-in .rb-txt h2{font-size:clamp(64px,8.6vw,160px);line-height:1;color:#fff;margin:.18em 0 .28em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+  html body .rb-in .rb-txt .k{color:#fff;font-size:clamp(11px,1vw,16px)}
+  html body .rb-in .rb-txt .btn{pointer-events:auto;border:1px solid rgba(255,255,255,.4)!important}
+  html body .rb-card .rb-tag{display:none}
+}
