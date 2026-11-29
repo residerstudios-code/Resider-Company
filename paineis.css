@@ -48,3 +48,40 @@ html body #auth#auth .glass:not(.panel):not(.abtn):not(.sel):not(.toast){backgro
 /* banner: a barra de vidro some quando o verso está na frente */
 .rb-card.verso .rb-dock{visibility:hidden!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media(max-width:860px){#auth#auth .vacct .lead:first-child{padding-right:52px}html body #auth#auth #acEdit{background:#ececf1!important;border-color:#ececf1!important;color:#102246!important}}
+
+/* ===== janelas em vidro fosco: mesma posição em todas; a sacola fica à direita ===== */
+:root{--jbg:rgba(238,239,244,.72);--jfx:blur(24px) saturate(1.6);--jw:min(480px,calc(100vw - 28px));--jh:min(660px,78dvh)}
+html body .scrim,html body #auth#auth#auth,html body .mp.mp{background:rgba(10,16,30,.24)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #auth#auth#auth .abg,html body #auth#auth#auth .avig{display:none!important}
+html body #auth#auth#auth{display:grid;place-items:center;padding:14px!important}
+html body .mp.mp{display:grid;place-items:center;padding:14px}
+html body .mp.mp[hidden]{display:none}
+html body #auth#auth#auth .acard,html body #search#search.search,html body .mp.mp .mp-card,html body #drawer#drawer#drawer.drawer,html body .rcpix.rcpix .rcpix-card,html body #modal .mbox{background:var(--jbg)!important;-webkit-backdrop-filter:var(--jfx)!important;backdrop-filter:var(--jfx)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:28px!important;box-shadow:0 24px 70px rgba(8,14,30,.28)!important}
+html body .rcpix.rcpix{background:rgba(10,16,30,.24)}
+/* mesma posição: centro da tela */
+html body #auth#auth#auth .acard.m-auth,html body #auth#auth#auth .acard.m-acct,html body #auth#auth#auth .acard.m-pass,html body #auth#auth#auth .acard.m-done,html body .mp.mp .mp-card,html body #search#search.search{width:var(--jw)!important;height:var(--jh)!important;max-height:var(--jh)!important}
+html body #auth#auth#auth .acard.m-form,html body #auth#auth#auth .acard.m-rev{width:min(680px,calc(100vw - 28px))!important;height:var(--jh)!important}
+html body #search#search.search{top:50%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,calc(-50% + 18px))!important;display:flex;flex-direction:column;padding:16px!important;opacity:0;pointer-events:none}
+html body #search#search.search.on{transform:translate(-50%,-50%)!important;opacity:1;pointer-events:auto}
+#search#search::before{content:none!important}
+#search#search .sres{flex:1;min-height:0;max-height:none;overflow:auto;margin-top:12px}
+/* sacola: janela à direita */
+html body #drawer#drawer#drawer.drawer{top:12px!important;bottom:12px!important;right:12px!important;left:auto!important;width:min(400px,calc(100vw - 52px))!important;height:auto!important;max-height:none!important;transform:translateX(calc(100% + 30px))!important;padding:16px 14px!important}
+html body #drawer#drawer#drawer.drawer.on{transform:none!important}
+#drawer#drawer#drawer::before{content:none!important}
+/* blocos de dentro também translúcidos, sem fundo branco chapado */
+html body #auth#auth#auth .acard .af,html body #auth#auth#auth .acard .ff,html body #auth#auth#auth .acard .rvl,html body #drawer#drawer#drawer .ln,html body #drawer#drawer#drawer .dfoot,html body #search#search .sres button,html body #search#search input,html body .mp.mp .mp-ped{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important}
+html body .mp.mp .mp-abas,html body .mp.mp .mp-sol,html body .mp.mp .mp-rastreio,html body #drawer#drawer#drawer .ln .qty{background:rgba(255,255,255,.42)!important}
+html body .mp.mp .mp-fraco,html body .mp.mp .mp-vazio,html body .mp.mp .mp-linha:not(.total),html body #drawer#drawer#drawer small:not(.sub){color:#43434d}
+@media(max-width:520px){#drawer#drawer#drawer .ln{grid-template-columns:70px 1fr!important}#drawer#drawer#drawer .ln img{width:70px}}
+@media(min-width:861px){
+html body #drawer#drawer#drawer .ln{padding:12px;border:1px solid;border-radius:18px;position:relative}
+html body #drawer#drawer#drawer .ln>[data-a=x]{position:absolute;top:10px;right:10px;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;padding:0!important}
+html body #drawer#drawer#drawer .ln .qty{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px;border-radius:999px;width:max-content}
+html body #drawer#drawer#drawer .dfoot{padding:14px;border-radius:20px;border-top:0}
+}
+html body #auth#auth#auth .acard .rvl{border-radius:16px;padding:8px 16px}
+html body #modal#modal .mbox{max-height:var(--jh)!important;overflow-y:auto!important;overscroll-behavior:contain}
+/* contraste do texto sobre o vidro fosco */
+html body #modal#modal .mbox :is(.mtxt p,.cat,.lbl,small),html body #auth#auth#auth .acard :is(p,label,dt),html body .rcpix.rcpix .rcpix-card :is(.rcpix-note,.rcpix-help){color:#2f3441!important}
+html body #modal#modal .mbox .sizes button:not(.on):not(.sel):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px rgba(16,34,70,.28)!important}
