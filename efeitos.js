@@ -79,26 +79,31 @@
       });
       // miolo
       for (const p of am) carimba(p.x, p.y, p.r * .85);
-      // caroços de pipoca por cima e nas bordas
+      // caroços de pipoca: muitos, grandes e saltando para fora da borda
       for (const {x, y, r, n} of am) {
-        if (n % 3 === 0) {
-          const ang = sorte(n) * 6.283, longe = r * (.35 + .55 * sorte(n + 1));
-          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.46 + .34 * sorte(n + 2)));
+        if (n % 2 === 0) {
+          const ang = sorte(n) * 6.283, longe = r * (.75 + .55 * sorte(n + 1));
+          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.34 + .5 * sorte(n + 2)));
         }
-        if (n % 10 === 0) {                              // pipoquinhas soltas em volta
-          const ang = sorte(n + 3) * 6.283, longe = r * (1.5 + .6 * sorte(n + 4));
-          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.15 + .15 * sorte(n + 5)));
+        if (n % 3 === 0) {                               // pipoquinhas soltas em volta
+          const ang = sorte(n + 3) * 6.283, longe = r * (1.7 + 1.2 * sorte(n + 4));
+          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.1 + .22 * sorte(n + 5)));
         }
       }
     }
     // ponta no mouse: bem maior que o rastro; encolhe quando o mouse para
     if (mouse) {
       const forca = Math.max(0, 1 - (agora - mouse.t) / VIDA), r = PONTA * Math.pow(forca, .8);
-      for (let i = 0; i < 9; i++) {
-        const ang = i / 9 * 6.283 + sorte(i + 20) * .4;
-        carimba(mouse.x + Math.cos(ang) * r * .74, mouse.y + Math.sin(ang) * r * .74, r * (.36 + .16 * sorte(i + 40)));
-      }
+      const roda = (qtd, longe, tam, varia, semente) => {
+        for (let i = 0; i < qtd; i++) {
+          const ang = i / qtd * 6.283 + sorte(i + semente) * .5, d = r * (longe + .22 * sorte(i + semente + 31));
+          carimba(mouse.x + Math.cos(ang) * d, mouse.y + Math.sin(ang) * d, r * (tam + varia * sorte(i + semente + 67)));
+        }
+      };
       carimba(mouse.x, mouse.y, r * .9);
+      roda(11, .78, .24, .26, 20);     // gomos grandes
+      roda(17, 1.08, .09, .16, 140);   // gomos menores na borda
+      roda(13, 1.5, .05, .12, 260);    // pipocas saltando em volta
       if (!forca) mouse = null;
     }
     g.fill();
