@@ -11,13 +11,9 @@
   const c = document.createElement('canvas'), g = c.getContext('2d');
   c.className = 'rb-risco'; c.setAttribute('aria-hidden', 'true'); area.append(c);
 
-  // uma bolinha inflada, desenhada uma vez só e reaproveitada (leve no PC)
-  const bola = document.createElement('canvas'), b = bola.getContext('2d');
-  bola.width = bola.height = 128;
-  const luz = b.createRadialGradient(48, 44, 4, 64, 64, 63);
-  luz.addColorStop(0, '#fffbd0'); luz.addColorStop(.4, '#ffe22e'); luz.addColorStop(.85, '#fbca00'); luz.addColorStop(1, '#e0a300');
-  b.fillStyle = luz; b.beginPath(); b.arc(64, 64, 63, 0, 7); b.fill();
-  const carimba = (x, y, r) => { if (r > .6) g.drawImage(bola, x - r, y - r, r * 2, r * 2); };
+  // forma chapada, como vetor: todos os círculos entram num caminho só e são pintados de um amarelo único
+  const COR = '#ffd600';
+  const carimba = (x, y, r) => { if (r > .6) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); } };
   const sorte = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };  // fixo por posição: não treme
 
   let tracos = [], atual = null, mouse = null, raf = 0;
@@ -68,6 +64,7 @@
     raf = 0; ajusta();
     const agora = performance.now();
     g.clearRect(0, 0, c.clientWidth, c.clientHeight);
+    g.fillStyle = COR; g.beginPath();
     tracos = tracos.filter(tr => {
       while (tr.pontos.length && agora - tr.pontos[0].t >= VIDA) tr.pontos.shift();
       return tr.pontos.length || tr === atual;
@@ -80,10 +77,8 @@
         const forca = Math.max(0, 1 - (agora - p.t) / VIDA);
         return {x: p.x, y: p.y, n: Math.round(p.n), r: RAIO * Math.pow(forca, 1.35)};   // vai afinando até sumir
       });
-      // miolo liso
-      g.fillStyle = '#f9c900'; g.beginPath();
-      for (const p of am) { g.moveTo(p.x + p.r * .85, p.y); g.arc(p.x, p.y, p.r * .85, 0, 6.2832); }
-      g.fill();
+      // miolo
+      for (const p of am) carimba(p.x, p.y, p.r * .85);
       // caroços de pipoca por cima e nas bordas
       for (const {x, y, r, n} of am) {
         if (n % 3 === 0) {
@@ -106,6 +101,7 @@
       carimba(mouse.x, mouse.y, r * .9);
       if (!forca) mouse = null;
     }
+    g.fill();
     if (mouse || tracos.some(tr => tr.pontos.length)) raf = requestAnimationFrame(pinta);
   }
 
