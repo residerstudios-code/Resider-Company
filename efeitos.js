@@ -79,16 +79,15 @@
       });
       // miolo
       for (const p of am) carimba(p.x, p.y, p.r * .85);
-      // pipoca estourando: caroços gordos na borda e uma nuvem de pipoquinhas soltas
+      // pipocado compacto: muitos caroços colados no traço, quase nada solto
       for (const {x, y, r, n} of am) {
         const joga = (semente, de, ate, menor, maior) => {
           const ang = sorte(n + semente) * 6.283, longe = r * (de + (ate - de) * sorte(n + semente + .37));
-          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (menor + (maior - menor) * Math.pow(sorte(n + semente + .71), 1.6)));
+          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (menor + (maior - menor) * sorte(n + semente + .71)));
         };
-        joga(1, .75, 1.35, .35, 1.05);                   // caroços gordos
-        joga(2, 1.2, 1.9, .18, .5);                      // caroços médios saltando
-        joga(3, 1.8, 3.1, .08, .3);                      // soltas perto
-        if (n % 2 === 0) joga(4, 2.6, 4.2, .05, .18);    // soltas longe
+        joga(1, .65, .95, .3, .62);                      // caroços da borda
+        joga(2, .95, 1.2, .16, .34);                     // caroços menores por cima da borda
+        if (n % 3 === 0) joga(3, 1.3, 1.6, .09, .2);     // poucas soltas, bem perto
       }
     }
     // ponta no mouse: bem maior que o rastro; encolhe quando o mouse para
@@ -101,10 +100,9 @@
         }
       };
       carimba(mouse.x, mouse.y, r * .9);
-      roda(13, .82, .26, .34, 20);     // gomos gigantes
-      roda(21, 1.18, .12, .24, 140);   // gomos médios na borda
-      roda(27, 1.55, .06, .17, 260);   // pipocas saltando
-      roda(23, 2.05, .03, .11, 400);   // pipoquinhas longe
+      roda(13, .76, .24, .16, 20);     // gomos grandes
+      roda(23, .98, .11, .12, 140);    // gomos menores colados na borda
+      roda(11, 1.24, .05, .08, 260);   // poucas soltas, bem perto
       if (!forca) mouse = null;
     }
     g.fill();
