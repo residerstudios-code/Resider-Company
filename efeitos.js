@@ -4,7 +4,7 @@
   if (!area || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const VIDA = 650;      // quanto tempo o rastro dura (ms)
   const RAIO = 23;       // grossura do rastro perto do mouse
-  const PONTA = 44;      // tamanho da bola no mouse
+  const PONTA = 50;      // tamanho da bola no mouse
   const PASSO = 4;       // distância entre os carimbos
   const CURVA = 14;      // distância mínima entre pontos do caminho
   const REDONDO = 14;    // quantos carimbos entram na suavização: maior = curva mais redonda
@@ -79,16 +79,16 @@
       });
       // miolo
       for (const p of am) carimba(p.x, p.y, p.r * .85);
-      // caroços de pipoca: muitos, grandes e saltando para fora da borda
+      // pipoca estourando: caroços gordos na borda e uma nuvem de pipoquinhas soltas
       for (const {x, y, r, n} of am) {
-        if (n % 2 === 0) {
-          const ang = sorte(n) * 6.283, longe = r * (.75 + .55 * sorte(n + 1));
-          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.34 + .5 * sorte(n + 2)));
-        }
-        if (n % 3 === 0) {                               // pipoquinhas soltas em volta
-          const ang = sorte(n + 3) * 6.283, longe = r * (1.7 + 1.2 * sorte(n + 4));
-          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (.1 + .22 * sorte(n + 5)));
-        }
+        const joga = (semente, de, ate, menor, maior) => {
+          const ang = sorte(n + semente) * 6.283, longe = r * (de + (ate - de) * sorte(n + semente + .37));
+          carimba(x + Math.cos(ang) * longe, y + Math.sin(ang) * longe, r * (menor + (maior - menor) * Math.pow(sorte(n + semente + .71), 1.6)));
+        };
+        joga(1, .75, 1.35, .35, 1.05);                   // caroços gordos
+        joga(2, 1.2, 1.9, .18, .5);                      // caroços médios saltando
+        joga(3, 1.8, 3.1, .08, .3);                      // soltas perto
+        if (n % 2 === 0) joga(4, 2.6, 4.2, .05, .18);    // soltas longe
       }
     }
     // ponta no mouse: bem maior que o rastro; encolhe quando o mouse para
@@ -101,9 +101,10 @@
         }
       };
       carimba(mouse.x, mouse.y, r * .9);
-      roda(11, .78, .24, .26, 20);     // gomos grandes
-      roda(17, 1.08, .09, .16, 140);   // gomos menores na borda
-      roda(13, 1.5, .05, .12, 260);    // pipocas saltando em volta
+      roda(13, .82, .26, .34, 20);     // gomos gigantes
+      roda(21, 1.18, .12, .24, 140);   // gomos médios na borda
+      roda(27, 1.55, .06, .17, 260);   // pipocas saltando
+      roda(23, 2.05, .03, .11, 400);   // pipoquinhas longe
       if (!forca) mouse = null;
     }
     g.fill();
