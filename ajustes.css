@@ -37,3 +37,7 @@ html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:ins
 
 /* botão de moeda retirado (a loja vende só em reais) */
 html body header #curBtn{display:none!important}
+
+/* traço amarelo desenhado pelo mouse no banner */
+#banner .rb-in{position:relative}
+#banner .rb-risco{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
