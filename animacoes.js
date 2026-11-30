@@ -145,7 +145,7 @@
 
   // botões afundam ao apertar e voltam com mola (o topo já tem o próprio efeito de água)
   addEventListener('pointerdown', e => {
-    const b = e.target.closest && e.target.closest('.btn,.abtn,.sz,.sw,.sd,.qty button,.mp-btn,.mp-aba');
+    const b = e.target.closest && e.target.closest('.btn,.abtn,.soc-b,.sz,.sw,.sd,.qty button,.mp-btn,.mp-aba');
     if (!b || b.disabled || b.closest('header')) return;
     const baixa = b.animate([{scale: '1'}, {scale: '.92'}], {duration: 110, easing: 'ease-out', fill: 'forwards'});
     const solta = () => {
