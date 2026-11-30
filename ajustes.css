@@ -37,3 +37,17 @@ html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:ins
 
 /* botão de moeda retirado (a loja vende só em reais) */
 html body header #curBtn{display:none!important}
+
+/* escolha do frete */
+.frete-box{margin:14px 0 4px;font-size:13px;line-height:1.5}
+.frete-box fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.frete-box legend{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.frete-box label{display:flex;align-items:center;gap:10px;border:1px solid rgba(16,34,70,.18);border-radius:12px;padding:10px 12px;cursor:pointer}
+.frete-box label span{flex:1;min-width:0}
+.frete-box input{accent-color:#102246}
+.frete-total{font-weight:600;margin-top:10px}
+#acard .frete-box{overflow-wrap:anywhere}
+
+/* traço amarelo desenhado pelo mouse no banner */
+#banner .rb-in{position:relative}
+#banner .rb-risco{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}

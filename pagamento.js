@@ -221,11 +221,12 @@
     try {
       const body = { items: bag.map((item) => ({
         product_id: item.p.id, color: item.c, size: item.s, quantity: item.q
-      })), coupon: document.getElementById("cupom")?.value.trim() || null };
+      })), coupon: document.getElementById("cupom")?.value.trim() || null,
+        quote: window.rcFrete?.quote || null };
       const signature = sess.refresh_token + JSON.stringify(body);
       const orderId = pending?.signature === signature ? pending.id
         : await rest("rpc/create_order", { method: "POST", body }).catch((e) => {
-          const known = ["Estoque insuficiente", "Cupom invalido", "Produto indisponivel", "Complete os dados de entrega", "Muitos pedidos aguardando pagamento"]
+          const known = ["Estoque insuficiente", "Cupom invalido", "Produto indisponivel", "Complete os dados de entrega", "Muitos pedidos aguardando pagamento", "Calcule o frete novamente"]
             .find((m) => JSON.stringify([e.message, e.data, e.body]).includes(m));
           throw new Error(known ? known.replace("invalido", "inválido").replace("indisponivel", "indisponível") : "Não foi possível registrar o pedido agora.");
         });

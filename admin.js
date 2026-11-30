@@ -168,15 +168,86 @@ const VIEWS = {
     const rs = await list('order_requests?select=*&order=created_at.desc&limit=300');
     return '<p class="mut">Cancelamentos, trocas e devoluções. Cancelamento antes do envio é reembolsado sozinho. Na devolução, use o botão de reembolso somente depois de receber a peça de volta.</p>' + (rs.length ? rs.map(r => `<form class="card" data-request="${r.id}"><h2>#${r.order_id} · ${esc(r.kind)} ${tag(r.status)}</h2><p>${esc(r.reason)}</p><p class="mut">${day(r.created_at)}</p><div class="row"><label>Situação<select name="status">${['aberto','aprovado','recusado','concluido'].map(s => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${NAMES[s]}</option>`).join('')}</select></label><label>Valor reembolsado (R$)<input name="refund" inputmode="decimal" value="${r.refund_cents == null ? '' : dec(r.refund_cents)}"></label></div><label>Resposta ao cliente<textarea name="reply" maxlength="1000">${esc(r.admin_reply)}</textarea></label><button>Salvar</button> ${r.kind !== 'troca' && ['aberto','aprovado'].includes(r.status) ? `<button type="button" data-refund="${r.id}">Reembolsar pelo Mercado Pago</button> ` : ''}<button type="button" class="sec" data-order="${r.order_id}">Ver pedido</button></form>`).join('') : card('Solicitações', '<p class="mut">Nenhuma solicitação.</p>'));
   },
-  Configurações: async () => card('Situação da loja', table(['Item','Estado'], [['Cadastro de clientes', L.contasAtivas ? 'Ligado' : 'Desligado'], ['Vendas', L.vendasAtivas ? 'Abertas' : 'Fechadas'], ['E-mail de atendimento', esc(L.email || '—')]])) + '<p class="mut">Abrir cadastro e vendas depende também do banco, do e-mail e do Mercado Pago. Chaves secretas ficam só nos Secrets do Supabase.</p><div><button id="out2">Sair do painel</button></div>'
+  Configurações: async () => await freteCards() + card('Situação da loja', table(['Item','Estado'], [['Cadastro de clientes', L.contasAtivas ? 'Ligado' : 'Desligado'], ['Vendas', L.vendasAtivas ? 'Abertas' : 'Fechadas'], ['E-mail de atendimento', esc(L.email || '—')]])) + '<p class="mut">Abrir cadastro e vendas depende também do banco, do e-mail e do Mercado Pago. Chaves secretas ficam só nos Secrets do Supabase.</p><div><button id="out2">Sair do painel</button></div>'
 };
+
+/* ---------- Melhor Envio ---------- */
+const me = body => call('/functions/v1/melhorenvio-label', {method:'POST', body});
+const SENDER = [['name','Nome completo ou razão social'],['document','CPF ou CNPJ'],['phone','Telefone com DDD'],['email','E-mail'],['cep','CEP'],['street','Rua'],['number','Número'],['complement','Complemento'],['district','Bairro'],['city','Cidade'],['state','Estado (UF)']];
+const SIZES = [['item_weight_g','Peso por camiseta embalada (gramas)'],['item_height_cm','Altura por camiseta (cm)'],['box_width_cm','Largura da embalagem (cm)'],['box_length_cm','Comprimento da embalagem (cm)'],['extra_days','Dias a mais no prazo (preparo)']];
+let connected = false;
+async function freteCards() {
+  const [cfg] = await list('store_config?select=*&id=eq.1');
+  let st = null, erro = '';
+  try { st = await me({action:'status'}); } catch (e) { erro = e.message; }
+  connected = Boolean(st?.connected);
+  const input = (n, label, value, extra = '') => `<label>${label}<input name="${n}" value="${esc(value)}" ${extra}></label>`;
+  return `<form class="card" id="freteForm"><h2>Frete (Melhor Envio)</h2><div class="row">${input('me_client_id', 'Client ID do aplicativo', cfg.me_client_id, 'inputmode="numeric" maxlength="12"')}</div><h2>Remetente</h2><div class="row">${SENDER.map(([n, l]) => input('s_' + n, l, cfg.sender?.[n], 'maxlength="120"' + (n === 'complement' ? '' : ' required'))).join('')}</div><h2>Pacote</h2><div class="row">${SIZES.map(([n, l]) => input(n, l, cfg[n], 'type="number" required min="' + (n === 'extra_days' ? 0 : 1) + '"')).join('')}</div><label><span><input type="checkbox" name="require_shipping" ${cfg.require_shipping ? 'checked' : ''}> Cobrar frete no site (os clientes passam a ver e pagar o frete)</span></label><button>Salvar frete</button></form>`
+    + card('Conta do Melhor Envio', `<p>${erro ? esc(erro) : connected ? 'Conta conectada.' : 'Conta ainda não conectada.'}${st && !st.has_secret ? ' Falta o segredo ME_APP_SECRET no Supabase.' : ''}</p><p class="mut">Salve o Client ID antes de conectar.</p><div><button type="button" id="meConnect">${connected ? 'Conectar de novo' : 'Conectar ao Melhor Envio'}</button></div>`);
+}
+function wireFrete() {
+  const form = $('#freteForm');
+  if (!form) return;
+  onSubmit(form, async f => {
+    const on = f.require_shipping === 'on';
+    if (on && !connected) throw new Error('Conecte a conta do Melhor Envio antes de cobrar o frete.');
+    const sender = Object.fromEntries(SENDER.map(([n]) => [n, String(f['s_' + n] || '').trim()]));
+    ['document','phone','cep'].forEach(n => sender[n] = sender[n].replace(/\D/g, ''));
+    sender.state = sender.state.toUpperCase();
+    if (![11, 14].includes(sender.document.length)) throw new Error('CPF ou CNPJ do remetente inválido.');
+    if (sender.cep.length !== 8) throw new Error('O CEP precisa ter 8 números.');
+    if (!/^[A-Z]{2}$/.test(sender.state)) throw new Error('Use a sigla do estado, como SC.');
+    const body = {sender, from_cep: sender.cep, contact_email: sender.email, me_client_id: String(f.me_client_id).trim() || null, require_shipping: on};
+    SIZES.forEach(([n]) => body[n] = Math.round(Number(f[n])));
+    await write('store_config?id=eq.1', 'PATCH', body);
+    say('Frete salvo.'); await show(current);
+  });
+  const btn = $('#meConnect');
+  btn.addEventListener('click', () => busy(btn, async () => { location.href = (await me({action:'authorize'})).url; }));
+}
+
+/* etiqueta: preparar não cobra; comprar usa o saldo e pede confirmação */
+async function labelPanel(o) {
+  const box = $('#labelBox');
+  if (!box) return;
+  const info = await me({action:'info', order_id: o.id});
+  if (!box.isConnected) return;
+  const act = (id, fn) => { const b = $('#' + id, box); if (b) b.addEventListener('click', () => busy(b, fn)); };
+  const reload = () => labelPanel(o);
+  const link = url => { box.insertAdjacentHTML('beforeend', `<p><a class="btnlink" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Abrir etiqueta para imprimir</a></p>`); };
+  const drop = '<button type="button" class="sec" id="lbDrop">Descartar etiqueta</button>';
+  if (info.options) {
+    box.innerHTML = info.options.length
+      ? `<label>Serviço de envio<select id="lbService">${info.options.map(s => `<option value="${s.service_id}" ${s.service_id === info.chosen ? 'selected' : ''}>${esc(s.name)} · ${money(s.price_cents)}${s.days ? ' · ' + s.days + ' dias' : ''}</option>`).join('')}</select></label>${info.chosen ? '<p class="mut">Vem marcado o serviço que o cliente escolheu.</p>' : ''}<div><button type="button" id="lbPrepare">Preparar etiqueta (sem cobrar)</button></div>`
+      : '<p class="mut">Nenhum serviço disponível para este pedido. Etiquetas só podem ser criadas para pedidos pagos.</p>';
+    act('lbPrepare', async () => { await me({action:'prepare', order_id: o.id, service_id: Number($('#lbService').value)}); await reload(); });
+  } else if (info.status === 'criando') {
+    box.innerHTML = `<p class="mut">Uma etiqueta está sendo criada. Se ficou travada por mais de 2 minutos, descarte e confira o carrinho no Melhor Envio.</p><div>${drop}</div>`;
+  } else if (info.status === 'pending') {
+    box.innerHTML = `<p>Etiqueta preparada: <b>${money(info.price_cents)}</b>. Ainda não foi cobrada.</p><div class="row"><button type="button" id="lbBuy">Comprar e gerar (${money(info.price_cents)})</button>${drop}</div>`;
+    act('lbBuy', async () => {
+      if (!confirm(`Comprar a etiqueta por ${money(info.price_cents)}? O valor sai do seu saldo no Melhor Envio.`)) return;
+      const out = await me({action:'buy', order_id: o.id, confirm_price_cents: info.price_cents});
+      await reload(); link(out.url);
+    });
+  } else if (info.status === 'canceled') {
+    box.innerHTML = `<p class="mut">Etiqueta cancelada no Melhor Envio.</p><div>${drop}</div>`;
+  } else {
+    const falta = info.status === 'released' && !info.generated;
+    box.innerHTML = `<p>${falta ? 'Etiqueta paga. Falta gerar.' : 'Etiqueta comprada.'}</p><div><button type="button" id="lbPrint">${falta ? 'Gerar e imprimir (sem nova cobrança)' : 'Imprimir etiqueta'}</button></div>`;
+    act('lbPrint', async () => { const out = await me({action: falta ? 'buy' : 'print', order_id: o.id}); if (falta) await reload(); link(out.url); });
+  }
+  act('lbDrop', async () => { if (confirm('Descartar esta etiqueta?')) { await me({action:'discard', order_id: o.id}); await reload(); } });
+}
 
 async function detail(id) {
   const [o] = await list(`orders?select=*,order_items(*),order_notes(note)&id=eq.${Number(id)}`);
   if (!o) return say('Pedido não encontrado.');
   const next = {aguardando_pagamento:['cancelado'], pago:['enviado','cancelado'], enviado:['entregue','cancelado'], entregue:[], cancelado:[]}[o.status];
   const a = o.shipping || {};
-  $('#view').innerHTML = `<div><button class="sec" data-back>← Voltar</button></div><h1>Pedido #${o.id} ${tag(o.status)}</h1><div class="cols">${card('Itens', table(['Produto','Cor','Tam.','Qtd.','Valor'], o.order_items.map(i => [esc(i.product_name), esc(i.color), esc(i.size), i.quantity, money(i.unit_price_cents * i.quantity)])) + `<p>Desconto: ${money(o.discount_cents)} ${esc(o.coupon_code)}<br>Frete: ${money(o.shipping_cents)}<br><b>Total: ${money(o.total_cents)}</b></p><p class="mut">Pagamento: ${o.paid_at ? 'confirmado em ' + day(o.paid_at) + ' · MP ' + esc(o.mercadopago_payment_id) : 'não confirmado'}</p>`)}${card('Entrega', `<p>${esc(a.name)}<br>${esc(a.street)}, ${esc(a.number)} ${esc(a.complement)}<br>${esc(a.district)} · ${esc(a.city)}/${esc(a.state)}<br>CEP ${esc(a.cep)}<br>Telefone ${esc(a.phone)}<br>CPF ${esc(a.cpf)}</p>`)}</div><form class="card" id="editOrder"><div class="row"><label>Transportadora<input name="carrier" maxlength="60" value="${esc(o.carrier)}"></label><label>Código de rastreio<input name="tracking_code" maxlength="60" value="${esc(o.tracking_code)}"></label><label>Mudar status<select name="status"><option value="">Manter</option>${next.map(s => `<option value="${s}">${NAMES[s]}</option>`).join('')}</select></label></div><label>Anotação interna<textarea name="admin_note" maxlength="1000">${esc(note(o))}</textarea></label><button>Salvar</button><p class="mut">“Pago” só é marcado pelo Mercado Pago. Cancelar é definitivo.</p></form>`;
+  $('#view').innerHTML = `<div><button class="sec" data-back>← Voltar</button></div><h1>Pedido #${o.id} ${tag(o.status)}</h1><div class="cols">${card('Itens', table(['Produto','Cor','Tam.','Qtd.','Valor'], o.order_items.map(i => [esc(i.product_name), esc(i.color), esc(i.size), i.quantity, money(i.unit_price_cents * i.quantity)])) + `<p>Desconto: ${money(o.discount_cents)} ${esc(o.coupon_code)}<br>Frete: ${money(o.shipping_cents)}<br><b>Total: ${money(o.total_cents)}</b></p><p class="mut">Pagamento: ${o.paid_at ? 'confirmado em ' + day(o.paid_at) + ' · MP ' + esc(o.mercadopago_payment_id) : 'não confirmado'}</p>`)}${card('Entrega', `<p>${esc(a.name)}<br>${esc(a.street)}, ${esc(a.number)} ${esc(a.complement)}<br>${esc(a.district)} · ${esc(a.city)}/${esc(a.state)}<br>CEP ${esc(a.cep)}<br>Telefone ${esc(a.phone)}<br>CPF ${esc(a.cpf)}</p>`)}</div>${o.status === 'pago' || o.me_label_id ? card('Etiqueta (Melhor Envio)', '<div id="labelBox"><button type="button" id="lbOpen">Gerar etiqueta</button></div>') : ''}<form class="card" id="editOrder"><div class="row"><label>Transportadora<input name="carrier" maxlength="60" value="${esc(o.carrier)}"></label><label>Código de rastreio<input name="tracking_code" maxlength="60" value="${esc(o.tracking_code)}"></label><label>Mudar status<select name="status"><option value="">Manter</option>${next.map(s => `<option value="${s}">${NAMES[s]}</option>`).join('')}</select></label></div><label>Anotação interna<textarea name="admin_note" maxlength="1000">${esc(note(o))}</textarea></label><button>Salvar</button><p class="mut">“Pago” só é marcado pelo Mercado Pago. Cancelar é definitivo.</p></form>`;
+  const open = $('#lbOpen');
+  if (open) open.addEventListener('click', () => busy(open, () => labelPanel(o)));
   onSubmit($('#editOrder'), async f => {
     if (f.status === 'cancelado' && !confirm('Cancelar o pedido? Não dá para desfazer. Se já foi pago, faça o reembolso no Mercado Pago.')) return;
     if (!f.status) delete f.status;
@@ -204,6 +275,7 @@ async function show(name) {
 function wire() {
   document.querySelectorAll('.chart i').forEach(i => i.style.height = i.dataset.h + '%');
   if ($('#out2')) $('#out2').onclick = logout;
+  wireFrete();
   document.querySelectorAll('form[data-product]').forEach(el => onSubmit(el, async f => {
     const price_cents = cents(f.price);
     if (!(price_cents >= 100 && price_cents <= 10000000)) throw new Error('Preço inválido.');
@@ -292,5 +364,11 @@ document.addEventListener('click', e => {
   else if (d.del && confirm('Excluir o cupom ' + d.del + '?')) busy(b, async () => { await write('coupons?code=eq.' + encodeURIComponent(d.del), 'DELETE'); await show(current); });
 });
 
+/* volta da autorização do Melhor Envio */
+const back = new URLSearchParams(location.search).get('me');
+if (back) {
+  history.replaceState(null, '', location.pathname); current = 'Configurações';
+  setTimeout(() => say(back === 'ok' ? 'Melhor Envio conectado.' : back === 'vencido' ? 'A autorização venceu. Clique em conectar de novo.' : 'Não foi possível conectar ao Melhor Envio. Confira o Client ID, o Secret e a URL de redirecionamento.'), 800);
+}
 if (ses) enter().catch(() => { save(null); login(); }); else login();
 })();

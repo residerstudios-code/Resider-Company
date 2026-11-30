@@ -38,3 +38,5 @@ td input{min-width:80px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#eee;color:#000;border-radius:10px;padding:10px 16px;max-width:92vw}
 #msg:empty{display:none}
 @media(max-width:700px){#app{display:block}#menu{display:flex}#menu{flex-direction:row;overflow-x:auto;position:sticky;top:0;border:0;padding:8px}#menu b{display:none}#menu button{white-space:nowrap}#view{padding:12px}}
+fieldset{border:0;padding:0;display:grid;gap:8px}
+a.btnlink{color:#9db8ff;font-weight:600}
