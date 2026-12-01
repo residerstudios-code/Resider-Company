@@ -1,7 +1,7 @@
 /* Animações no estilo Apple: janelas nascem de uma gota de vidro no botão tocado e voltam para ele.
    Só usa translate/scale/opacity em animações de uma vez, sem brigar com o transform do site nem rodar em loop. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate) return;
+  if (!Element.prototype.animate) return;   // roda mesmo com os efeitos de animação do aparelho desligados (pedido do dono da loja)
 
   // curva de mola (amortecimento z, frequência w) convertida para linear()
   const mola = (z, w) => {
