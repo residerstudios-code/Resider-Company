@@ -23,14 +23,15 @@
       if (!f || f.querySelector('.soc')) continue;
       const box = document.createElement('div');
       box.className = 'soc';
-      const ou = document.createElement('span'); ou.className = 'soc-ou'; ou.textContent = 'ou'; box.append(ou);
+      const ou = document.createElement('span'); ou.className = 'soc-ou'; ou.textContent = 'ou use seu e-mail';
       for (const p of ligados) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'soc-b soc-' + p; b.textContent = 'Continuar com ' + NOMES[p];
         b.addEventListener('click', () => entra(p, erro));
         box.append(b);
       }
-      f.querySelector('[type=submit]').after(box);
+      box.append(ou);                                 // o divisor fica embaixo dos botões
+      f.querySelector('h2').after(box);
       f.classList.add('com-soc');
     }
   }

@@ -1,18 +1,18 @@
-/* PC: o mouse desenha um traço amarelo "pipocado" sobre o banner: ponta grande no mouse, rastro que afina e some rápido */
+/* PC: o mouse desenha um traço branco "pipocado" sobre o banner: ponta grande no mouse, rastro que afina e some rápido */
 (() => {
   const area = document.querySelector('#banner .rb-in');
   if (!area || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const VIDA = 650;      // quanto tempo o rastro dura (ms)
-  const RAIO = 23;       // grossura do rastro perto do mouse
-  const PONTA = 50;      // tamanho da bola no mouse
+  const RAIO = 11;       // grossura do rastro perto do mouse
+  const PONTA = 22;      // tamanho da bola no mouse
   const PASSO = 4;       // distância entre os carimbos
   const CURVA = 14;      // distância mínima entre pontos do caminho
   const REDONDO = 14;    // quantos carimbos entram na suavização: maior = curva mais redonda
   const c = document.createElement('canvas'), g = c.getContext('2d');
   c.className = 'rb-risco'; c.setAttribute('aria-hidden', 'true'); area.append(c);
 
-  // forma chapada, como vetor: todos os círculos entram num caminho só e são pintados de um amarelo único
-  const COR = '#ffd600';
+  // forma chapada, como vetor: todos os círculos entram num caminho só e são pintados de um branco único
+  const COR = '#fff';
   const carimba = (x, y, r) => { if (r > .6) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832); } };
   const sorte = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };  // fixo por posição: não treme
 
