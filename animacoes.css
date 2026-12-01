@@ -12,3 +12,4 @@ html body #auth .soc .soc-b.soc-apple{background:#000;border-color:#000;color:#f
 html body #auth .acard .apane.com-soc{overflow-y:auto;justify-content:safe center;scrollbar-width:none}
 html body #auth .acard .apane.com-soc>*{flex-shrink:0}
 @media(max-height:700px){html body #auth .acard .apane.com-soc{padding-top:62px!important}html body #auth .soc .soc-b{min-height:46px}}
+html body #auth .soc .soc-b{display:flex;align-items:center;justify-content:center;gap:12px}html body #auth .soc .soc-b img{display:block;width:20px;height:20px;flex:none}

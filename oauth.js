@@ -27,6 +27,9 @@
       for (const p of ligados) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'soc-b soc-' + p; b.textContent = 'Continuar com ' + NOMES[p];
+        if (p === 'google') {   // símbolo oficial, do código de botão do Google
+          const g = new Image(20, 20); g.src = '/img/google-g.svg'; g.alt = ''; b.prepend(g);
+        }
         b.addEventListener('click', () => entra(p, erro));
         box.append(b);
       }
