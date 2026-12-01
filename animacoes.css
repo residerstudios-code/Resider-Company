@@ -13,3 +13,9 @@ html body #auth .acard .apane.com-soc{overflow-y:auto;justify-content:safe cente
 html body #auth .acard .apane.com-soc>*{flex-shrink:0}
 @media(max-height:700px){html body #auth .acard .apane.com-soc{padding-top:62px!important}html body #auth .soc .soc-b{min-height:46px}}
 html body #auth .soc .soc-b{display:flex;align-items:center;justify-content:center;gap:12px}html body #auth .soc .soc-b img{display:block;width:20px;height:20px;flex:none}
+/* Minha conta: aparece sem os atrasos de transição */
+html body .auth.auth.on:has(.m-acct){transition:opacity .18s}
+html body #auth#auth .acard.m-acct .vacct{transition:none!important}
+/* botão Meus pedidos (e os outros da conta) mais grossos, sem achatar */
+html body #auth#auth#auth .acard .vacct .abtn{min-height:48px!important;flex-shrink:0}
+html body #auth#auth#auth .acard .vacct .abtn.mp-abrir{min-height:56px!important;width:100%;font-size:13px}
