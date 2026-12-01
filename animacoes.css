@@ -25,3 +25,5 @@ html body #auth#auth#auth .acard .vacct .abtn.mp-abrir{min-height:56px!important
 .sair-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sair-bts button{min-height:50px;border-radius:999px;border:0;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:#102246}
 .sair-bts button.sim{background:#102246;color:#fff}
+/* fora do modo de login, a tela de entrar some na hora (não pisca ao abrir a conta) */
+html body #auth#auth .acard:not(.m-auth) .vauth{display:none!important}
