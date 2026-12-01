@@ -13,9 +13,15 @@ html body #auth .acard .apane.com-soc{overflow-y:auto;justify-content:safe cente
 html body #auth .acard .apane.com-soc>*{flex-shrink:0}
 @media(max-height:700px){html body #auth .acard .apane.com-soc{padding-top:62px!important}html body #auth .soc .soc-b{min-height:46px}}
 html body #auth .soc .soc-b{display:flex;align-items:center;justify-content:center;gap:12px}html body #auth .soc .soc-b img{display:block;width:20px;height:20px;flex:none}
-/* Minha conta: aparece sem os atrasos de transição */
-html body .auth.auth.on:has(.m-acct){transition:opacity .18s}
-html body #auth#auth .acard.m-acct .vacct{transition:none!important}
 /* botão Meus pedidos (e os outros da conta) mais grossos, sem achatar */
 html body #auth#auth#auth .acard .vacct .abtn{min-height:48px!important;flex-shrink:0}
 html body #auth#auth#auth .acard .vacct .abtn.mp-abrir{min-height:56px!important;width:100%;font-size:13px}
+/* confirmação de saída da conta */
+.sair{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.sair::backdrop{background:rgba(10,16,30,.34)}
+.sair-card{box-sizing:border-box;width:min(360px,calc(100vw - 40px));padding:24px 20px 20px;text-align:center;color:#101014;background:rgba(238,239,244,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 24px 70px rgba(8,14,30,.28)}
+.sair-card h2{margin:0 0 6px;font-size:19px;font-weight:600}
+.sair-card p{margin:0 0 18px;font-size:14px;color:#2f3441}
+.sair-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sair-bts button{min-height:50px;border-radius:999px;border:0;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:#102246}
+.sair-bts button.sim{background:#102246;color:#fff}

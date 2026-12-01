@@ -37,12 +37,6 @@
     const a = centro(de), b = centro(ate);
     const sx = Math.max(.08, Math.min(1, de.width / ate.width)), sy = Math.max(.05, Math.min(1, de.height / ate.height));
     const raio = getComputedStyle(card).borderTopLeftRadius;
-    // Minha conta: entrada curta, com o conteúdo já inteiro (sem gota, desfoque ou cascata)
-    if (card.classList.contains('m-acct')) {
-      card.animate([{opacity: 0, translate: '0 18px', scale: '.95'}, {opacity: 1, translate: '0 0', scale: '1'}], {duration: 300, easing: SUAVE});
-      abertas.set(card, {de: fresca ? de : null, ate, raio});
-      return;
-    }
     const anim = card.animate([
       {translate: `${a.x - b.x}px ${a.y - b.y}px`, scale: `${sx} ${sy}`, borderRadius: '50%', opacity: .35},
       {opacity: 1, offset: .22},
@@ -106,6 +100,7 @@
   // "Meus pedidos" e Pix são criados só na primeira vez
   new MutationObserver(() => {
     const p = q('.mp'); if (p && p.querySelector('.mp-card')) vigia(p, p.querySelector('.mp-card'), () => !p.hidden);
+    const s = q('.sair'); if (s) vigia(s, s.querySelector('.sair-card'), () => s.classList.contains('on'));
     const x = q('.rcpix'); if (x && x.querySelector('.rcpix-card')) vigia(x, x.querySelector('.rcpix-card'), () => x.classList.contains('on'));
   }).observe(document.body, {childList: true});
 

@@ -49,3 +49,19 @@ afterLogin = function () {
     if (!$('#sName').value) $('#sName').value = sess.name || '';   // nome que veio do Google ou do cadastro
   }, 2200);
 };
+
+/* Sair da conta: pergunta antes. */
+(() => {
+  const d = document.createElement('dialog');
+  d.className = 'sair';
+  d.setAttribute('aria-labelledby', 'sairTit');
+  d.innerHTML = '<div class="sair-card"><h2 id="sairTit">Sair da conta?</h2><p>Tem certeza que quer sair?</p><div class="sair-bts"><button type="button" class="nao" autofocus>Não</button><button type="button" class="sim">Sim</button></div></div>';
+  document.body.append(d);
+  const fecha = () => { d.classList.remove('on'); if (d.open) d.close(); };
+  $('#logout').onclick = $('#acOut').onclick = () => { d.showModal(); d.classList.add('on'); };
+  d.querySelector('.nao').onclick = fecha;
+  d.querySelector('.sim').onclick = () => { fecha(); doLogout(); };
+  d.addEventListener('close', () => d.classList.remove('on'));
+  d.addEventListener('click', e => { if (e.target === d) fecha(); });   // tocar fora = não
+  d.addEventListener('keydown', e => e.stopPropagation());              // Esc fecha só a pergunta
+})();
