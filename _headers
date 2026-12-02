@@ -7,6 +7,16 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# HTML, JavaScript e CSS: sempre revalidar para evitar que visitantes usem versoes antigas apos uma atualizacao.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
 # Cache das imagens (vale no Cloudflare Pages; o GitHub Pages ignora este arquivo).
 # 1 dia: se trocar uma imagem sem mudar o nome, quem ja visitou ve a nova em ate 1 dia.
 /img/*
