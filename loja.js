@@ -2,7 +2,7 @@
 window.LOJA={
   nomeLegal:'Murilo Krich',   // seu nome completo ou a razão social
   documento:'13261407956',   // CNPJ (ou CPF, se vender como pessoa física)
-  endereco:'',    // endereço para contato
+  endereco:'Porto União/SC',    // endereço para contato
   email:'resider.studios@gmail.com',       // e-mail público de atendimento e privacidade; newsletter desativada
   whatsapp:'(42) 99809-8551',    // com DDD
   contasAtivas:true, // cadastro/login habilitado
