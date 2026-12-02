@@ -67,15 +67,20 @@
     return e;
   }
 
-  // confere com o servidor se o CEP existe e bate com a cidade e o estado
-  async function conferePeloCep(cep) {
+  // pergunta ao servidor se o CEP existe (guarda a resposta); null = não deu para saber
+  async function consultaCep(cep) {
     let r = cache.get(cep);
     if (!r) {
       try { r = await api('/functions/v1/check-cep', { method: 'POST', body: { cep }, token: await token() }); }
-      catch (x) { if (x && x.status === 401) throw x; return []; }   // serviço fora do ar: não trava a compra
-      if (r && r.found !== null) cache.set(cep, r);
+      catch (x) { if (x && x.status === 401) throw x; return null; }   // serviço fora do ar: não trava a compra
+      if (r && r.found !== null && r.found !== undefined) cache.set(cep, r);
     }
-    if (!r || r.found === null || r.found === undefined) return [];
+    return r && (r.found === true || r.found === false) ? r : null;
+  }
+  // confere se o CEP existe e bate com a cidade e o estado
+  async function conferePeloCep(cep) {
+    const r = await consultaCep(cep);
+    if (!r) return [];
     if (r.found === false) return [['sCep', 'CEP ' + mascara(cep) + ' não encontrado']];
     const e = [];
     if (r.uf && val('sUf') && r.uf !== val('sUf')) e.push(['sUf', 'CEP é de ' + r.uf]);
@@ -105,6 +110,18 @@
       if (f) $id('eShip').textContent = '';   // o aviso antigo do CPF fica só embaixo do campo
     };
     el.addEventListener('input', tira); el.addEventListener('change', tira);
+  });
+  /* CEP: o ✓ verde só aparece depois que o CEP foi encontrado de verdade; se não existir, avisa na hora */
+  let vezCep = 0;
+  $id('sCep').addEventListener('input', async () => {
+    const d = dig(val('sCep')), w = $id('sCep').closest('.ff'), minha = ++vezCep;
+    w.removeAttribute('data-ok');
+    if (d.length !== 8 || /^0+$/.test(d)) return;
+    let r = null;
+    try { r = await consultaCep(d); } catch (_) {}
+    if (minha !== vezCep) return;   // a pessoa já mudou o CEP
+    if (r && r.found === false) ferr('sCep', 'CEP ' + mascara(d) + ' não encontrado');
+    else if (r && r.found === true) w.dataset.ok = 'true';
   });
   // ao abrir o formulário de novo, começa sem avisos
   new MutationObserver(limpaTudo).observe($id('acard'), { attributes: true, attributeFilter: ['class'] });
