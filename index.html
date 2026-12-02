@@ -2305,15 +2305,7 @@ fetch(SB+'products?select=id,price_cents',{headers:SBH}).then(r=>r.ok?r.json():[
     if(performance.now()-lt>90)vel=0; // parou de mexer antes de soltar: sem inércia
     vel=Math.max(-1.6,Math.min(1.6,vel));kick()};
   card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
-  if(fine){
-    sec.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse'||drag)return;
-      const r=card.getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2;
-      const nx=Math.max(-1,Math.min(1,(e.clientX-mx)/(innerWidth/2))),ny=Math.max(-1,Math.min(1,(e.clientY-my)/(innerHeight/2)));
-      tx=nx*24;ty=-ny*9;kick();
-    });
-    sec.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});
-  }
+  // Movimento por hover do mouse desativado; arrastar manualmente continua funcionando.
 })();
 </script>
 
