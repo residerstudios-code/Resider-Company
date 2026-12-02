@@ -4,7 +4,7 @@ window.LOJA={
   documento:'13261407956',   // CNPJ (ou CPF, se vender como pessoa física)
   endereco:'',    // endereço para contato
   email:'resider.studios@gmail.com',       // e-mail público de atendimento e privacidade; newsletter desativada
-  whatsapp:'',    // com DDD
+  whatsapp:'(42) 99809-8551',    // com DDD
   contasAtivas:true, // cadastro/login habilitado
   vendasAtivas:true, // Checkout Mercado Pago ativo; confirmação exclusivamente pelo webhook
   supabaseUrl:'https://mxnrxgrlrhofllesgxzm.supabase.co',
