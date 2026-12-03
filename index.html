@@ -840,11 +840,10 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
 
 
 <header>
-  <nav class="hl hnav" aria-label="Principal"><a class="glass pill" href="#sobre" id="aboutBtn">Sobre</a><a class="glass pill" href="#hero">Camisetas</a><a class="glass pill" href="https://wa.me/5542998098551" target="_blank" rel="noopener noreferrer">Contato</a></nav>
+  <div class="hl hnav"><button class="glass round" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <a class="brand glass" href="#top" aria-label="Resider Company"><img class="brand-logo" src="img/logo-resider.webp" alt="" draggable="false"><span class="brand-t">Resider<small>Company</small></span></a>
   <div class="hr">
     <button class="glass pill" id="curBtn" aria-label="Moeda"><span style="font-size:12px;letter-spacing:.08em">BRL</span></button>
-    <button class="glass round" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="glass round" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="glass round" id="accBtn" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     <button class="glass round" id="ordBtn" aria-label="Meus pedidos" title="Meus pedidos"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg></button>
@@ -855,9 +854,16 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
   <div class="menu-card">
     <div class="menu-top"><b>Menu</b><button type="button" id="menuX" aria-label="Fechar menu">✕</button></div>
     <a href="#hero">Camisetas</a>
-    <a href="#sobre">Sobre</a>
-    <a href="trocas.html">Trocas e devoluções</a>
+    <a href="#sobre" id="aboutBtn">Sobre a marca</a>
     <a href="https://wa.me/5542998098551" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <p>Ajuda</p>
+    <a class="m2" href="contato.html">Contato</a>
+    <a class="m2" href="envio.html">Envio e prazos</a>
+    <a class="m2" href="trocas.html">Trocas e devoluções</a>
+    <a class="m2" href="pagamento.html">Pagamento</a>
+    <p>Institucional</p>
+    <a class="m2" href="privacidade.html">Privacidade</a>
+    <a class="m2" href="termos.html">Termos de uso</a>
   </div>
 </dialog>
 
@@ -2469,7 +2475,7 @@ html footer .marca-txt p{font-size:13px;line-height:1.7;margin:0;opacity:.75}
 <script src="/sacola.js?v=2"></script>
 <link rel="stylesheet" href="/ajustes.css?v=16"><link rel="stylesheet" href="/paineis.css?v=3"><link rel="stylesheet" href="/animacoes.css?v=8">
 <link rel="stylesheet" href="/hover.css?v=1">
-<link rel="stylesheet" href="/menu.css?v=1">
+<link rel="stylesheet" href="/menu.css?v=2">
 <script src="/pedidos.js?v=5"></script><script src="/frete.js?v=1"></script><script src="/validacao.js?v=4"></script><script src="/efeitos.js?v=7"></script><script src="/animacoes.js?v=7"></script><script src="/oauth.js?v=3"></script><script src="/conta.js?v=3"></script>
 <script src="/menu.js?v=1"></script>
 </body></html>
