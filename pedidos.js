@@ -121,6 +121,12 @@ function cartao(o) {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(o.tracking_code); b.textContent = 'Copiado'; } catch { toast('Selecione o código para copiar'); }
     }));
+    // pedido dos Correios: abre o site oficial de rastreamento (ele mostra por onde o pacote passou) e já copia o código
+    if (/correios/i.test(o.carrier || '')) r.append(botao('mp-link', 'Ver rastreamento', () => {
+      const copiou = navigator.clipboard && navigator.clipboard.writeText(o.tracking_code);
+      window.open('https://www.correios.com.br/home-page-2024/rastreamento', '_blank', 'noopener');
+      if (copiou) copiou.then(() => toast('Código copiado. Cole no campo dos Correios.')).catch(() => {});
+    }));
     c.append(bloco(r));
   }
 
