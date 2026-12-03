@@ -30,12 +30,9 @@ html body header #menuBtn{display:inline-grid;place-items:center}
 @media(hover:hover){.menu-nav a:hover,.menu-nav .mi:hover,.menu-nav a.m2:hover{background:#102246;color:#fff;padding-left:24px}}
 .menu-zap{flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#102246;color:#fff;text-decoration:none;font:600 14px var(--font)}
 .menu[open] .menu-card{animation:menu-entra .5s cubic-bezier(.22,1,.36,1) both}
-.menu[open] .menu-nav>*,.menu[open] .menu-zap{animation:menu-item .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.1s + var(--i,0)*35ms)}
-.menu.saindo .menu-card{animation:menu-sai .28s cubic-bezier(.4,0,1,1) both}
 .menu.saindo::backdrop{animation:menu-fundo .28s ease reverse both}
 @keyframes menu-entra{from{transform:translateX(-108%)}to{transform:none}}
 @keyframes menu-sai{from{transform:none}to{transform:translateX(-108%)}}
-@keyframes menu-item{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes menu-fundo{from{opacity:0}to{opacity:1}}
 
 /* nome da marca no topo: largo, letras bem separadas */
@@ -52,3 +49,25 @@ html body header .brand:not(#_):not(#__):not(#___) .brand-t small{letter-spacing
 }
 @media(max-width:389px){html body header .brand:not(#_):not(#__):not(#___){font-size:11px;gap:7px;margin:0 4px 0 0}html body header .brand:not(#_):not(#__) .brand-logo{width:20px;height:20px}}
 @media(max-width:339px){html body header .brand:not(#_):not(#__) .brand-logo{display:none}}
+
+/* botões do menu: lista limpa com linhas finas, sem ícones nem pílulas brancas */
+.menu-card .menu-top button{background:transparent;color:#102246;font-size:18px;font-weight:300}
+.menu-nav{gap:0;padding:0 6px}
+.menu-nav svg{display:none}
+.menu .menu-nav a,.menu .menu-nav .mi{min-height:50px;padding:0 2px;border-radius:0;background:transparent;border-bottom:1px solid rgba(16,34,70,.12);font:400 13px var(--font);letter-spacing:.16em;text-transform:uppercase;transition:opacity .2s,padding .25s}
+.menu .menu-nav a.m2{min-height:34px;border:0;letter-spacing:0;text-transform:none;font-size:14px;opacity:.75}
+.menu-nav p{margin:20px 0 4px;padding:0 2px;font-size:10px}
+html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;scale:1}
+@media(hover:hover){html body .menu .menu-nav :is(a,.mi):hover:not(#_):not(#__):not(#___){translate:none;scale:1;background:transparent;color:#102246;padding-left:10px;opacity:1}}
+.menu .menu-zap{min-height:48px;border-radius:999px;font:500 11px var(--font);letter-spacing:.18em;text-transform:uppercase}
+
+/* skeleton enquanto o menu abre */
+.menu-corpo{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.menu-corpo>.menu-nav,.menu-corpo>.menu-zap{transition:opacity .3s}
+.menu.carregando .menu-corpo>.menu-nav,.menu.carregando .menu-corpo>.menu-zap{opacity:0;pointer-events:none;transition:none}
+.menu-esq{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 6px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu.carregando .menu-esq{opacity:1;visibility:visible;transition:none}
+.menu-esq i{flex:none;display:block;height:50px;border-bottom:1px solid rgba(16,34,70,.08);position:relative}
+.menu-esq i::before{content:"";position:absolute;left:2px;top:19px;height:12px;width:var(--w,40%);border-radius:6px;background:linear-gradient(90deg,rgba(16,34,70,.09) 30%,rgba(16,34,70,.2) 50%,rgba(16,34,70,.09) 70%) 0 0/220% 100%;animation:menu-brilho .9s linear infinite}
+.menu-esq b{margin-top:auto;flex:none;height:48px;border-radius:999px;background:rgba(16,34,70,.12)}
+@keyframes menu-brilho{from{background-position:120% 0}to{background-position:-100% 0}}
