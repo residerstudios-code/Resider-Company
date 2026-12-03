@@ -157,19 +157,21 @@
     addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
   }, true);
 
-  // seções aparecem suavemente ao rolar (uma vez só)
+  // scroll reveal: os blocos surgem ao rolar para baixo e se rearmam quando voltam para baixo da tela
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => {
     let n = 0;
     es.forEach(e => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target); e.target.classList.remove('surge');
-      e.target.animate([{opacity: 0, translate: '0 38px', scale: '.965'}, {opacity: 1, translate: '0 0', scale: '1'}],
-        {duration: 900, delay: n++ * 90, easing: SUAVE, fill: 'backwards'});
+      const el = e.target;
+      if (!e.isIntersecting) { if (e.boundingClientRect.top >= innerHeight) el.classList.add('surge'); return; }
+      if (e.intersectionRatio < .12 || !el.classList.contains('surge')) return;
+      el.classList.remove('surge');
+      el.animate([{opacity: 0, translate: '0 48px', scale: '.96'}, {opacity: 1, translate: '0 0', scale: '1'}],
+        {duration: 900, delay: Math.min(n++, 6) * 100, easing: SUAVE, fill: 'backwards'});
     });
-  }, {threshold: .12});
-  document.querySelectorAll('#banner .rb-in,#novidades .rowhead,#t1>*,footer .news,footer .marca-txt,footer .fbot>*').forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight) return;   // o que já está na tela fica como está
-    el.classList.add('surge'); io.observe(el);
+  }, {threshold: [0, .12]});
+  document.querySelectorAll('#banner .rb-in,#novidades .rowhead,#t1>*,footer .news>*,footer .marca-txt>*,footer .fbot>*,footer .lojaid,footer .copy').forEach(el => {
+    if (el.getBoundingClientRect().top >= innerHeight) el.classList.add('surge');   // o que já está na tela fica como está
+    io.observe(el);
   });
 })();
