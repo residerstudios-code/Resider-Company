@@ -166,11 +166,13 @@
       if (!e.isIntersecting) { if (e.boundingClientRect.top >= innerHeight) el.classList.add('surge'); return; }
       if (e.intersectionRatio < .12 || !el.classList.contains('surge')) return;
       el.classList.remove('surge');
+      // no rodapé só o brilho: mover textos próximos um a um fazia as letras se embolarem
+      if (el.closest('footer')) { el.animate([{opacity: 0}, {opacity: 1}], {duration: 700, easing: 'ease-out'}); return; }
       el.animate([{opacity: 0, translate: '0 48px', scale: '.96'}, {opacity: 1, translate: '0 0', scale: '1'}],
         {duration: 900, delay: Math.min(n++, 6) * 100, easing: SUAVE, fill: 'backwards'});
     });
   }, {threshold: [0, .12]});
-  document.querySelectorAll('#banner .rb-in,#novidades .rowhead,#t1>*,footer .news>*,footer .marca-txt>*,footer .fbot>*,footer .lojaid,footer .copy').forEach(el => {
+  document.querySelectorAll('#banner .rb-in,#novidades .rowhead,#t1>*,footer .news,footer .marca-txt,footer .fbot,footer .lojaid,footer .copy').forEach(el => {
     if (el.getBoundingClientRect().top >= innerHeight) el.classList.add('surge');   // o que já está na tela fica como está
     io.observe(el);
   });
