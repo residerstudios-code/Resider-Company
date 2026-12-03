@@ -85,3 +85,7 @@ html body #modal#modal .mbox{max-height:var(--jh)!important;overflow-y:auto!impo
 /* contraste do texto sobre o vidro fosco */
 html body #modal#modal .mbox :is(.mtxt p,.cat,.lbl,small),html body #auth#auth#auth .acard :is(p,label,dt),html body .rcpix.rcpix .rcpix-card :is(.rcpix-note,.rcpix-help){color:#2f3441!important}
 html body #modal#modal .mbox .sizes button:not(.on):not(.sel):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px rgba(16,34,70,.28)!important}
+
+/* foco e ações da conta em ciano claro */
+html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#55CDE8!important}
+html body #auth#auth #acEdit{background:#A5EFFF!important;border-color:#A5EFFF!important;color:#101820!important}
