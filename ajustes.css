@@ -60,3 +60,11 @@ html body .ff[data-ok="true"] .ferr::after{content:none}
 @media(max-width:420px){html body header .round:not(#_):not(#__){width:44px;height:44px}html body header .brand:not(#_):not(#__){min-height:44px}}
 @media(max-width:359px){html body header .round:not(#_):not(#__){width:40px;height:42px}html body header .hr:not(#_){gap:2px}html body header .brand:not(#_):not(#__){padding-left:7px;padding-right:7px}}
 @media(min-width:861px){html body header .round:not(#_):not(#__){width:58px;height:38px}html body header .round svg:not(#_):not(#__){width:18px;height:18px}html body header .pill:not(#_):not(#__){height:38px;padding:0 20px;font-size:11px}html body header .pill span:not(#_):not(#__){font-size:11px!important}html body header .brand:not(#_):not(#__){min-height:38px;padding:6px 18px;font-size:11px}}
+
+/* banner: fundo azul marinho liso, só os modelos no meio, sem o nome escrito */
+html body #banner .rb-txt,html body #banner .rb-tag,html body #banner .rb-face.back b{display:none!important}
+html body #banner .rb-in{display:block;margin-inline:auto}
+html body #banner .rb-in .rb-3d{margin-inline:auto}
+html body #banner .rb-face,html body #banner .rb-face.back{background:#102246}
+html body #banner .rb-dock .rb-i:not(#_):not(#__){color:#fff!important;opacity:1}
+html body #banner .rb-dock .rb-i svg:not(#_):not(#__){stroke:#fff!important}
