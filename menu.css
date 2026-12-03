@@ -71,3 +71,8 @@ html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;s
 .menu-esq i::before{content:"";position:absolute;left:2px;top:19px;height:12px;width:var(--w,40%);border-radius:6px;background:linear-gradient(90deg,rgba(16,34,70,.09) 30%,rgba(16,34,70,.2) 50%,rgba(16,34,70,.09) 70%) 0 0/220% 100%;animation:menu-brilho .9s linear infinite}
 .menu-esq b{margin-top:auto;flex:none;height:48px;border-radius:999px;background:rgba(16,34,70,.12)}
 @keyframes menu-brilho{from{background-position:120% 0}to{background-position:-100% 0}}
+
+/* acento ciano nos elementos de ação do menu */
+.menu-top button,.menu .menu-zap{background:#A5EFFF!important;color:#101820!important}
+.menu .menu-nav a:focus-visible,.menu .menu-nav .mi:focus-visible{outline:2px solid #55CDE8!important;outline-offset:3px}
+.menu .menu-nav a:hover,.menu .menu-nav .mi:hover{color:#101820!important}
