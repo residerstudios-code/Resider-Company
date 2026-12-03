@@ -13,3 +13,5 @@
 @media(prefers-reduced-motion:reduce){.abre-txt>*{transition:none}}
 /* topo legível quando passa por cima do azul */
 html.sobre-abre body header .glass:not(#_):not(#__):not(#___):not(#____){background:rgba(242,243,247,.94)!important}
+/* celular: sem o botão Resider Company no topo */
+@media(max-width:760px){html body header .brand:not(#_):not(#__):not(#___):not(#____){visibility:hidden!important;pointer-events:none}}
