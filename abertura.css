@@ -17,8 +17,13 @@ html.sobre-abre body header .brand .brand-logo:not(#_):not(#__):not(#___),html.s
 /* celular: botões do topo bem menores */
 @media(max-width:760px){
   .abre{padding-top:54px}
-  html body header :is(#menuBtn,#searchBtn,#bagBtn):not(#_):not(#__):not(#___):not(#____){width:36px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important}
-  html body header :is(#menuBtn,#searchBtn,#bagBtn) svg:not(#_):not(#__):not(#___){width:15px!important;height:15px!important}
+  html body header :is(#menuBtn,#searchBtn,#bagBtn):not(#_):not(#__):not(#___):not(#____){width:42px!important;height:35px!important;min-width:0!important;min-height:0!important;padding:0!important}
+  html body header :is(#menuBtn,#searchBtn,#bagBtn) svg:not(#_):not(#__):not(#___){width:17px!important;height:17px!important}
   html body header .brand:not(#_):not(#__):not(#___):not(#____){grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;height:30px!important;min-height:0!important;padding:0 11px!important;margin:0!important;gap:6px!important;font-size:8.5px!important}
   html body header .brand .brand-logo:not(#_):not(#__):not(#___){width:16px!important;height:16px!important}
+}
+/* PC: botões redondos um pouco maiores (o do nome não muda) */
+@media(min-width:861px){
+  html body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn):not(#_):not(#__):not(#___):not(#____){width:64px!important;height:43px!important}
+  html body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn) svg:not(#_):not(#__):not(#___){width:20px!important;height:20px!important}
 }
