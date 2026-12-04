@@ -2,21 +2,21 @@
 @media(max-width:700px){html body header .round,html body header #curBtn{width:44px}html body header .hr{gap:5px}html body header .brand{padding-left:10px;padding-right:10px}}
 @media(max-width:420px){html body header .round,html body header #curBtn{width:38px;height:38px}html body header .hr{gap:4px}}
 /* ===== botões minimalistas: vidro transparente e liso, sem degradê ===== */
-html body :is(.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel):not(header *){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(20,86,92,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(20,86,92,.06)!important}
+html body :is(.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel):not(header *){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(16,34,70,.06)!important}
 html body :is(.hero .glass:not(.panel),.nav-arrow,.sz,.sw,.sd):not(header *)::after{background-image:none!important;box-shadow:none!important;opacity:0!important}
-html body :is(.sz:not(.sel),.sd:not(.sel)):not(#_){color:#14565c!important}
-html body .sw.sel:not(#_){border:2px solid #14565c!important}
-html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel){background-color:rgba(20,86,92,.9)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 2px 10px rgba(20,86,92,.14)!important}
+html body :is(.sz:not(.sel),.sd:not(.sel)):not(#_){color:#102246!important}
+html body .sw.sel:not(#_){border:2px solid #102246!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel){background-color:rgba(16,34,70,.9)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 2px 10px rgba(16,34,70,.14)!important}
 html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button){transition:transform .18s ease,background-color .18s ease!important}
 html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button):active{transform:scale(.96)}
 /* azul: cor chapada e parada, sem brilho, degradê ou lente */
-html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__){background:#8fc7cd!important;border:1px solid #14565c!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important;filter:none!important;color:#062d30!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__){background:#102246!important;border:1px solid #102246!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;text-shadow:none!important;filter:none!important}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::before,html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::after{content:none!important}
 html body :is(.btn.dark,.abtn,.sz.sel,.sd.sel)>canvas{display:none!important}
 /* demais botões fora do topo: vidro simples, só um desfoque leve */
-html body :is(.glass,.nav-arrow,.sz,.sd,.qty button,.sw):not(header *):not(.panel):not(.dark):not(.abtn):not(.sel):not(.toast):not(#_){background:rgba(255,255,255,.3)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 0 0 1px rgba(20,86,92,.09)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+html body :is(.glass,.nav-arrow,.sz,.sd,.qty button,.sw):not(header *):not(.panel):not(.dark):not(.abtn):not(.sel):not(.toast):not(#_){background:rgba(255,255,255,.3)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 0 0 1px rgba(16,34,70,.09)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
 html body :is(.glass,.nav-arrow,.sz,.sd,.sw):not(header *):not(.panel):not(#_)::after{content:none!important}
-html body .sw.sw.sw.sel:not(#_):not(#__){border:2px solid #14565c!important}
+html body .sw.sw.sw.sel:not(#_):not(#__){border:2px solid #102246!important}
 /* contorno azul de foco: só para quem navega pelo teclado (Tab) */
 html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.teclado) body :is(a,button,input,select,summary):focus-visible{outline:0!important}
 html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(20,20,40,.1)!important}
@@ -42,9 +42,9 @@ html body header #curBtn{display:none!important}
 .frete-box{margin:14px 0 4px;font-size:13px;line-height:1.5}
 .frete-box fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .frete-box legend{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
-.frete-box label{display:flex;align-items:center;gap:10px;border:1px solid rgba(20,86,92,.18);border-radius:12px;padding:10px 12px;cursor:pointer}
+.frete-box label{display:flex;align-items:center;gap:10px;border:1px solid rgba(16,34,70,.18);border-radius:12px;padding:10px 12px;cursor:pointer}
 .frete-box label span{flex:1;min-width:0}
-.frete-box input{accent-color:#14565c}
+.frete-box input{accent-color:#102246}
 .frete-total{font-weight:600;margin-top:10px}
 #acard .frete-box{overflow-wrap:anywhere}
 
@@ -63,16 +63,12 @@ html body .ff[data-ok="true"] .ferr::after{content:none}
 
 
 /* ===== identidade Resider: ciano claro nos controles e estados interativos ===== */
-:root{--resider-accent:#8fc7cd;--resider-accent-hover:#8fc7cd;--resider-accent-ink:#101820}
+:root{--resider-accent:#A5EFFF;--resider-accent-hover:#86E4F7;--resider-accent-ink:#101820}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta){background:var(--resider-accent)!important;background-color:var(--resider-accent)!important;border-color:var(--resider-accent)!important;color:var(--resider-accent-ink)!important;box-shadow:none!important;text-shadow:none!important}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta):hover{background:var(--resider-accent-hover)!important;border-color:var(--resider-accent-hover)!important;color:var(--resider-accent-ink)!important}
 html body :is(.sz.sel,.sd.sel,.sw.sel){outline:2px solid var(--resider-accent)!important;outline-offset:2px}
 html body .sw.sel{border-color:var(--resider-accent)!important}
 html body :is(.dots button.on,.bn-dots button.on){background:var(--resider-accent)!important}
-html body :is(a,button,input,select,summary):focus-visible{outline-color:#5fadb5!important}
-html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#5fadb5!important}
-html body .frete-box input{accent-color:#5fadb5!important}
-
-/* botões principais: preenchimento forte no ciano azulado */
-html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel,.sair-bts button.sim,.menu-zap):not(#_):not(#__):not(#___):not(#____){background:#14565c!important;border-color:#14565c!important;color:#fff!important}
-@media(hover:hover){html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel,.sair-bts button.sim,.menu-zap):not(:disabled):hover:not(#_):not(#__):not(#___):not(#____){background:#1b717a!important;border-color:#1b717a!important}}
+html body :is(a,button,input,select,summary):focus-visible{outline-color:#55CDE8!important}
+html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#55CDE8!important}
+html body .frete-box input{accent-color:#55CDE8!important}

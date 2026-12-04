@@ -27,3 +27,6 @@ html.sobre-abre body header .brand .brand-logo:not(#_):not(#__):not(#___),html.s
   html body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn):not(#_):not(#__):not(#___):not(#____){width:70px!important;height:46px!important}
   html body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn) svg:not(#_):not(#__):not(#___){width:21px!important;height:21px!important}
 }
+
+/* botões do topo legíveis sobre o banner de abertura */
+html.sobre-abre body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){background:rgba(16,34,70,.88)!important}
