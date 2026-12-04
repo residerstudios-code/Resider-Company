@@ -76,3 +76,25 @@ html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;s
 .menu-top button,.menu .menu-zap{background:#8fc7cd!important;color:#101820!important}
 .menu .menu-nav a:focus-visible,.menu .menu-nav .mi:focus-visible{outline:2px solid #5fadb5!important;outline-offset:3px}
 .menu .menu-nav a:hover,.menu .menu-nav .mi:hover{color:#101820!important}
+
+
+/* Cabeçalho mobile: exibe somente o isotipo da Resider */
+@media (max-width:760px){
+  html body header .brand{
+    justify-self:center!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    box-sizing:border-box;
+    margin:0 auto!important;
+    padding:8px!important;
+    gap:0!important;
+  }
+  html body header .brand .brand-t{display:none!important}
+  html body header .brand .brand-logo{
+    display:block!important;
+    width:24px!important;
+    height:24px!important;
+  }
+}
