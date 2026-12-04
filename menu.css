@@ -98,3 +98,11 @@ html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;s
     height:24px!important;
   }
 }
+
+/* celular: isotipo maior; busca e sacola empilhadas à direita */
+@media (max-width:760px){
+  html body header:not(#_){align-items:start}
+  html body header .brand:not(#_):not(#__):not(#___):not(#____):not(#_____){width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;padding:0!important;border-radius:999px}
+  html body header .brand .brand-logo:not(#_):not(#__):not(#___):not(#____){width:34px!important;height:34px!important}
+  html body header .hr:not(#_):not(#__):not(#___){flex-direction:column;gap:8px}
+}
