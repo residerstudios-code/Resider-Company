@@ -1,6 +1,6 @@
 /* ===== painéis no celular: folha que sobe, fundo sólido e blocos separados ===== */
 @media(max-width:860px){
-html body #drawer.drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:92dvh;max-height:92dvh;border-radius:28px 28px 0 0!important;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(6,32,40,.22)!important;transform:translateY(105%)}
+html body #drawer.drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:92dvh;max-height:92dvh;border-radius:28px 28px 0 0!important;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(6,37,40,.22)!important;transform:translateY(105%)}
 html body #drawer.drawer.on{transform:none}
 #drawer::before,#search::before{content:""!important;display:block;flex:none;width:38px;height:5px;border-radius:9px;background:#cfcfd7;margin:0 auto 10px;position:static!important;opacity:1!important}
 #drawer::after,#search::after{content:none!important}
@@ -26,7 +26,7 @@ html body #drawer#drawer .dfoot{flex:none;margin:0;padding:14px;gap:10px;backgro
 html body #drawer#drawer #checkout{min-height:50px;margin:0}
 html body #drawer#drawer .dfoot .mp-abrir{margin:0;min-height:30px;padding:4px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-decoration:underline!important}
 
-html body #search.search{top:auto!important;bottom:0;left:0;width:100%;transform:translateY(105%);border-radius:28px 28px 0 0!important;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;height:86dvh;display:flex;flex-direction:column;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(6,32,40,.22)!important}
+html body #search.search{top:auto!important;bottom:0;left:0;width:100%;transform:translateY(105%);border-radius:28px 28px 0 0!important;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))!important;height:86dvh;display:flex;flex-direction:column;background:#f2f2f5!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 -18px 50px rgba(6,37,40,.22)!important}
 html body #search.search.on{transform:none}
 #search input{flex:none;background:#fff;font-size:16px;border-radius:16px}
 #search .sres{flex:1;max-height:none;gap:8px;margin-top:12px}
@@ -36,10 +36,10 @@ html body #search.search.on{transform:none}
 /* conta, cadastro e entrega: cartão sólido e campos simples */
 html body #auth.auth{background:#f2f2f5}
 html body #auth#auth .abg{display:none}
-html body #auth#auth .acard{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:28px!important;box-shadow:0 14px 40px rgba(20,76,92,.1)!important}
+html body #auth#auth .acard{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:28px!important;box-shadow:0 14px 40px rgba(20,86,92,.1)!important}
 html body #auth#auth .acard::before,html body #auth#auth .acard::after,html body #auth#auth .af::after,html body #auth#auth .ff::after{content:none!important}
 html body #auth#auth .af,html body #auth#auth .ff,html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{background:#f4f4f7!important;border:1.5px solid #f4f4f7!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:16px}
-html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#144c5c!important;background:#fff!important}
+html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#14565c!important;background:#fff!important}
 html body #auth#auth .af[aria-invalid=true],html body #auth#auth .ff[aria-invalid=true]{border-color:#c0392b!important}
 html body #auth#auth .af>canvas,html body #auth#auth .ff>canvas,html body #auth#auth .glass>canvas{display:none!important}
 html body #auth#auth .glass:not(.panel):not(.abtn):not(.sel):not(.toast){background:#ececf1!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -47,7 +47,7 @@ html body #auth#auth .glass:not(.panel):not(.abtn):not(.sel):not(.toast){backgro
 }
 /* banner: a barra de vidro some quando o verso está na frente */
 .rb-card.verso .rb-dock{visibility:hidden!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-@media(max-width:860px){#auth#auth .vacct .lead:first-child{padding-right:52px}html body #auth#auth #acEdit{background:#ececf1!important;border-color:#ececf1!important;color:#144c5c!important}}
+@media(max-width:860px){#auth#auth .vacct .lead:first-child{padding-right:52px}html body #auth#auth #acEdit{background:#ececf1!important;border-color:#ececf1!important;color:#14565c!important}}
 
 /* ===== janelas em vidro fosco: mesma posição em todas; a sacola fica à direita ===== */
 :root{--jbg:rgba(238,239,244,.72);--jfx:blur(24px) saturate(1.6);--jw:min(480px,calc(100vw - 28px));--jh:min(660px,78dvh)}
@@ -56,7 +56,7 @@ html body #auth#auth#auth .abg,html body #auth#auth#auth .avig{display:none!impo
 html body #auth#auth#auth{display:grid;place-items:center;padding:14px!important}
 html body .mp.mp{display:grid;place-items:center;padding:14px}
 html body .mp.mp[hidden]{display:none}
-html body #auth#auth#auth .acard,html body #search#search.search,html body .mp.mp .mp-card,html body #drawer#drawer#drawer.drawer,html body .rcpix.rcpix .rcpix-card,html body #modal .mbox{background:var(--jbg)!important;-webkit-backdrop-filter:var(--jfx)!important;backdrop-filter:var(--jfx)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:28px!important;box-shadow:0 24px 70px rgba(6,32,40,.28)!important}
+html body #auth#auth#auth .acard,html body #search#search.search,html body .mp.mp .mp-card,html body #drawer#drawer#drawer.drawer,html body .rcpix.rcpix .rcpix-card,html body #modal .mbox{background:var(--jbg)!important;-webkit-backdrop-filter:var(--jfx)!important;backdrop-filter:var(--jfx)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:28px!important;box-shadow:0 24px 70px rgba(6,37,40,.28)!important}
 html body .rcpix.rcpix{background:rgba(10,16,30,.24)}
 /* mesma posição: centro da tela */
 html body #auth#auth#auth .acard.m-auth,html body #auth#auth#auth .acard.m-acct,html body #auth#auth#auth .acard.m-pass,html body #auth#auth#auth .acard.m-done,html body .mp.mp .mp-card,html body #search#search.search{width:var(--jw)!important;height:var(--jh)!important;max-height:var(--jh)!important}
@@ -84,8 +84,8 @@ html body #auth#auth#auth .acard .rvl{border-radius:16px;padding:8px 16px}
 html body #modal#modal .mbox{max-height:var(--jh)!important;overflow-y:auto!important;overscroll-behavior:contain}
 /* contraste do texto sobre o vidro fosco */
 html body #modal#modal .mbox :is(.mtxt p,.cat,.lbl,small),html body #auth#auth#auth .acard :is(p,label,dt),html body .rcpix.rcpix .rcpix-card :is(.rcpix-note,.rcpix-help){color:#2f3441!important}
-html body #modal#modal .mbox .sizes button:not(.on):not(.sel):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px rgba(20,76,92,.28)!important}
+html body #modal#modal .mbox .sizes button:not(.on):not(.sel):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px rgba(20,86,92,.28)!important}
 
 /* foco e ações da conta em ciano claro */
-html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#5fa2b5!important}
-html body #auth#auth #acEdit{background:#8fbfcd!important;border-color:#8fbfcd!important;color:#101820!important}
+html body #auth#auth .af:focus-within,html body #auth#auth .ff:focus-within{border-color:#5fadb5!important}
+html body #auth#auth #acEdit{background:#8fc7cd!important;border-color:#8fc7cd!important;color:#101820!important}

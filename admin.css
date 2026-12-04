@@ -33,7 +33,7 @@ td input{min-width:80px}
 .chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:#999}
 .chart i{background:#7aa2ff;border-radius:4px 4px 0 0;display:block;height:0}
 .tag{padding:2px 8px;border-radius:20px;background:#26262d;font-size:12px}
-.pago,.aprovado,.concluido{background:#153d28}.enviado{background:#144c5c}.cancelado,.recusado{background:#4a1d1d}.aguardando_pagamento,.aberto{background:#4a3a12}
+.pago,.aprovado,.concluido{background:#153d28}.enviado{background:#14565c}.cancelado,.recusado{background:#4a1d1d}.aguardando_pagamento,.aberto{background:#4a3a12}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>label{flex:1;min-width:130px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#eee;color:#000;border-radius:10px;padding:10px 16px;max-width:92vw}
 #msg:empty{display:none}

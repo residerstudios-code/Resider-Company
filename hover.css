@@ -3,9 +3,9 @@
   html body :is(button,a.btn,a.glass,a.pill,a.abtn,a.rb-i,[role=button],input[type=submit]):not(#_):not(#__):not(#___){transition:translate .25s ease,scale .25s ease,transform .25s ease,background-color .25s ease,box-shadow .25s ease,opacity .25s ease!important;cursor:pointer}
   html body :is(button,a.btn,a.glass,a.pill,a.abtn,a.rb-i,[role=button],input[type=submit]):not(:disabled):not([aria-disabled=true]):hover:not(#_):not(#__):not(#___){translate:0 -2px;scale:1.04}
   /* azuis: clareiam */
-  html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel):not(:disabled):hover:not(#_):not(#__):not(#___){background-color:#144c5c!important;box-shadow:0 8px 20px rgba(20,76,92,.28)!important}
+  html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel):not(:disabled):hover:not(#_):not(#__):not(#___){background-color:#14565c!important;box-shadow:0 8px 20px rgba(20,86,92,.28)!important}
   /* vidro e claros: ficam mais acesos e ganham sombra */
-  html body :is(.glass,.nav-arrow,.sz,.sd,.sw,.mp-btn.sec):not(.dark):not(.abtn):not(.sel):not(.panel):not(:disabled):hover:not(#_):not(#__):not(#___){background-color:rgba(255,255,255,.6)!important;box-shadow:0 8px 20px rgba(20,76,92,.18)!important}
+  html body :is(.glass,.nav-arrow,.sz,.sd,.sw,.mp-btn.sec):not(.dark):not(.abtn):not(.sel):not(.panel):not(:disabled):hover:not(#_):not(#__):not(#___){background-color:rgba(255,255,255,.6)!important;box-shadow:0 8px 20px rgba(20,86,92,.18)!important}
   /* botões só de texto */
   html body :is(.alink,.mp-link):hover:not(#_):not(#__):not(#___){opacity:.75;text-decoration:underline!important;scale:1}
   html body button:disabled:not(#_):not(#__):not(#___){cursor:default}

@@ -1,13 +1,13 @@
 /* apoio das animações (animacoes.js) */
 html body .gota:not(#_):not(#__):not(#___):not(#____){transition:none!important}
-.gota-volta{position:fixed;z-index:100000;pointer-events:none;background:rgba(238,239,244,.55);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 2px #fff,inset 0 0 18px rgba(255,255,255,.5),0 14px 44px rgba(6,32,40,.22);-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7)}
+.gota-volta{position:fixed;z-index:100000;pointer-events:none;background:rgba(238,239,244,.55);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 2px #fff,inset 0 0 18px rgba(255,255,255,.5),0 14px 44px rgba(6,37,40,.22);-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7)}
 .surge{opacity:0}
 /* botões de entrar com Google e Apple */
 .soc{display:grid;gap:8px;width:100%;margin-top:4px}
 .soc-ou{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5b616e}
-.soc-ou::before,.soc-ou::after{content:"";flex:1;height:1px;background:rgba(20,76,92,.16)}
-html body #auth .soc .soc-b{width:100%;min-height:52px;border-radius:999px;font-family:inherit;font-size:14.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;background:#fff;color:#14161c;border:1px solid rgba(20,76,92,.1);box-shadow:0 1px 2px rgba(20,76,92,.08),0 8px 22px rgba(20,76,92,.12);transition:box-shadow .25s ease,translate .25s ease}
-@media(hover:hover){html body #auth .soc .soc-b:hover{translate:0 -2px;box-shadow:0 2px 4px rgba(20,76,92,.08),0 14px 30px rgba(20,76,92,.18)}}
+.soc-ou::before,.soc-ou::after{content:"";flex:1;height:1px;background:rgba(20,86,92,.16)}
+html body #auth .soc .soc-b{width:100%;min-height:52px;border-radius:999px;font-family:inherit;font-size:14.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;background:#fff;color:#14161c;border:1px solid rgba(20,86,92,.1);box-shadow:0 1px 2px rgba(20,86,92,.08),0 8px 22px rgba(20,86,92,.12);transition:box-shadow .25s ease,translate .25s ease}
+@media(hover:hover){html body #auth .soc .soc-b:hover{translate:0 -2px;box-shadow:0 2px 4px rgba(20,86,92,.08),0 14px 30px rgba(20,86,92,.18)}}
 html body #auth .soc .soc-b.soc-apple{background:#000;border-color:#000;color:#fff}
 html body #auth .acard .apane.com-soc{overflow-y:auto;justify-content:safe center;scrollbar-width:none}
 html body #auth .acard .apane.com-soc>*{flex-shrink:0}
@@ -19,11 +19,11 @@ html body #auth#auth#auth .acard .vacct .abtn.mp-abrir{min-height:56px!important
 /* confirmação de saída da conta */
 .sair{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
 .sair::backdrop{background:rgba(10,16,30,.34)}
-.sair-card{box-sizing:border-box;width:min(360px,calc(100vw - 40px));padding:24px 20px 20px;text-align:center;color:#101014;background:rgba(238,239,244,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 24px 70px rgba(6,32,40,.28)}
+.sair-card{box-sizing:border-box;width:min(360px,calc(100vw - 40px));padding:24px 20px 20px;text-align:center;color:#101014;background:rgba(238,239,244,.86);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 24px 70px rgba(6,37,40,.28)}
 .sair-card h2{margin:0 0 6px;font-size:19px;font-weight:600}
 .sair-card p{margin:0 0 18px;font-size:14px;color:#2f3441}
 .sair-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sair-bts button{min-height:50px;border-radius:999px;border:0;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:#144c5c}
-.sair-bts button.sim{background:#8fbfcd;color:#062730}
+.sair-bts button{min-height:50px;border-radius:999px;border:0;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#fff;color:#14565c}
+.sair-bts button.sim{background:#8fc7cd;color:#062d30}
 /* fora do modo de login, a tela de entrar some na hora (não pisca ao abrir a conta) */
 html body #auth#auth .acard:not(.m-auth) .vauth{display:none!important}
