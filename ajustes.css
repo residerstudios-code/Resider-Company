@@ -72,3 +72,7 @@ html body :is(.dots button.on,.bn-dots button.on){background:var(--resider-accen
 html body :is(a,button,input,select,summary):focus-visible{outline-color:#5fa2b5!important}
 html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#5fa2b5!important}
 html body .frete-box input{accent-color:#5fa2b5!important}
+
+/* botões principais: preenchimento forte no ciano azulado */
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel,.sair-bts button.sim,.menu-zap):not(#_):not(#__):not(#___):not(#____){background:#144c5c!important;border-color:#144c5c!important;color:#fff!important}
+@media(hover:hover){html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel,.sair-bts button.sim,.menu-zap):not(:disabled):hover:not(#_):not(#__):not(#___):not(#____){background:#1b647a!important;border-color:#1b647a!important}}
