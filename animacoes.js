@@ -157,15 +157,16 @@
     addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
   }, true);
 
-  // scroll reveal: os blocos surgem ao rolar para baixo e se rearmam quando voltam para baixo da tela
+  // scroll reveal: os blocos surgem ao rolar para baixo uma única vez, no primeiro acesso da aba
   if (!('IntersectionObserver' in window)) return;
+  try { if (sessionStorage.getItem('rcSurgiu')) return; sessionStorage.setItem('rcSurgiu', '1'); } catch {}
   const io = new IntersectionObserver(es => {
     let n = 0;
     es.forEach(e => {
       const el = e.target;
-      if (!e.isIntersecting) { if (e.boundingClientRect.top >= innerHeight) el.classList.add('surge'); return; }
+      if (!e.isIntersecting) return;
       if (e.intersectionRatio < .12 || !el.classList.contains('surge')) return;
-      el.classList.remove('surge');
+      el.classList.remove('surge'); io.unobserve(el);
       // no rodapé só o brilho: mover textos próximos um a um fazia as letras se embolarem
       if (el.closest('footer')) { el.animate([{opacity: 0}, {opacity: 1}], {duration: 700, easing: 'ease-out'}); return; }
       el.animate([{opacity: 0, translate: '0 48px', scale: '.96'}, {opacity: 1, translate: '0 0', scale: '1'}],

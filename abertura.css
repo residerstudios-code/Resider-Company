@@ -13,5 +13,11 @@
 @media(prefers-reduced-motion:reduce){.abre-txt>*{transition:none}}
 /* topo legível quando passa por cima do azul */
 html.sobre-abre body header .glass:not(#_):not(#__):not(#___):not(#____){background:rgba(242,243,247,.94)!important}
-/* celular: sem o botão Resider Company no topo */
-@media(max-width:760px){html body header .brand:not(#_):not(#__):not(#___):not(#____){visibility:hidden!important;pointer-events:none}}
+/* celular: botões do topo bem menores */
+@media(max-width:760px){
+  .abre{padding-top:54px}
+  html body header :is(#menuBtn,#searchBtn,#bagBtn):not(#_):not(#__):not(#___):not(#____){width:36px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important}
+  html body header :is(#menuBtn,#searchBtn,#bagBtn) svg:not(#_):not(#__):not(#___){width:15px!important;height:15px!important}
+  html body header .brand:not(#_):not(#__):not(#___):not(#____){justify-self:center!important;height:30px!important;min-height:0!important;padding:0 11px!important;margin:0!important;gap:6px!important;font-size:8.5px!important}
+  html body header .brand .brand-logo:not(#_):not(#__):not(#___){width:16px!important;height:16px!important}
+}

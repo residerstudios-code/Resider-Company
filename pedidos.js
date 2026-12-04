@@ -121,12 +121,11 @@ function cartao(o) {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(o.tracking_code); b.textContent = 'Copiado'; } catch { toast('Selecione o código para copiar'); }
     }));
-    // pedido dos Correios: abre o site oficial de rastreamento (ele mostra por onde o pacote passou) e já copia o código
-    if (/correios/i.test(o.carrier || '')) r.append(botao('mp-link', 'Ver rastreamento', () => {
-      const copiou = navigator.clipboard && navigator.clipboard.writeText(o.tracking_code);
-      window.open('https://www.correios.com.br/home-page-2024/rastreamento', '_blank', 'noopener');
-      if (copiou) copiou.then(() => toast('Código copiado. Cole no campo dos Correios.')).catch(() => {});
-    }));
+    // abre o rastreamento já com o código do pedido preenchido, sem copiar e colar
+    const ver = el('a', 'mp-link', 'Ver rastreamento');
+    ver.href = 'https://www.melhorrastreio.com.br/rastreio/' + encodeURIComponent(o.tracking_code.trim());
+    ver.target = '_blank'; ver.rel = 'noopener noreferrer';
+    r.append(ver);
     c.append(bloco(r));
   }
 
