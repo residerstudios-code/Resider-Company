@@ -12,23 +12,23 @@ html body header #menuBtn{display:inline-grid;place-items:center}
 @media(max-width:359px){html body header .round:not(#_):not(#__):not(#___){width:34px;height:40px}html body header .hr:not(#_):not(#__){gap:2px}}
 /* menu lateral */
 .menu{position:fixed;inset:0 auto 0 0;margin:0;padding:10px;border:0;background:transparent;width:min(360px,92vw);height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;box-sizing:border-box}
-.menu::backdrop{background:rgba(8,16,36,.45);animation:menu-fundo .4s ease both}
-.menu-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:30px;color:#102246;background:rgba(242,243,247,.92);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8)}
+.menu::backdrop{background:rgba(6,40,37,.45);animation:menu-fundo .4s ease both}
+.menu-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:30px;color:#145C55;background:rgba(242,243,247,.92);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8)}
 .menu-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .menu-logo{display:flex;align-items:center;gap:10px}
 .menu-logo img{width:34px;height:34px;object-fit:contain}
 .menu-logo b{font-family:var(--brand);font-weight:500;font-size:13px;letter-spacing:.3em;text-transform:uppercase;line-height:1.1}
 .menu-logo small{display:block;font-weight:300;font-size:8px;letter-spacing:.62em;margin-top:3px}
-.menu-top button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#102246;color:#fff;font-size:15px}
+.menu-top button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#8FCDC7;font-size:15px;color:#06302c}
 .menu-nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
 .menu-nav>*{flex:none}
 .menu-nav p{margin:12px 0 0;padding:0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
-.menu-nav a,.menu-nav .mi{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#102246;text-decoration:none;font:500 15px var(--font);text-align:left;cursor:pointer;transition:background .25s,color .25s,padding .25s}
+.menu-nav a,.menu-nav .mi{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#145C55;text-decoration:none;font:500 15px var(--font);text-align:left;cursor:pointer;transition:background .25s,color .25s,padding .25s}
 .menu-nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .menu-nav a span::after,.menu-nav .mi span::after{content:none}
 .menu-nav a.m2{min-height:38px;background:transparent;font-size:14px;font-weight:400}
-@media(hover:hover){.menu-nav a:hover,.menu-nav .mi:hover,.menu-nav a.m2:hover{background:#102246;color:#fff;padding-left:24px}}
-.menu-zap{flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#102246;color:#fff;text-decoration:none;font:600 14px var(--font)}
+@media(hover:hover){.menu-nav a:hover,.menu-nav .mi:hover,.menu-nav a.m2:hover{background:#8FCDC7;padding-left:24px;color:#06302c}}
+.menu-zap{flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#8FCDC7;text-decoration:none;font:600 14px var(--font);color:#06302c}
 .menu[open] .menu-card{animation:menu-entra .5s cubic-bezier(.22,1,.36,1) both}
 .menu.saindo::backdrop{animation:menu-fundo .28s ease reverse both}
 @keyframes menu-entra{from{transform:translateX(-108%)}to{transform:none}}
@@ -51,14 +51,14 @@ html body header .brand:not(#_):not(#__):not(#___) .brand-t small{letter-spacing
 @media(max-width:339px){html body header .brand:not(#_):not(#__) .brand-logo{display:none}}
 
 /* botões do menu: lista limpa com linhas finas, sem ícones nem pílulas brancas */
-.menu-card .menu-top button{background:transparent;color:#102246;font-size:18px;font-weight:300}
+.menu-card .menu-top button{background:transparent;color:#145C55;font-size:18px;font-weight:300}
 .menu-nav{gap:0;padding:0 6px}
 .menu-nav svg{display:none}
-.menu .menu-nav a,.menu .menu-nav .mi{min-height:50px;padding:0 2px;border-radius:0;background:transparent;border-bottom:1px solid rgba(16,34,70,.12);font:400 13px var(--font);letter-spacing:.16em;text-transform:uppercase;transition:opacity .2s,padding .25s}
+.menu .menu-nav a,.menu .menu-nav .mi{min-height:50px;padding:0 2px;border-radius:0;background:transparent;border-bottom:1px solid rgba(20,92,85,.12);font:400 13px var(--font);letter-spacing:.16em;text-transform:uppercase;transition:opacity .2s,padding .25s}
 .menu .menu-nav a.m2{min-height:34px;border:0;letter-spacing:0;text-transform:none;font-size:14px;opacity:.75}
 .menu-nav p{margin:20px 0 4px;padding:0 2px;font-size:10px}
 html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;scale:1}
-@media(hover:hover){html body .menu .menu-nav :is(a,.mi):hover:not(#_):not(#__):not(#___){translate:none;scale:1;background:transparent;color:#102246;padding-left:10px;opacity:1}}
+@media(hover:hover){html body .menu .menu-nav :is(a,.mi):hover:not(#_):not(#__):not(#___){translate:none;scale:1;background:transparent;color:#145C55;padding-left:10px;opacity:1}}
 .menu .menu-zap{min-height:48px;border-radius:999px;font:500 11px var(--font);letter-spacing:.18em;text-transform:uppercase}
 
 /* skeleton enquanto o menu abre */
@@ -67,12 +67,12 @@ html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;s
 .menu.carregando .menu-corpo>.menu-nav,.menu.carregando .menu-corpo>.menu-zap{opacity:0;pointer-events:none;transition:none}
 .menu-esq{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 6px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .menu.carregando .menu-esq{opacity:1;visibility:visible;transition:none}
-.menu-esq i{flex:none;display:block;height:50px;border-bottom:1px solid rgba(16,34,70,.08);position:relative}
-.menu-esq i::before{content:"";position:absolute;left:2px;top:19px;height:12px;width:var(--w,40%);border-radius:6px;background:linear-gradient(90deg,rgba(16,34,70,.09) 30%,rgba(16,34,70,.2) 50%,rgba(16,34,70,.09) 70%) 0 0/220% 100%;animation:menu-brilho .9s linear infinite}
-.menu-esq b{margin-top:auto;flex:none;height:48px;border-radius:999px;background:rgba(16,34,70,.12)}
+.menu-esq i{flex:none;display:block;height:50px;border-bottom:1px solid rgba(20,92,85,.08);position:relative}
+.menu-esq i::before{content:"";position:absolute;left:2px;top:19px;height:12px;width:var(--w,40%);border-radius:6px;background:linear-gradient(90deg,rgba(20,92,85,.09) 30%,rgba(20,92,85,.2) 50%,rgba(20,92,85,.09) 70%) 0 0/220% 100%;animation:menu-brilho .9s linear infinite}
+.menu-esq b{margin-top:auto;flex:none;height:48px;border-radius:999px;background:rgba(20,92,85,.12)}
 @keyframes menu-brilho{from{background-position:120% 0}to{background-position:-100% 0}}
 
 /* acento ciano nos elementos de ação do menu */
-.menu-top button,.menu .menu-zap{background:#A5EFFF!important;color:#101820!important}
-.menu .menu-nav a:focus-visible,.menu .menu-nav .mi:focus-visible{outline:2px solid #55CDE8!important;outline-offset:3px}
+.menu-top button,.menu .menu-zap{background:#8FCDC7!important;color:#101820!important}
+.menu .menu-nav a:focus-visible,.menu .menu-nav .mi:focus-visible{outline:2px solid #5FB5AD!important;outline-offset:3px}
 .menu .menu-nav a:hover,.menu .menu-nav .mi:hover{color:#101820!important}

@@ -1,6 +1,6 @@
 /* banner de abertura: estampa da marca, um pouco maior que a tela */
 .abre{padding-top:76px}
-.abre-link{display:block;position:relative;height:max(520px,108vh);height:max(520px,108svh);overflow:hidden;background:#03060f;color:#fff;text-decoration:none}
+.abre-link{display:block;position:relative;height:max(520px,108vh);height:max(520px,108svh);overflow:hidden;background:#021413;color:#fff;text-decoration:none}
 .abre-link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 .abre-txt{position:absolute;z-index:1;left:max(20px,3.6vw);right:20px;bottom:clamp(28px,5vh,52px);display:grid;gap:9px;justify-items:start}
