@@ -62,13 +62,13 @@ html body .ff[data-ok="true"] .ferr::after{content:none}
 @media(min-width:861px){html body header .round:not(#_):not(#__){width:58px;height:38px}html body header .round svg:not(#_):not(#__){width:18px;height:18px}html body header .pill:not(#_):not(#__){height:38px;padding:0 20px;font-size:11px}html body header .pill span:not(#_):not(#__){font-size:11px!important}html body header .brand:not(#_):not(#__){min-height:38px;padding:6px 18px;font-size:11px}}
 
 
-/* ===== identidade Resider: ciano claro nos controles e estados interativos ===== */
-:root{--resider-accent:#A5EFFF;--resider-accent-hover:#86E4F7;--resider-accent-ink:#101820}
+/* ===== identidade Resider: azul marinho nos controles e estados interativos ===== */
+:root{--resider-accent:#102246;--resider-accent-hover:#1b3566;--resider-accent-ink:#fff}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta){background:var(--resider-accent)!important;background-color:var(--resider-accent)!important;border-color:var(--resider-accent)!important;color:var(--resider-accent-ink)!important;box-shadow:none!important;text-shadow:none!important}
 html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta):hover{background:var(--resider-accent-hover)!important;border-color:var(--resider-accent-hover)!important;color:var(--resider-accent-ink)!important}
 html body :is(.sz.sel,.sd.sel,.sw.sel){outline:2px solid var(--resider-accent)!important;outline-offset:2px}
 html body .sw.sel{border-color:var(--resider-accent)!important}
 html body :is(.dots button.on,.bn-dots button.on){background:var(--resider-accent)!important}
-html body :is(a,button,input,select,summary):focus-visible{outline-color:#55CDE8!important}
-html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#55CDE8!important}
-html body .frete-box input{accent-color:#55CDE8!important}
+html body :is(a,button,input,select,summary):focus-visible{outline-color:#102246!important}
+html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#102246!important}
+html body .frete-box input{accent-color:#102246!important}
