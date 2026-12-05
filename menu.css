@@ -127,9 +127,9 @@ html body .hero:not(.detail) .ghost.sw2{opacity:0}
 /* "RESIDER" na horizontal, esticado para cima e inteiro acima das camisetas */
 html body .hero #stage{transition:translate .9s cubic-bezier(.22,1,.36,1)}
 html body .hero:not(.detail) #stage{translate:0 40px}
-html body .hero:not(.detail) .ghost{top:152px;color:rgba(16,34,70,.09);line-height:1;font-size:14vw!important;transform:translate(-50%,-50%) scaleY(1.2)}
+html body .hero:not(.detail) .ghost{top:152px;color:rgba(16,34,70,.05);line-height:1;font-size:13vw!important;transform:translate(-50%,-50%) scaleY(1.2)}
 @media (max-width:760px){
   html body .hero:not(.detail) #stage{translate:0 72px}
   html body .hero:not(.detail) .floor{bottom:calc(40vh - 72px)}
-  html body .hero:not(.detail) .ghost{top:158px;font-size:23vw!important;transform:translate(-50%,-50%) scaleY(1.7)}
+  html body .hero:not(.detail) .ghost{top:158px;font-size:17.6vw!important;transform:translate(-50%,-50%) scaleY(2.2)}
 }
