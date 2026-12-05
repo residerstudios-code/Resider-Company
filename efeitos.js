@@ -3,8 +3,8 @@
   const area = document.querySelector('#banner .rb-in');
   if (!area || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const VIDA = 650;      // quanto tempo o rastro dura (ms)
-  const RAIO = 11;       // grossura do rastro perto do mouse
-  const PONTA = 22;      // tamanho da bola no mouse
+  const RAIO = 4;       // grossura do rastro perto do mouse
+  const PONTA = 8;      // tamanho da bola no mouse
   const PASSO = 4;       // distância entre os carimbos
   const CURVA = 14;      // distância mínima entre pontos do caminho
   const REDONDO = 14;    // quantos carimbos entram na suavização: maior = curva mais redonda
