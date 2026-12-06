@@ -1,7 +1,7 @@
 /* DADOS DA LOJA — preencha entre as aspas. Não invente: use só dados reais. */
 window.LOJA={
   nomeLegal:'Murilo Krich',   // seu nome completo ou a razão social
-  documento:'13261407956',   // CNPJ (ou CPF, se vender como pessoa física)
+  documento:'',   // CNPJ (MEI) quando tiver; não coloque CPF aqui, este arquivo é público
   endereco:'Porto União/SC',    // endereço para contato
   email:'resider.studios@gmail.com',       // e-mail público de atendimento e privacidade; newsletter desativada
   whatsapp:'(42) 99809-8551',    // com DDD
