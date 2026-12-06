@@ -1160,9 +1160,9 @@ const RD=3.76; // distância da câmera / raio do anel (dá a proporção ~0,6 e
 function ringT(d){
   const th=d*2*Math.PI/NP,sn=Math.sin(th),c=Math.cos(th);
   const Wf=WVW();
-  if(isMob()){ // celular: círculo inclinado ~45° (frente para baixo): a da frente fica maior e mais baixa, as de trás sobem e aparecem por cima
-    const ca=Math.SQRT1_2,s=(RD-ca)/(RD-c*ca);
-    return {x:Wf*.35*sn*s*1.12,y:-Wf*.32*ca*(1-c)*s-6,yu:'vw',s:s*1.12,r:sn*3.2,z:Math.round((c+1)*500),o:1};
+  if(isMob()){ // celular: círculo inclinado ~55° (frente para baixo; era 45°, +25% de inclinação): a da frente fica maior e mais baixa, as de trás sobem e aparecem por cima
+    const ang=55*Math.PI/180,sa=Math.sin(ang),ca=Math.cos(ang),s=(RD-ca)/(RD-c*ca);
+    return {x:Wf*.35*sn*s*1.12,y:-Wf*.32*sa*(1-c)*s-6,yu:'vw',s:s*1.12,r:sn*3.2,z:Math.round((c+1)*500),o:1};
   }
   const s=(RD-1)/(RD-c);                         // escala relativa pela perspectiva
   const rho=.99;
