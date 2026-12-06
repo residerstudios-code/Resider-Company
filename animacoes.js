@@ -29,6 +29,7 @@
   let ultimaAbertura = 0;
   function abre(card) {
     ultimaAbertura = performance.now();
+    window.__pausaLente = performance.now() + 760;       // a lente do vidro descansa durante a animação
     card.classList.add('gota');                         // desliga a transição antiga antes de medir
     const ate = card.getBoundingClientRect();
     if (!ate.width) { card.classList.remove('gota'); return; }
@@ -45,7 +46,7 @@
     ], {duration: 620, easing: ABRE});
     // o conteúdo entra depois, saindo do desfoque, para não aparecer esmagado
     [...card.children].forEach((f, i) => f.animate([
-      {opacity: 0, filter: 'blur(10px)'}, {opacity: 1, filter: 'blur(0px)'}
+      {opacity: 0, translate: '0 8px'}, {opacity: 1, translate: '0 0'}
     ], {duration: 380, delay: 130 + Math.min(i, 5) * 45, easing: SUAVE, fill: 'backwards'}));
     // ao fechar, a gota volta para um botão que continue na tela (a sacola volta para o ícone dela)
     const dentro = fresca && origem.el.closest('#drawer,#search,#modal,#auth,.mp');
@@ -58,6 +59,7 @@
     const j = abertas.get(card);
     if (!j) return;
     abertas.delete(card);
+    window.__pausaLente = performance.now() + 460;
     card.classList.remove('gota');
     // se outra janela abriu no mesmo instante (troca de janela), não desenha a volta
     const quando = performance.now();

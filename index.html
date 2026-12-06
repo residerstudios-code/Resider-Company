@@ -912,7 +912,7 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
         <a class="btn dark" href="#novidades" id="rbCta">Ver peças <span aria-hidden="true">→</span></a>
       </div>
       <div class="rb-3d"><div class="rb-card" id="rbCard"><div class="rb-face front">
-        <picture><source media="(min-width:861px)" srcset="img/modelos-resider-v13-wide.webp"><img src="img/modelos-resider-v13.webp" alt="Dois modelos usando camisetas e calças Resider Company" draggable="false" decoding="async"></picture>
+        <picture><source media="(min-width:861px)" srcset="img/modelos-resider-v14-wide.webp"><img src="img/modelos-resider-v14.webp" alt="Modelos usando camisetas Resider Company" draggable="false" decoding="async"></picture>
         <div class="rb-tag"><b>Resider Company</b><span>Nova coleção</span></div>
         <div class="rb-dock glass" role="group" aria-label="Atalhos">
           <a class="rb-i" href="#novidades" data-rb="shop">Ver peças <span aria-hidden="true">→</span></a>
@@ -2164,6 +2164,7 @@ fetch(SB+'products?select=id,price_cents',{headers:SBH}).then(r=>r.ok?r.json():[
     }
     function frame(){
       fn++;
+      if(performance.now()<(window.__pausaLente||0))return; /* não recalcula a lente enquanto uma janela abre (evitava travada) */
       var nowT=performance.now(),sy0=scrollY,dtm=nowT-lastT;
       if(dtm>0){if(sy0===lastY){zf++;vs=zf>=2?0:vs*.3}else{zf=0;vs=vs*.55+((sy0-lastY)/dtm)*.45}}
       lastY=sy0;lastT=nowT;
