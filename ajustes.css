@@ -72,3 +72,6 @@ html body :is(.dots button.on,.bn-dots button.on){background:var(--resider-accen
 html body :is(a,button,input,select,summary):focus-visible{outline-color:#102246!important}
 html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#102246!important}
 html body .frete-box input{accent-color:#102246!important}
+/* selecionado: azul marinho inteiro, sem contorno/anel */
+html body :is(.sz.sel,.sd.sel,.sw.sel,.mbox .sizes button.on,.mbox .sizes button[aria-pressed=true]):not(#_):not(#__):not(#___){outline:0!important;outline-offset:0!important;box-shadow:none!important;border:0!important;background:#102246!important;background-color:#102246!important;color:#fff!important}
+html body .sw.sel i:not(#_):not(#__){border-color:rgba(255,255,255,.55)!important}
