@@ -878,10 +878,10 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
 </dialog>
 
 <main id="top">
-  <section class="abre" id="abertura" aria-label="Primeira coleção Resider">
+  <section class="abre" id="abertura" aria-label="Primeiro drop Resider">
     <a href="#novidades" class="abre-link">
       <picture><source media="(max-width:760px)" srcset="img/abertura-cel-v10.webp"><img src="img/abertura-pc-v10.webp" alt="Fundo azul marinho com pequenos brilhos" draggable="false" decoding="async"></picture>
-      <span class="abre-txt"><b>1ª Coleção Resider</b></span>
+      <span class="abre-txt"><b>Primeiro Drop</b></span>
     </a>
   </section>
   <!-- ARARA -->
@@ -2502,6 +2502,15 @@ html footer .marca-txt h2{font-size:15px;font-weight:600;margin:0 0 8px;letter-s
 html footer .marca-txt p{font-size:13px;line-height:1.7;margin:0;opacity:.75}
 .asub.aterm{font-size:10px;line-height:1.5;opacity:.75}.asub.aterm a{color:inherit;text-decoration:underline}
 #auth button:disabled{opacity:.55;cursor:wait}
+/* ajuste da tela inicial: marca com flutuação sutil e entrada mais discreta no celular */
+@keyframes introFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite}
+@media(max-width:760px){
+  html body .intro .intro-stage{transform:translateY(5vh)}
+  html body .intro #iEnter{height:30px!important;min-height:30px!important;padding:0 18px!important;font-size:10px!important;line-height:1!important}
+  html body .intro .intro-ui{gap:11px}
+}
+@media(prefers-reduced-motion:reduce){html body .intro.in h1.intro-logo{animation:none!important}}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
   <b>Cookies e privacidade</b>
