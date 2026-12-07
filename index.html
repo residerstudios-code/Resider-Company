@@ -1167,7 +1167,7 @@ const wrapF=x=>((x+NP/2)%NP+NP)%NP-NP/2;
 const REDUCE=false; // o giro do carrossel sempre anima, mesmo se o Windows estiver com 'animações' desligadas
 const PARADO=false; // as camisetas do carrossel flutuam o tempo todo, no PC e no celular
 let rotCur=0,spin0=null,loopRaf=0,ringOn=false,ringTimer=0,mxT=0,mx=0,fling=null,quickNext=false;
-const FLING_TAU=2600,FLING_START=.0008,FLING_GAIN=.6,FLING_MAX=.0036,FLING_SNAP=.001,SNAP_LEAD=380,FLING_W=.0045; // giro: menos veloz, desliza por mais tempo; no fim encaixa por uma mola contínua (sem parar e arrancar) // inércia: v em peças/ms; some em ~1s e encaixa numa camiseta
+const FLING_TAU=2600,FLING_START=.0008,FLING_GAIN=.9,FLING_MAX=.005,FLING_SNAP=.001,SNAP_LEAD=380,FLING_W=.0045; // giro: menos veloz, desliza por mais tempo; no fim encaixa por uma mola contínua (sem parar e arrancar) // inércia: v em peças/ms; some em ~1s e encaixa numa camiseta
 function draw(now){
   const Wf=WVW(),ph=now/1000;
   cts.forEach((e,i)=>{
@@ -1283,7 +1283,7 @@ $('#navL').onclick=()=>{if(detail==null)next(-1)};$('#navR').onclick=()=>{if(det
 addEventListener('keydown',e=>{if(detail!=null||!heroVis||document.querySelector('.drawer.on,.modal.on,.search.on,.auth.on'))return;if(e.key==='ArrowRight')next(1);else if(e.key==='ArrowLeft')next(-1)});
 // arrastar/deslizar para trocar a camiseta em destaque
 let dragX=null,dragged=false,dragRot0=0,dragVel=0,dragLX=0,dragLT=0,dragMoved=false,dragPid=-1,dragStopped=false;
-const PXSLOT=()=>Math.max(660,innerWidth*.6); // pixels de arrasto para girar uma camiseta
+const PXSLOT=()=>Math.max(260,innerWidth*.3); // pixels de arrasto para girar uma camiseta
 stage.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   dragStopped=!!fling;fling=null; // tocar com o carrossel girando: segura ele
@@ -1310,7 +1310,7 @@ function endDrag(e){
     if(e.type!=='pointercancel'&&Math.abs(v)>FLING_START){fling={v:v,t:0};kick()}else settle();
     restart();return}
   if(ringOn&&stopped){dragged=true;setTimeout(()=>dragged=false,80);settle();return}
-  if(!ringOn&&Math.abs(dx)>50){dragged=true;next(dx<0?1:-1);restart();setTimeout(()=>dragged=false,60)}
+  if(!ringOn&&Math.abs(dx)>30){dragged=true;next(dx<0?1:-1);restart();setTimeout(()=>dragged=false,60)}
 }
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 new IntersectionObserver(en=>{heroVis=en[0].isIntersecting;if(heroVis)kick()},{threshold:.2}).observe(hero);
