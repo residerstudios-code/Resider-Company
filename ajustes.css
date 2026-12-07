@@ -33,6 +33,7 @@ html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:ins
   html body .rb-in .rb-txt .k{color:#fff;font-size:clamp(11px,1vw,16px)}
   html body .rb-in .rb-txt .btn{pointer-events:auto;border:1px solid rgba(255,255,255,.4)!important}
   html body .rb-card .rb-tag{display:none}
+  html body .rb-in .rb-txt{display:none!important} /* sem a escrita Resider Company no banner do PC */
 }
 
 /* botão de moeda retirado (a loja vende só em reais) */
