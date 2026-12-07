@@ -7,6 +7,13 @@
   let pixExpiresAt = null;
   let currentOrderId = null;
 
+  const PIX_KEY = "rc_pix";
+  const savePix = (id, exp) => { try { localStorage.setItem(PIX_KEY, JSON.stringify({ id: Number(id), exp: exp ? new Date(exp).getTime() : Date.now() + 3600e3 })); } catch {} };
+  const clearPix = () => { try { localStorage.removeItem(PIX_KEY); } catch {} };
+  let wake = null;
+  async function keepAwake() { try { if (!wake && "wakeLock" in navigator && document.visibilityState === "visible") { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch {} }
+  function letSleep() { try { wake && wake.release(); } catch {} wake = null; }
+  const closeModal = () => { overlay.classList.remove("on"); letSleep(); };
   const make = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -41,7 +48,7 @@
     const head = make("div", "rcpix-head");
     const title = make("h2", null, "Pague com Pix"); title.id = "rcpixTitle";
     const close = make("button", "rcpix-close", "×"); close.type = "button"; close.setAttribute("aria-label", "Fechar");
-    close.addEventListener("click", () => overlay.classList.remove("on"));
+    close.addEventListener("click", closeModal);
     head.append(title, close);
     const note = make("p", "rcpix-note", "Abra o aplicativo do seu banco, escolha Pix e escaneie o QR Code ou copie o código abaixo.");
     const status = make("div", "rcpix-status", "Gerando seu Pix…"); status.id = "rcpixStatus";
@@ -52,22 +59,22 @@
     const copy = make("button", "rcpix-btn", "Copiar código Pix"); copy.type = "button"; copy.disabled = true;
     copy.addEventListener("click", async () => {
       if (!code.value) return;
-      try { await navigator.clipboard.writeText(code.value); copy.textContent = "Código copiado"; }
+      try { await navigator.clipboard.writeText(code.value); copy.textContent = "Código copiado"; help.textContent = "Pode ir ao app do banco. Quando voltar, conferimos o pagamento na hora."; }
       catch { code.focus(); code.select(); try { document.execCommand("copy"); copy.textContent = "Código copiado"; } catch { copy.textContent = "Selecione e copie o código"; } }
       setTimeout(() => { copy.textContent = "Copiar código Pix"; }, 2200);
     });
     const retry = make("button", "rcpix-btn secondary", "Gerar outro Pix"); retry.type = "button"; retry.hidden = true;
     retry.addEventListener("click", () => { if (currentOrderId) startPayment(currentOrderId); });
-    const help = make("p", "rcpix-help", "A confirmação é automática. Não feche a página antes de concluir o pagamento.");
+    const help = make("p", "rcpix-help", "A confirmação é automática. Se sair do site, ligar, trocar de app ou a bateria acabar, seu Pix fica salvo: é só voltar.");
     card.append(head, note, status, countdown, qr, code, copy, retry, help);
     overlay.append(card);
-    overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("on"); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") overlay.classList.remove("on"); });
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("on")) closeModal(); });
     document.head.append(style);
     document.body.append(overlay);
   }
 
-  function showModal() { ensurePixModal(); overlay.classList.add("on"); }
+  function showModal() { ensurePixModal(); overlay.classList.add("on"); keepAwake(); }
   function setStatus(message) {
     ensurePixModal();
     document.getElementById("rcpixStatus").textContent = message;
@@ -87,6 +94,7 @@
       if (remaining <= 0) {
         stopCountdown();
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        clearPix(); letSleep();
         const status = overlay.querySelector(".rcpix-status");
         if (status && !status.textContent.toLowerCase().includes("confirmado")) status.textContent = "Este Pix expirou. Gere um novo Pix para realizar o pagamento.";
         overlay.querySelector(".rcpix-qr").hidden = true;
@@ -123,16 +131,21 @@
         if (typeof renderBag === "function") renderBag();
         pending = null;
       }
+      clearPix(); letSleep();
+      if (document.hidden) document.title = "✓ Pix confirmado · Resider Company";
+      if (navigator.vibrate) try { navigator.vibrate(60); } catch {}
       dispatchEvent(new Event("rc-pago"));
       if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       if (typeof toast === "function") toast("Pix confirmado! Seu pedido está pago.");
     } else if (["rejected", "cancelled"].includes(status)) {
       stopCountdown(); overlay.querySelector(".rcpix-countdown").style.display = "none";
+      clearPix(); letSleep();
       setStatus("Este Pix não foi aprovado. Você pode gerar uma nova cobrança para o mesmo pedido.");
       retry.hidden = false;
     } else {
       setStatus("Aguardando pagamento… Assim que o banco confirmar, seu pedido será atualizado automaticamente.");
       retry.hidden = true;
+      savePix(currentOrderId, data.date_of_expiration);
       startCountdown(data.date_of_expiration);
     }
   }
@@ -201,6 +214,35 @@
 
   window.rcPagar = startPayment;
 
+  /* Voltou ao site (ligação, app do banco, Central de Controle, notificação, tela bloqueada, app fechado):
+     confere o Pix na hora, sem esperar o próximo ciclo. */
+  let lastCheck = 0;
+  function checkNow() {
+    if (document.hidden || !currentOrderId || !pollTimer || Date.now() - lastCheck < 1500) return;
+    lastCheck = Date.now(); pollStatus(currentOrderId);
+    if (overlay && overlay.classList.contains("on")) keepAwake();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { document.title = document.title.replace(/^✓ Pix confirmado · /, ""); checkNow(); } });
+  addEventListener("pageshow", checkNow); addEventListener("focus", checkNow); addEventListener("online", checkNow);
+
+  /* Recarregou a página ou voltou dias depois: retoma o Pix que ainda vale */
+  async function resume() {
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(PIX_KEY)); } catch {}
+    if (!saved || !saved.id) return;
+    if (!(saved.exp > Date.now()) || typeof sess === "undefined" || !sess) { if (!(saved.exp > Date.now())) clearPix(); return; }
+    try {
+      const data = await callPayment(saved.id, "status");
+      currentOrderId = saved.id;
+      const st = String(data.status || "pending");
+      if (st === "approved") { clearPix(); if (typeof toast === "function") toast("Seu Pix foi confirmado! Pedido pago."); dispatchEvent(new Event("rc-pago")); return; }
+      if (["rejected", "cancelled"].includes(st)) { clearPix(); return; }
+      showModal(); showPayment(data);
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => pollStatus(saved.id), 5000);
+    } catch {}
+  }
+  if (document.readyState === "complete") setTimeout(resume, 1200); else addEventListener("load", () => setTimeout(resume, 1200));
+
   const runCheckout = async (event) => {
     const button = event.target.closest("#rvOk");
     if (!button) return;
@@ -223,7 +265,7 @@
         product_id: item.p.id, color: item.c, size: item.s, quantity: item.q
       })), coupon: document.getElementById("cupom")?.value.trim() || null,
         quote: window.rcFrete?.quote || null };
-      const signature = sess.refresh_token + JSON.stringify(body);
+      const signature = sess.id + JSON.stringify(body);
       const orderId = pending?.signature === signature ? pending.id
         : await rest("rpc/create_order", { method: "POST", body }).catch((e) => {
           const known = ["Estoque insuficiente", "Cupom invalido", "Produto indisponivel", "Complete os dados de entrega", "Muitos pedidos aguardando pagamento", "Calcule o frete novamente"]
