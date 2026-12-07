@@ -1157,11 +1157,11 @@ function ringT(d){
   const Wf=WVW();
   if(isMob()){ // celular: círculo inclinado ~55° (frente para baixo; era 45°, +25% de inclinação): a da frente fica maior e mais baixa, as de trás sobem e aparecem por cima
     const ang=55*Math.PI/180,sa=Math.sin(ang),ca=Math.cos(ang),s=(RD-ca)/(RD-c*ca);
-    return {x:Wf*.35*sn*s*1.12,y:-Wf*.32*sa*(1-c)*s-6,yu:'vw',s:s*1.12,r:sn*3.2,z:Math.round((c+1)*500),o:1};
+    return {x:Wf*.35*sn*s*1.12,y:-Wf*.32*sa*(1-c)*s-6,yu:'vw',s:s*1.12,r:sn*3.2,z:Math.round((c+1)*500),o:1-.55*Math.min(1,Math.abs(d)/2)};
   }
   const s=(RD-1)/(RD-c);                         // escala relativa pela perspectiva
   const rho=.99;
-  return {x:Wf*rho*sn*s,y:Wf*.8*(1-s),yu:'vw',s:s,r:sn*3.2,z:Math.round((c+1)*500),o:1};
+  return {x:Wf*rho*sn*s,y:Wf*.8*(1-s),yu:'vw',s:s,r:sn*3.2,z:Math.round((c+1)*500),o:1-.55*Math.min(1,Math.abs(d)/2)};
 }
 const tfStr=t=>`translate(-50%,-50%) translate3d(${t.x}vw,${t.y}${t.yu||'vh'},0) rotate(${t.r}deg) scale(${t.s})`;
 const wrapF=x=>((x+NP/2)%NP+NP)%NP-NP/2;
@@ -1178,7 +1178,7 @@ function draw(now){
       t.r+=1.2*Math.sin(ph*.8+i*2.3);
       t.x+=mx*Wf*.035*(1-t.s)*8;
     }
-    e.style.transform=tfStr(t);e.style.zIndex=t.z;
+    e.style.transform=tfStr(t);e.style.zIndex=t.z;e.style.opacity=t.o;
   });
 }
 function tick(now){
@@ -1243,7 +1243,7 @@ function place(){
       kick();
     }else{ // parado (início ou voltando do detalhe): vai para o círculo com a transição suave do CSS e depois liga o laço
       rotCur=rotCur+wrapF(act-rotCur);
-      cts.forEach((e,i)=>{const t=ringT(wrapF(i-act));e.style.transform=tfStr(t);e.style.zIndex=t.z;e.style.opacity=1});
+      cts.forEach((e,i)=>{const t=ringT(wrapF(i-act));e.style.transform=tfStr(t);e.style.zIndex=t.z;e.style.opacity=t.o});
       clearTimeout(ringTimer);ringTimer=setTimeout(enableRing,1450);
     }
     cts.forEach(e=>e.classList.remove('sel'));
