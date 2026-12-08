@@ -1099,17 +1099,6 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
   </div>
 </div>
 
-<!-- INTRO: aparece ao entrar; a logo reage ao mouse/dedo; clique, scroll, deslize ou tecla abrem o site -->
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bem-vindo à Resider Company">
-  <div class="intro-stage" id="iStage">
-    <h1 class="intro-logo" id="iLogo"><span class="iw1">Resider</span><span class="iw2">Company</span></h1>
-    <div class="intro-ui">
-      <button class="btn dark" id="iEnter" type="button">Entrar <span aria-hidden="true">→</span></button>
-      <span class="intro-hint">Toque para entrar</span>
-    </div>
-  </div>
-</div>
-
 <script>
 const P=[
  {id:'company',n:'Copista',g:'Copista',price:149.9, colors:{branca:'company-branca-v2',preta:'company-preta-v2'},                        d:'Antes da imprensa, os copistas passavam meses copiando um único livro à mão, letra por letra, com floreios. A caligrafia “Resider Company” atravessa o peito e as mangas do mesmo jeito: devagar, porque coisa boa leva tempo.', crop:['50% 45%',1.25]},
@@ -1810,54 +1799,6 @@ fetch(SB+'products?select=id,price_cents',{headers:SBH}).then(r=>r.ok?r.json():[
 </script>
 
 
-<script>
-/* ---------- INTRO: logo interativa; a tela sobe e revela o site ---------- */
-(function(){
-  const it=document.getElementById('intro');if(!it)return;
-  const logo=document.getElementById('iLogo'),btn=document.getElementById('iEnter');
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let opened=false,raf=0,sy=null,hx=0,hy=0,hxT=0,hyT=0;
-  document.body.style.overflow='hidden';
-  const start=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{it.classList.add('in');try{btn.focus({preventScroll:true})}catch(_){}}));
-  start();
-  setTimeout(()=>it.classList.add('live'),1800);
-  // a logo inclina e acompanha o mouse/dedo (só transform)
-  // (o movimento do mouse é tratado mais abaixo, no mesmo laço do giro, para a logo virar acompanhando o cursor)
-  it.addEventListener('pointermove',e=>{
-    return;
-    hxT=(e.clientX/innerWidth-.5)*2;hyT=(e.clientY/innerHeight-.5)*2;kk();
-  });
-  it.addEventListener('pointerleave',()=>{hxT=hyT=0;kk()});
-  function enter(){
-    if(opened)return;opened=true;logo.style.removeProperty('transform');it.classList.add('go');
-    setTimeout(()=>{it.remove();document.body.style.overflow='';window.scrollTo(0,0)},reduce?350:1250);
-  }
-  it.addEventListener('click',e=>{if(moved){moved=false;return}enter()});
-  it.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>8||Math.abs(e.deltaX)>8)enter()},{passive:true});
-  /* girar a logo para todos os lados: arrasta/joga, gira com inércia e volta ao centro */
-  let ay=0,ax=0,vy=0,vx=0,dr=false,lx=0,ly=0,lt=0,mv=0,fr=0,lf=0,moved=false;
-  const ap=()=>{if(!it.classList.contains('live')||matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-    logo.style.setProperty('transform','perspective(900px) translate3d('+(hx*16).toFixed(1)+'px,'+(hy*12).toFixed(1)+'px,0) rotateX('+(ax-hy*16).toFixed(2)+'deg) rotateY('+(ay+hx*26).toFixed(2)+'deg)','important')};
-  function lp(t){fr=0;const dt=Math.min(40,t-lf||16);lf=t;
-    const hk=1-Math.exp(-dt/110);hx+=(hxT-hx)*hk;hy+=(hyT-hy)*hk; // a logo segue o mouse suavemente
-    if(!dr){
-      if(Math.abs(vy)+Math.abs(vx)>.03){ay+=vy*dt;ax+=vx*dt;const f=Math.exp(-dt/650);vy*=f;vx*=f}
-      else{vy=vx=0;const k=1-Math.exp(-dt/260);ay+=(Math.round(ay/360)*360-ay)*k;ax+=(Math.round(ax/360)*360-ax)*k}
-    }
-    ap();
-    if(!opened&&(dr||vy||vx||Math.abs(hxT-hx)>.002||Math.abs(hyT-hy)>.002||Math.abs(ay-Math.round(ay/360)*360)>.05||Math.abs(ax-Math.round(ax/360)*360)>.05))fr=requestAnimationFrame(lp);else lf=0}
-  const kk=()=>{if(!fr&&!opened){lf=0;fr=requestAnimationFrame(lp)}};
-  it.addEventListener('pointerdown',e=>{return;
-    dr=true;mv=0;vx=vy=0;lx=e.clientX;ly=e.clientY;lt=performance.now();kk()});
-  it.addEventListener('pointermove',e=>{if(!dr)return;const t=performance.now(),dt=Math.max(1,t-lt),k=.5;
-    const dx=(e.clientX-lx)*k,dy=(e.clientY-ly)*k;mv+=Math.abs(dx)+Math.abs(dy);
-    ay+=dx;ax-=dy;vy=vy*.55+(dx/dt)*.45;vx=vx*.55+(-dy/dt)*.45;lx=e.clientX;ly=e.clientY;lt=t;if(mv>6)moved=true;kk()});
-  const up=()=>{if(!dr)return;dr=false;if(performance.now()-lt>90)vx=vy=0;
-    vy=Math.max(-1.6,Math.min(1.6,vy));vx=Math.max(-1.6,Math.min(1.6,vx));kk();setTimeout(()=>{moved=false},60)};
-  it.addEventListener('pointerup',up);it.addEventListener('pointercancel',up);
-  document.addEventListener('keydown',e=>{if(opened)return;if(['Enter',' ','ArrowDown','ArrowUp','Escape','PageDown'].includes(e.key)){e.preventDefault();enter()}else if(e.key==='Tab'){e.preventDefault();btn.focus()}});
-})();
-</script>
 
 
 
