@@ -135,10 +135,8 @@ header>*{pointer-events:auto}
 .hcount span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 .hback{position:absolute;left:var(--gutter);top:92px;z-index:8;opacity:0;pointer-events:none;transform:translateX(-12px);transition:opacity .6s .5s,transform .6s .5s,box-shadow .3s}
 .hero.detail .hback{opacity:1;pointer-events:auto;transform:none}
-/* detalhe da peça = só a tela da camiseta: some o topo, o banner e o resto da home */
-body:has(.hero.detail)>header{display:none}
+/* detalhe da peça: topo (sacola e vidro) fica; some o resto da home */
 body:has(.hero.detail) main>:not(.hero){display:none}
-.hero.detail .hback{top:calc(14px + env(safe-area-inset-top,0px))}
 .dpanel{position:absolute;right:calc(var(--gutter)*1.6);top:50%;width:min(330px,30vw);z-index:8;opacity:0;pointer-events:none;transform:translate(34px,-50%);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .hero.detail .dpanel{opacity:1;pointer-events:auto;transform:translate(0,-50%);transition-delay:.55s}
 .dpanel .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -1008,7 +1006,7 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
     <div class="rowhead"><div><div class="k">Resider Company</div><h3>O filme</h3></div></div>
     <div class="filme-wrap">
       <video controls playsinline preload="none" poster="img/resider-filme-poster.jpg" src="img/resider-filme.mp4"></video>
-      <p class="filme-leg">1ª Coleção Resider — boxy, oversized, feita pra rua. Trilha: “Tokyo” · produced by Barabass Beatmaker.</p>
+      <p class="filme-leg">1º Drop Resider — boxy, feita pra rua. Trilha: “Tokyo” · produced by Barabass Beatmaker.</p>
     </div>
   </section>
   <section class="vantagens" aria-label="Vantagens">
@@ -1024,7 +1022,7 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
       <details><summary>Qual o prazo de entrega?</summary><p>O prazo depende do seu CEP e aparece no produto e na sacola antes de finalizar, junto com o valor do frete. O envio é feito pelos Correios, via Melhor Envio.</p></details>
       <details><summary>Posso trocar ou devolver?</summary><p>Sim. Você tem 7 dias corridos a partir do recebimento para pedir troca ou devolução, sem precisar confirmar o recebimento no site. É só pedir pela sua conta, em Meus pedidos, ou falar com a loja.</p></details>
       <details><summary>E se a peça vier com defeito?</summary><p>Defeitos aparentes podem ser reclamados em até 90 dias do recebimento. Fala com a loja que a gente resolve.</p></details>
-      <details><summary>Como escolho o tamanho?</summary><p>Cada produto tem um Guia de medidas com largura, comprimento e manga em cm. A modelagem é boxy e oversized — em caso de dúvida, escolha o tamanho maior.</p></details>
+      <details><summary>Como escolho o tamanho?</summary><p>Cada produto tem um Guia de medidas com largura, comprimento e manga em cm. A modelagem é boxy — em caso de dúvida, escolha o tamanho maior.</p></details>
     </div>
   </section>
   <section class="rowsec" id="comprar">
