@@ -155,12 +155,14 @@ function cartao(o) {
     }));
   }
   if (o.status === 'enviado') acoes.push(el('p', 'mp-fraco', 'Pedido enviado: não é mais possível cancelar.'));
-  if (o.status === 'entregue') {
-    // o prazo de 7 dias conta do recebimento, não de clique em "confirmar"
-    const limite = o.received_at ? new Date(new Date(o.received_at).getTime() + PRAZO_DEVOLUCAO) : null;
-    if (o.received_at) acoes.push(el('p', 'mp-fraco', 'Entregue em ' + dia(o.received_at) + '.'));
+  if (o.status === 'enviado' || (o.status === 'entregue' && !o.received_at)) {
+    acoes.push(botao('mp-btn', 'Confirmar que recebi', e => recebi(o, e.currentTarget)),
+      el('p', 'mp-fraco', 'Ao confirmar, começa o prazo de 7 dias para pedir reembolso ou troca.'));
+  } else if (o.status === 'entregue') {
+    const limite = new Date(new Date(o.received_at).getTime() + PRAZO_DEVOLUCAO);
+    acoes.push(el('p', 'mp-fraco', 'Recebimento confirmado em ' + dia(o.received_at) + '.'));
     if (!enviados.some(r => r.kind !== 'cancelamento' && r.status !== 'recusado')) {
-      if (!limite || Date.now() <= limite) acoes.push(formulario(o, limite));
+      if (Date.now() <= limite) acoes.push(formulario(o, limite));
       else {
         const ajuda = el('a', 'mp-link', 'Produto com defeito? Veja como falar com a loja'); ajuda.href = '/trocas.html';
         acoes.push(el('p', 'mp-fraco', 'O prazo de 7 dias para pedir reembolso terminou em ' + hora(limite) + '.'), ajuda);
@@ -171,13 +173,13 @@ function cartao(o) {
   return c;
 }
 
-const PRAZO_DEVOLUCAO = 7 * 864e5;   // contado do recebimento (o banco confere de novo)
+const PRAZO_DEVOLUCAO = 7 * 864e5;   // contado da confirmação de recebimento (o banco confere de novo)
 const MOTIVOS = ['Desisti da compra', 'Tamanho não serviu', 'Produto com defeito', 'Chegou danificado', 'Recebi item, cor ou tamanho errado', 'Diferente do anunciado', 'Outro motivo'];
 const hora = d => new Date(d).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
 
 function formulario(o, limite) {
   const d = el('details'), f = el('form'), tipo = el('select'), motivo = el('select'), txt = el('textarea'), b = el('button', 'mp-btn', 'Enviar pedido');
-  d.append(el('summary', null, 'Pedir reembolso ou troca'), el('p', 'mp-fraco', limite ? 'Disponível até ' + hora(limite) + '.' : 'O prazo de 7 dias conta do recebimento do produto.'));
+  d.append(el('summary', null, 'Pedir reembolso ou troca'), el('p', 'mp-fraco', 'Disponível até ' + hora(limite) + '.'));
   tipo.add(new Option('Devolver e receber reembolso', 'devolucao'));
   tipo.add(new Option('Trocar a peça', 'troca'));
   tipo.setAttribute('aria-label', 'O que você quer fazer');
@@ -196,6 +198,15 @@ function formulario(o, limite) {
   const regras = el('a', 'mp-link', 'Regras de troca e devolução'); regras.href = '/trocas.html';
   d.append(f, regras);
   return d;
+}
+
+/* depois de enviado: o cliente confirma que recebeu e o prazo de 7 dias começa */
+async function recebi(o, b) {
+  if (b.disabled || !confirm('Você já está com o pedido nº ' + o.id + ' em mãos?')) return;
+  b.disabled = true;
+  try { await rest('rpc/confirm_receipt', {method: 'POST', body: {p_order: o.id}}); toast('Recebimento confirmado'); }
+  catch { toast('Não foi possível confirmar. Tente de novo.'); }
+  carrega();
 }
 
 addEventListener('rc-pago', () => { if (tela && !tela.hidden) carrega(); });
