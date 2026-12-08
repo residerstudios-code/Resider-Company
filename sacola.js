@@ -29,6 +29,26 @@ function restore() {
   });
 }
 
+/* frete sem login: calcula a cotação na sacola com o CEP digitado (só exibição; o frete da compra é recalculado no login) */
+let guestCep = '', guestQuote = null, guestQuoteKey = '', guestBusy = false;
+const guestSig = () => bag.map(b => b.p.id + '|' + b.c + '|' + b.s + '|' + b.q).sort().join(',');
+async function calcGuestFrete() {
+  const cep = guestCep.replace(/\D/g, '');
+  if (cep.length !== 8) { toast('Digite um CEP válido com 8 dígitos'); return; }
+  if (guestBusy) return; guestBusy = true;
+  const g = $('#guestFrete'); if (g) g.replaceChildren(el('p', null, 'Calculando o frete…'));
+  try {
+    const r = await fetch(L.supabaseUrl + '/functions/v1/shipping-quote', {method: 'POST',
+      headers: {apikey: L.supabaseKey, Authorization: 'Bearer ' + L.supabaseKey, 'Content-Type': 'application/json'},
+      body: JSON.stringify({items: bag.map(b => ({product_id: b.p.id, quantity: b.q})), postal_code: cep})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.active) throw new Error(d.error || 'quote_failed');
+    guestQuote = d.options || []; guestQuoteKey = guestSig();
+  } catch { guestQuote = null; toast('Não foi possível calcular o frete agora'); }
+  guestBusy = false;
+  renderBag();
+}
+
 const draw = renderBag;
 renderBag = function () {
   draw();                              // atualiza contador e total
@@ -45,6 +65,30 @@ renderBag = function () {
   });
   if (bag.length) box.append(el('p', 'frete', 'Frete não incluído no total.'));
   if (bag.length) box.append(el('p', 'frete', 'Pagamento via Pix na finalização.'));
+  if (bag.length && !authUser) {
+    const sig = guestSig();
+    if (sig !== guestQuoteKey) guestQuote = null;
+    const g = el('div', 'frete-box'); g.id = 'guestFrete';
+    const row = el('div'); row.style.cssText = 'display:flex;gap:8px;align-items:center';
+    const inp = el('input'); inp.placeholder = 'Seu CEP'; inp.inputMode = 'numeric'; inp.maxLength = 9; inp.value = guestCep;
+    inp.style.cssText = 'flex:1;min-width:0;border:1px solid rgba(16,34,70,.18);border-radius:12px;padding:10px 12px;font:inherit';
+    inp.addEventListener('input', () => { guestCep = inp.value.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'); inp.value = guestCep; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); calcGuestFrete(); } });
+    const btn = el('button', 'alink', 'Calcular'); btn.type = 'button'; btn.onclick = () => calcGuestFrete();
+    row.append(inp, btn); g.append(row);
+    if (guestQuote && guestQuote.length) {
+      const subtotal = bag.reduce((t, b) => t + b.q * b.p.price, 0);
+      const list = el('div'); list.style.cssText = 'display:grid;gap:6px;margin-top:10px';
+      guestQuote.forEach(o => list.append(el('p', null, o.carrier + ' ' + o.service + (o.days ? ' · até ' + o.days + ' dias úteis' : '') + ' — ' + brl(o.price_cents / 100))));
+      g.append(list);
+      const cheap = guestQuote[0];
+      g.append(el('p', 'frete-total', 'Frete a partir de ' + brl(cheap.price_cents / 100) + ' · Total com frete: ' + brl(subtotal + cheap.price_cents / 100)));
+    } else if (guestQuote && !guestQuote.length) {
+      g.append(el('p', null, 'Não encontramos envio para este CEP.'));
+    }
+    g.append(el('p', 'frete', 'Frete estimado sem login; na finalização, o valor é recalculado com seus dados.'));
+    box.append(g);
+  }
 };
 /* confirma antes de tirar a peça (no X ou ao diminuir de 1) */
 $('#lines').addEventListener('click', e => {
