@@ -44,6 +44,7 @@ renderBag = function () {
     plus.disabled = b.q >= limit(b.p, b.c, b.s);
   });
   if (bag.length) box.append(el('p', 'frete', 'Frete não incluído no total.'));
+  if (bag.length) box.append(el('p', 'frete', 'Pagamento via Pix na finalização.'));
 };
 /* confirma antes de tirar a peça (no X ou ao diminuir de 1) */
 $('#lines').addEventListener('click', e => {
