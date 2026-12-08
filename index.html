@@ -269,6 +269,16 @@ footer{margin-top:clamp(60px,9vw,130px);background:var(--bg2);padding:clamp(40px
 .sz{min-width:48px;height:44px;border-radius:14px;padding:0 12px;font-weight:500;letter-spacing:.06em}
 .sz.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sz.sel::after{opacity:0}
+.guia{border:1px solid rgba(0,0,0,.14);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.45)}
+.guia summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.guia summary::-webkit-details-marker{display:none}
+.guia summary::after{content:"+";font-size:16px;line-height:1}
+.guia[open] summary::after{content:"–"}
+.gtab{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px;text-align:center}
+.gtab th,.gtab td{padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.1)}
+.gtab th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gtab td:first-child{font-weight:600}
+.mtxt .gcomo,.mtxt .gnota{font-size:12px;color:var(--mute);margin:8px 0 0}
 .mclose{position:absolute;top:14px;right:14px;z-index:3}
 .search{position:fixed;left:50%;top:14vh;transform:translate(-50%,-20px);width:min(620px,calc(100vw - 24px));z-index:90;padding:14px;opacity:0;pointer-events:none;transition:.5s cubic-bezier(.2,.85,.25,1);background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.34))}
 .search.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -967,6 +977,15 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
     <div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:2px">Cor</div><div class="swatches" id="swatches" style="margin-top:6px"></div></div>
     <div id="mSideWrap" hidden><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:2px">Vista</div><div class="swatches" id="mSide" style="margin-top:6px"></div></div>
     <div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px">Tamanho</div><div class="sizes" id="sizes"></div></div>
+    <details class="guia"><summary>Guia de medidas</summary>
+      <table class="gtab"><tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th><th>Manga</th></tr>
+      <tr><td>P</td><td>63 cm</td><td>68 cm</td><td>22 cm</td></tr>
+      <tr><td>M</td><td>65 cm</td><td>70 cm</td><td>24 cm</td></tr>
+      <tr><td>G</td><td>67 cm</td><td>72 cm</td><td>26 cm</td></tr>
+      <tr><td>GG</td><td>69 cm</td><td>74 cm</td><td>28 cm</td></tr></table>
+      <p class="gcomo"><b>Como medir:</b> <b>A · Comprimento</b> — do ponto mais alto do ombro até a barra. <b>B · Largura</b> — de uma lateral à outra, na altura do peito. <b>C · Manga</b> — do ombro até o fim da manga. Compare com uma camiseta que você já usa e veste bem.</p>
+      <p class="gnota">Modelagem boxy: caimento quadrado e mais largo, ombros caídos. Tecido suedine 50% algodão / 50% poliéster, 240 g/m². Pode haver variação de até 2 cm nas medidas — em caso de dúvida, escolha o tamanho maior.</p>
+    </details>
     <button class="btn dark" id="addBtn" style="justify-content:center;margin-top:auto">Adicionar à sacola</button>
   </div>
 </div></div>
