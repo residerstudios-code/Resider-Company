@@ -1,0 +1,87 @@
+/* Acabamento visual — tipografia, ritmo, cartões, tabela, FAQ, rodapé e aviso de cookies.
+   Só refina estilo: não muda layout do carrossel, intro, banners nem animações aprovadas. */
+:root{--rc-navy:#102246;--rc-line:rgba(16,34,70,.10);--rc-line2:rgba(16,34,70,.16);--rc-soft:rgba(16,34,70,.62)}
+html{text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+html body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"ss01","cv11"}
+::selection{background:var(--rc-navy);color:#fff}
+html body :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--rc-navy);outline-offset:3px;border-radius:12px}
+@media(hover:hover){html{scrollbar-width:thin;scrollbar-color:rgba(16,34,70,.28) transparent}
+ ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(16,34,70,.22);border-radius:9px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}}
+
+/* Títulos de seção */
+html body main .rowsec .rowhead{padding-bottom:clamp(18px,2.4vw,28px)}
+html body main .rowsec .rowhead .k{display:inline-flex;align-items:center;gap:10px;color:var(--rc-navy);font-size:10.5px;letter-spacing:.26em;font-weight:500}
+html body main .rowsec .rowhead .k::before{content:"";width:18px;height:1px;background:currentColor;opacity:.55}
+html body main .rowsec .rowhead h3{font-size:clamp(20px,2.3vw,30px);font-weight:500;letter-spacing:-.022em;line-height:1.15;margin-top:8px;color:#0b1226}
+html body main .rowsec + .rowsec{border-top:1px solid var(--rc-line);margin-top:clamp(48px,7vw,96px)}
+html body main .rowsec#novidades + .rowsec{border-top:0}
+
+/* Texto corrido */
+html body main .sec-txt{font-size:clamp(14px,1.05vw,15.5px);line-height:1.75;color:#2a3245;max-width:640px}
+html body main .sec-txt b{color:#0b1226}
+
+/* Selos */
+html body main .chips{gap:10px;padding-top:22px}
+html body main .chips span{background:#fff;border-color:var(--rc-line2);padding:9px 16px;font-size:11.5px;letter-spacing:.08em;color:var(--rc-navy);box-shadow:0 1px 0 rgba(16,34,70,.04)}
+
+/* Tabela de medidas */
+html body main .gtab-wrap{max-width:640px}
+html body main .gtab{font-variant-numeric:tabular-nums;border:1px solid var(--rc-line2);border-radius:16px;border-collapse:separate;border-spacing:0;overflow:hidden;background:#fff;margin:6px 0 18px}
+html body main .gtab th{background:rgba(16,34,70,.04);color:var(--rc-navy);font-weight:500;font-size:10.5px;letter-spacing:.16em;padding:12px 6px;border-bottom:1px solid var(--rc-line2)}
+html body main .gtab td{padding:12px 6px;border-bottom:1px solid var(--rc-line);color:#2a3245}
+html body main .gtab tr:last-child td{border-bottom:0}
+html body main .gtab td:first-child{color:var(--rc-navy);font-weight:600;letter-spacing:.04em}
+@media(hover:hover){html body main .gtab tr:hover td{background:rgba(16,34,70,.025)}}
+
+/* Cartões (cuidados / trocas) */
+html body main .passos{gap:14px}
+html body main .passos div{background:#fff;border:1px solid var(--rc-line);border-radius:20px;padding:22px 22px 24px;box-shadow:0 1px 2px rgba(16,34,70,.04),0 10px 30px -18px rgba(16,34,70,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+html body main .passos i{color:var(--rc-navy);font-size:10.5px;letter-spacing:.22em;font-weight:500;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--rc-line)}
+html body main .passos b{font-size:14.5px;font-weight:600;letter-spacing:-.005em;margin-bottom:8px;color:#0b1226}
+html body main .passos span{font-size:12.5px;line-height:1.65;color:var(--rc-soft)}
+@media(hover:hover){html body main .passos div:hover{transform:translateY(-3px);border-color:var(--rc-line2);box-shadow:0 1px 2px rgba(16,34,70,.05),0 18px 40px -20px rgba(16,34,70,.28)}}
+
+/* Frete */
+html body main .sec-cep .frete-row input{background:#fff;border:1px solid var(--rc-line2);border-radius:999px;transition:border-color .2s ease,box-shadow .2s ease}
+html body main .sec-cep .frete-row input:focus{border-color:var(--rc-navy);box-shadow:0 0 0 4px rgba(16,34,70,.08);outline:0}
+html body main .sec-cep .alink{color:var(--rc-navy);font-weight:600;text-underline-offset:4px}
+html body main .frete-nota{color:var(--rc-soft)}
+
+/* Faixa de vantagens */
+html body main .vantagens{border-color:var(--rc-line);gap:0;padding-top:clamp(26px,4vw,40px);padding-bottom:clamp(26px,4vw,40px);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+html body main .vantagens>div{padding:6px 14px;position:relative}
+html body main .vantagens>div+div::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--rc-line)}
+html body main .vantagens b{font-size:13.5px;font-weight:600;color:var(--rc-navy);letter-spacing:-.005em;margin-bottom:6px}
+html body main .vantagens span{font-size:11.5px;letter-spacing:.02em;color:var(--rc-soft)}
+@media(max-width:760px){html body main .vantagens>div{padding:14px 10px}html body main .vantagens>div:nth-child(3)::before{display:none}
+ html body main .vantagens>div:nth-child(n+3){border-top:1px solid var(--rc-line)}}
+
+/* Perguntas frequentes */
+html body main .faq{max-width:760px}
+html body main .faq details{border-bottom:1px solid var(--rc-line2);padding:18px 0}
+html body main .faq details:first-child{border-top:1px solid var(--rc-line2)}
+html body main .faq summary{font-size:14.5px;font-weight:500;letter-spacing:-.005em;color:#0b1226}
+html body main .faq summary::after{content:"";flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--rc-line2);background:linear-gradient(var(--rc-navy),var(--rc-navy)) center/9px 1.3px no-repeat,linear-gradient(var(--rc-navy),var(--rc-navy)) center/1.3px 9px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .25s ease}
+html body main .faq details[open] summary::after{content:"";transform:rotate(45deg);background-color:rgba(16,34,70,.05)}
+html body main .faq p{font-size:13.5px;line-height:1.75;color:var(--rc-soft);max-width:640px;margin-top:12px}
+
+/* Rodapé */
+html body footer#sobre{border-top:1px solid var(--rc-line)}
+html body footer#sobre .news h4{font-weight:500;letter-spacing:-.015em;line-height:1.3}
+html body footer#sobre .news input{background:#fff;border:1px solid var(--rc-line2)}
+html body footer#sobre .marca-txt{padding-top:28px;border-top:1px solid var(--rc-line)}
+html body footer#sobre .marca-txt h2{color:var(--rc-navy)}
+html body footer#sobre .fcol h5{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--rc-navy);margin-bottom:14px}
+html body footer#sobre .fcol a{color:#2a3245;transition:color .2s ease,opacity .2s ease;text-underline-offset:4px}
+@media(hover:hover){html body footer#sobre .fcol a:hover{color:var(--rc-navy);text-decoration:underline}}
+html body footer#sobre .big{color:var(--rc-navy)}
+html body footer#sobre .copy{border-top:1px solid var(--rc-line);padding-top:20px}
+
+/* Aviso de cookies mais discreto */
+html body .ck:not(#_){width:min(440px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:18px;font-size:12px;line-height:1.55;color:#3a4256;background:rgba(255,255,255,.96);border:1px solid var(--rc-line);box-shadow:0 24px 60px -20px rgba(16,34,70,.35)}
+html body .ck:not(#_) b{color:#0b1226;font-size:13px;font-weight:600;margin-bottom:6px}
+html body .ck:not(#_) .ck-b{gap:8px;margin-top:12px}
+html body .ck:not(#_) .ck-b button{min-height:38px;font-size:12px;letter-spacing:.01em}
+html body .ck .ck-b button[data-ck=necessarios]:not(#_):not(#__):not(#___):not(#____){background:#fff!important;color:var(--rc-navy)!important;border:1px solid var(--rc-line2)!important}
+@media(min-width:761px){html body .ck:not(#_){left:24px;transform:none;bottom:24px}}
+@media(max-width:760px){html body .ck:not(#_){font-size:11.5px;padding:14px 14px 12px}}
