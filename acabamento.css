@@ -85,3 +85,43 @@ html body .ck:not(#_) .ck-b button{min-height:38px;font-size:12px;letter-spacing
 html body .ck .ck-b button[data-ck=necessarios]:not(#_):not(#__):not(#___):not(#____){background:#fff!important;color:var(--rc-navy)!important;border:1px solid var(--rc-line2)!important}
 @media(min-width:761px){html body .ck:not(#_){left:24px;transform:none;bottom:24px}}
 @media(max-width:760px){html body .ck:not(#_){font-size:11.5px;padding:14px 14px 12px}}
+
+/* ===== Parte de baixo em azul marinho (v2) ===== */
+html body .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Vantagens com ícones */
+html body main .vantagens .vic{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:linear-gradient(145deg,#1b3366,#0c1a38);color:#fff;box-shadow:0 10px 24px -12px rgba(16,34,70,.55),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+html body main .vantagens .vic .ic{width:21px;height:21px}
+@media(hover:hover){html body main .vantagens>div:hover .vic{transform:translateY(-3px)}}
+
+/* Rodapé */
+html body footer#sobre:not(#_){background:radial-gradient(120% 70% at 85% 0%,rgba(78,118,200,.28),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(40,70,140,.35),transparent 65%),linear-gradient(180deg,#102246 0%,#0a1630 100%);color:#e8edf7;border-top:0;border-radius:clamp(22px,3vw,36px) clamp(22px,3vw,36px) 0 0}
+html body footer#sobre::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+html body footer#sobre>*{position:relative}
+html body footer#sobre :is(.k,.lojaid,.copy,.marca-txt p,.nfc){color:rgba(232,237,247,.62)!important;opacity:1}
+html body footer#sobre .k::before{background:rgba(255,255,255,.5)}
+html body footer#sobre .nfc a,html body footer#sobre .lojaid a{color:#fff}
+/* Newsletter em cartão de vidro */
+html body footer#sobre .news{padding:clamp(22px,3vw,36px);border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html body footer#sobre .news h4{color:#fff}
+html body footer#sobre .news form{margin-top:10px}
+html body footer#sobre .news input[type=email]{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff}
+html body footer#sobre .news input[type=email]::placeholder{color:rgba(255,255,255,.5)}
+html body footer#sobre .news input[type=email]:focus{border-color:rgba(255,255,255,.6)!important;box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+html body footer#sobre .news .btn.dark:not(#_):not(#__):not(#___):not(#____){background:#fff!important;border-color:#fff!important;color:#102246!important}
+html body footer#sobre .marca-txt{border-top-color:rgba(255,255,255,.12)}
+html body footer#sobre .marca-txt h2{color:#fff}
+/* Colunas com ícones */
+html body footer#sobre .fcol h5{color:rgba(255,255,255,.55)}
+html body footer#sobre .fcol a{display:flex;align-items:center;gap:10px;color:#e8edf7;padding:5px 0;text-decoration:none}
+html body footer#sobre .fcol a .ic{width:30px;height:30px;padding:7px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);box-sizing:border-box;transition:background-color .25s ease,transform .25s ease}
+@media(hover:hover){html body footer#sobre .fcol a:hover{color:#fff;text-decoration:none}html body footer#sobre .fcol a:hover .ic{background:rgba(255,255,255,.16);transform:translateX(2px)}}
+html body footer#sobre .big{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.15) 100%);-webkit-background-clip:text;background-clip:text}
+/* Selos e WhatsApp */
+html body footer#sobre .fselos{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px}
+html body footer#sobre .fselos>*{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;font-size:12px;letter-spacing:.02em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8edf7}
+html body footer#sobre .fselos .ic{width:16px;height:16px}
+html body footer#sobre .fselos .fwa{margin-left:auto;background:#fff;color:#102246;border-color:#fff;font-weight:600;text-decoration:none;transition:transform .25s ease}
+@media(hover:hover){html body footer#sobre .fselos .fwa:hover{transform:translateY(-2px)}}
+@media(max-width:760px){html body footer#sobre .fselos .fwa{margin-left:0;width:100%;justify-content:center}html body footer#sobre .news{grid-template-columns:1fr}}
+html body footer#sobre .copy{border-top-color:rgba(255,255,255,.12)}
+html body footer#sobre .fcol a:not(:has(.ic))::before{content:"";width:30px;height:30px;flex:none;border-radius:10px;box-sizing:border-box;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8edf7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l-1 12H7z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E") center/16px no-repeat}
