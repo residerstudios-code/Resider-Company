@@ -142,3 +142,4 @@ html body footer#sobre .fselos>*{height:auto;padding:0;background:none;border:0;
 html body footer#sobre .fselos .ic{width:14px;height:14px}
 html body footer#sobre .fselos .fwa{background:none;border:0;color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){html body footer#sobre .fselos{gap:14px 20px}html body footer#sobre .fselos .fwa{width:auto;justify-content:flex-start}}
+html body footer#sobre .big:not(#_){background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-stroke:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:300!important;font-size:clamp(18px,2.4vw,30px)!important;letter-spacing:.32em!important;line-height:1.5!important;text-shadow:none!important}
