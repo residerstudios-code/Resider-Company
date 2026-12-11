@@ -65,3 +65,28 @@ afterLogin = function () {
   d.addEventListener('click', e => { if (e.target === d) fecha(); });   // tocar fora = não
   d.addEventListener('keydown', e => e.stopPropagation());              // Esc fecha só a pergunta
 })();
+
+/* Excluir a conta: pergunta antes; a exclusão é pedida por e-mail à loja (LGPD),
+   porque apagar a conta no servidor exige confirmação da loja. */
+(() => {
+  const btn = document.getElementById('acDel');
+  if (!btn) return;
+  const d = document.createElement('dialog');
+  d.className = 'sair';
+  d.setAttribute('aria-labelledby', 'delTit');
+  d.innerHTML = '<div class="sair-card"><h2 id="delTit">Excluir minha conta?</h2><p>Seu cadastro e seus dados da conta serão apagados. Pedidos já feitos seguem guardados só pelo tempo exigido por lei. Esta ação não pode ser desfeita.</p><div class="sair-bts"><button type="button" class="nao" autofocus>Voltar</button><button type="button" class="sim">Excluir minha conta</button></div></div>';
+  document.body.append(d);
+  const fecha = () => { d.classList.remove('on'); if (d.open) d.close(); };
+  btn.onclick = () => { d.showModal(); d.classList.add('on'); };
+  d.querySelector('.nao').onclick = fecha;
+  d.querySelector('.sim').onclick = () => {
+    fecha();
+    const assunto = encodeURIComponent('Excluir minha conta — LGPD');
+    const corpo = encodeURIComponent('Olá, quero excluir minha conta da Resider Company.\n\nE-mail da conta: ' + (typeof authUser !== 'undefined' ? authUser : '') + '\n\nEntendo que pedidos já feitos seguem guardados só pelo tempo exigido por lei.');
+    location.href = 'mailto:resider.studios@gmail.com?subject=' + assunto + '&body=' + corpo;
+    toast('Abrimos seu e-mail com o pedido de exclusão pronto para enviar.');
+  };
+  d.addEventListener('close', () => d.classList.remove('on'));
+  d.addEventListener('click', e => { if (e.target === d) fecha(); });
+  d.addEventListener('keydown', e => e.stopPropagation());
+})();
