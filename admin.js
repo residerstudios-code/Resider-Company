@@ -104,7 +104,7 @@ async function enter() {
 /* ---------- telas ---------- */
 /* anotações ficam numa tabela que só o admin lê */
 const note = o => [].concat(o.order_notes || [])[0]?.note || '';
-const orders = () => list('orders?select=*,order_items(*),order_notes(note)&order=created_at.desc&limit=1000');
+const orders = () => list('orders?select=id,created_at,status,total_cents,discount_cents,paid_at,shipping,order_items(product_name,quantity),order_notes(note)&order=created_at.desc&limit=1000');
 const card = (title, html) => `<div class="card"><h2>${title}</h2>${html}</div>`;
 const table = (head, rows, empty = 'Nada por aqui ainda.') => rows.length ? `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="mut">${empty}</p>`;
 const kpis = a => `<div class="kpis">${a.map(([n, v]) => `<div class="card"><span>${n}</span><strong>${v}</strong></div>`).join('')}</div>`;
@@ -134,7 +134,7 @@ const VIEWS = {
   Pedidos: async () => card('Todos os pedidos', orderTable(await orders())),
   Clientes: async () => card('Clientes', table(['Nome','E-mail','Telefone','Cidade','Desde','Pedidos','Pago'], (await call('/rest/v1/rpc/admin_customers', {method:'POST', body:{}})).map(c => [esc(c.name || '—'), esc(c.email), esc(c.phone), esc([c.city, c.state].filter(Boolean).join('/')), day(c.created_at), c.orders, money(c.paid_cents)]))),
   Produtos: async () => {
-    const ps = await list('products?select=*&order=sort_order');
+    const ps = await list('products?select=id,name,description,price_cents,sort_order,active&order=sort_order');
     const form = (p, isNew) => `<form class="card" data-product="${isNew ? '' : esc(p.id)}"><h2>${isNew ? 'Adicionar produto' : esc(p.name)}</h2>${isNew ? '<label>Código (letras minúsculas, sem espaço)<input name="id" pattern="[a-z0-9\\-]{2,40}" required></label>' : ''}<label>Nome<input name="name" maxlength="80" value="${esc(p.name)}" required></label><label>Descrição<textarea name="description" maxlength="600" rows="3">${esc(p.description)}</textarea></label><div class="row"><label>Preço (R$)<input name="price" inputmode="decimal" value="${isNew ? '' : dec(p.price_cents)}" required></label><label>Ordem<input name="sort_order" type="number" value="${p.sort_order || 0}"></label><label>Ativo<input name="active" type="checkbox" ${p.active ? 'checked' : ''}></label></div><button>Salvar</button></form>`;
     return `<p class="mut">O preço daqui vale na cobrança. A vitrine (fotos e textos da página inicial) ainda é editada no código do site.</p><div class="cols">${ps.map(p => form(p)).join('')}${form({}, true)}</div>`;
   },
@@ -154,7 +154,7 @@ const VIEWS = {
       table(['Produto','Cor','Tam.','Classificar por','Unidades','Situação',''], rows));
   },
   Cupons: async () => {
-    const cs = await list('coupons?select=*&order=created_at.desc');
+    const cs = await list('coupons?select=code,percent,amount_cents,min_cents,uses,max_uses,expires_at,active&order=created_at.desc');
     return `<form class="card" id="newCoupon"><h2>Novo cupom</h2><div class="row"><label>Código<input name="code" pattern="[A-Za-z0-9_\\-]{3,30}" required></label><label>Tipo<select name="type"><option value="percent">% de desconto</option><option value="amount">Valor em R$</option></select></label><label>Desconto<input name="value" inputmode="decimal" required></label><label>Compra mínima (R$)<input name="min" inputmode="decimal" value="0"></label><label>Máx. de usos<input name="max" type="number" min="1"></label><label>Válido até<input name="exp" type="date"></label></div><button>Criar cupom</button></form>`
       + card('Cupons', table(['Código','Desconto','Mínimo','Usos','Validade','Situação',''], cs.map(c => [esc(c.code), c.percent ? c.percent + '%' : money(c.amount_cents), money(c.min_cents), c.uses + (c.max_uses ? '/' + c.max_uses : ''), day(c.expires_at) || '—', c.active ? 'Ativo' : 'Pausado', `<button class="sec" data-toggle="${esc(c.code)}" data-active="${c.active}">${c.active ? 'Pausar' : 'Ativar'}</button> <button class="sec" data-del="${esc(c.code)}">Excluir</button>`])));
   },
@@ -165,7 +165,7 @@ const VIEWS = {
   },
   Entregas: async () => { const os = await orders(); return card('Para enviar', orderTable(os.filter(o => o.status === 'pago'))) + card('A caminho', orderTable(os.filter(o => o.status === 'enviado'))); },
   Devoluções: async () => {
-    const rs = await list('order_requests?select=*&order=created_at.desc&limit=300');
+    const rs = await list('order_requests?select=id,order_id,kind,status,reason,admin_reply,refund_cents,created_at&order=created_at.desc&limit=300');
     return '<p class="mut">Cancelamentos, trocas e devoluções. Cancelamento antes do envio é reembolsado sozinho. Na devolução, use o botão de reembolso somente depois de receber a peça de volta.</p>' + (rs.length ? rs.map(r => `<form class="card" data-request="${r.id}"><h2>#${r.order_id} · ${esc(r.kind)} ${tag(r.status)}</h2><p>${esc(r.reason)}</p><p class="mut">${day(r.created_at)}</p><div class="row"><label>Situação<select name="status">${['aberto','aprovado','recusado','concluido'].map(s => `<option value="${s}" ${s === r.status ? 'selected' : ''}>${NAMES[s]}</option>`).join('')}</select></label><label>Valor reembolsado (R$)<input name="refund" inputmode="decimal" value="${r.refund_cents == null ? '' : dec(r.refund_cents)}"></label></div><label>Resposta ao cliente<textarea name="reply" maxlength="1000">${esc(r.admin_reply)}</textarea></label><button>Salvar</button> ${r.kind !== 'troca' && ['aberto','aprovado'].includes(r.status) ? `<button type="button" data-refund="${r.id}">Reembolsar pelo Mercado Pago</button> ` : ''}<button type="button" class="sec" data-order="${r.order_id}">Ver pedido</button></form>`).join('') : card('Solicitações', '<p class="mut">Nenhuma solicitação.</p>'));
   },
   Configurações: async () => await freteCards() + card('Situação da loja', table(['Item','Estado'], [['Cadastro de clientes', L.contasAtivas ? 'Ligado' : 'Desligado'], ['Vendas', L.vendasAtivas ? 'Abertas' : 'Fechadas'], ['E-mail de atendimento', esc(L.email || '—')]])) + '<p class="mut">Abrir cadastro e vendas depende também do banco, do e-mail e do Mercado Pago. Chaves secretas ficam só nos Secrets do Supabase.</p><div><button id="out2">Sair do painel</button></div>'
@@ -177,7 +177,7 @@ const SENDER = [['name','Nome completo ou razão social'],['document','CPF ou CN
 const SIZES = [['item_weight_g','Peso por camiseta embalada (gramas)'],['item_height_cm','Altura por camiseta (cm)'],['box_width_cm','Largura da embalagem (cm)'],['box_length_cm','Comprimento da embalagem (cm)'],['extra_days','Dias a mais no prazo (preparo)']];
 let connected = false;
 async function freteCards() {
-  const [cfg] = await list('store_config?select=*&id=eq.1');
+  const [cfg] = await list('store_config?select=id,me_client_id,sender,from_cep,contact_email,item_weight_g,item_height_cm,box_width_cm,box_length_cm,extra_days,require_shipping&id=eq.1');
   let st = null, erro = '';
   try { st = await me({action:'status'}); } catch (e) { erro = e.message; }
   connected = Boolean(st?.connected);
@@ -241,7 +241,7 @@ async function labelPanel(o) {
 }
 
 async function detail(id) {
-  const [o] = await list(`orders?select=*,order_items(*),order_notes(note)&id=eq.${Number(id)}`);
+  const [o] = await list(`orders?select=id,created_at,status,total_cents,discount_cents,shipping_cents,coupon_code,paid_at,mercadopago_payment_id,carrier,tracking_code,me_label_id,shipping,order_items(product_name,color,size,quantity,unit_price_cents),order_notes(note)&id=eq.${Number(id)}`);
   if (!o) return say('Pedido não encontrado.');
   const next = {aguardando_pagamento:['cancelado'], pago:['enviado','cancelado'], enviado:['entregue','cancelado'], entregue:[], cancelado:[]}[o.status];
   const a = o.shipping || {};
