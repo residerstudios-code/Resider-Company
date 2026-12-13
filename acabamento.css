@@ -192,3 +192,7 @@ html body main .vantagens .vic.c-troca{color:#2f6bff}
 html body .ic.ic-br{stroke:none}
 html body footer#sobre .fselos .ic.ic-br{width:19px}
 @media(min-width:900px){html body main #marca>.chips{align-self:start;align-items:flex-start}html body main #marca{grid-template-rows:auto auto 1fr}}
+
+/* Peça com uma foto só (polo): miniatura "Frente" no canto, como nas outras, sem setas */
+html body [id$=ShotNav]:has(.mshot-thumb:only-child) .mshot-arrow{display:none!important}
+html body [id$=ShotNav]:has(.mshot-thumb:only-child) .mshot-mid{align-items:flex-start!important}
