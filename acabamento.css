@@ -204,4 +204,4 @@ html body main #marca .sec-txt{max-width:62ch;margin-left:auto;margin-right:auto
 
 /* iPhone: vidro claro com a distorção por cima, bem leve, para nunca escurecer */
 html.vidro-claro:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){background:rgba(255,255,255,.3)!important}
-html.vidro-claro:not(.sobre-abre) body header .glass>canvas,html.vidro-claro:not(.sobre-abre) body header .brand>canvas{opacity:.82}
+html.vidro-claro:not(.sobre-abre) body header .glass>canvas,html.vidro-claro:not(.sobre-abre) body header .brand>canvas{opacity:.85;filter:blur(1.2px);clip-path:inset(0 round 999px)}
