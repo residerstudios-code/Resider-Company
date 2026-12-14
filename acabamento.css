@@ -202,5 +202,4 @@ html body main #marca{display:block;text-align:center}
 html body main #marca .rowhead{justify-content:center}
 html body main #marca .sec-txt{max-width:62ch;margin-left:auto;margin-right:auto}
 /* desfoque bem leve nos botões do topo (~5%) */
-html:not(.lg) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){-webkit-backdrop-filter:blur(.8px)!important;backdrop-filter:blur(.8px)!important}
-html body header .glass>canvas,html body header .brand>canvas{filter:blur(.6px);clip-path:inset(0 round 999px)}
+html:not(.lg) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){-webkit-backdrop-filter:blur(.4px)!important;backdrop-filter:blur(.4px)!important}
