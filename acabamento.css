@@ -196,3 +196,8 @@ html body footer#sobre .fselos .ic.ic-br{width:19px}
 /* Peça com uma foto só (polo): miniatura "Frente" no canto, como nas outras, sem setas */
 html body [id$=ShotNav]:has(.mshot-thumb:only-child) .mshot-arrow{display:none!important}
 html body [id$=ShotNav]:has(.mshot-thumb:only-child) .mshot-mid{align-items:flex-start!important}
+
+/* Camisetas premium sem ficha: texto centralizado */
+html body main #marca{display:block;text-align:center}
+html body main #marca .rowhead{justify-content:center}
+html body main #marca .sec-txt{max-width:62ch;margin-left:auto;margin-right:auto}

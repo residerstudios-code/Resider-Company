@@ -29,4 +29,4 @@ html.sobre-abre body header .brand .brand-logo:not(#_):not(#__):not(#___),html.s
 }
 
 /* botões do topo legíveis sobre o banner de abertura */
-html.sobre-abre body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){background:rgba(16,34,70,.88)!important}
+html.sobre-abre body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){background:rgba(255,255,255,.12)!important}
