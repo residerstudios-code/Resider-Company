@@ -201,3 +201,6 @@ html body [id$=ShotNav]:has(.mshot-thumb:only-child) .mshot-mid{align-items:flex
 html body main #marca{display:block;text-align:center}
 html body main #marca .rowhead{justify-content:center}
 html body main #marca .sec-txt{max-width:62ch;margin-left:auto;margin-right:auto}
+
+/* iPhone: vidro claro no topo, nunca escurece sobre peças pretas */
+html.vidro-claro:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
