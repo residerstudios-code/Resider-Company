@@ -206,3 +206,22 @@ html:not(.lg) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand
 
 /* iPhone: vidro nativo, desfoque leve e brilho na borda */
 html.vidro-nativo:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.36) 50%,rgba(255,255,255,.55))!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.7)!important;backdrop-filter:blur(1.5px) saturate(1.7)!important;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.8),inset 0 0 8px rgba(255,255,255,.55),0 4px 14px rgba(16,34,70,.12)!important}
+
+/* Guia de medidas: no celular as 3 tabelas lado a lado, sem deslizar */
+html body main .mgrid s{text-decoration:none}
+html body main .mgrid u{display:none;text-decoration:none}
+html body main .mnota{display:none}
+@media(min-width:900px){html body main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){
+ html body main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 8px;align-items:start}
+ html body main .mcard{padding:8px 3px;border-radius:12px}
+ html body main .mcard h4{font-size:8.5px;letter-spacing:.08em;text-align:center;margin-bottom:6px}
+ html body main .mcard .sec-txt{display:none}
+ html body main .mgrid s,html body main .mcard .gtab-wrap+.sec-txt{display:none}
+ html body main .mgrid u{display:inline}
+ html body main .mcard .gtab-wrap{overflow:visible}
+ html body main .mcard .gtab{table-layout:fixed;margin:0;border:0;border-radius:0;font-size:10px}
+ html body main .mcard .gtab :is(th,td){padding:9px 0;letter-spacing:0;font-size:10px;white-space:nowrap;text-transform:none}
+ html body main .mcard .gtab th{font-size:8.5px}
+ html body main .mnota{display:block;font-size:11.5px;margin-top:10px}
+}
