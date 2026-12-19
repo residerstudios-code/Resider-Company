@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /senha.txt
-Disallow: /backup/
-Disallow: /arquivos-internos/
-Disallow: /admin-backup/
-
-Sitemap: https://residercompany.com.br/sitemap.xml
