@@ -26,3 +26,11 @@
 /admin*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Arquivos internos antigos: fora do Google e sem cache
+/senha.txt
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/backup/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
