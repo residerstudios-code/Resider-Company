@@ -1,0 +1,146 @@
+/* navbar: menu ☰ à esquerda (computador e celular) */
+.hnav{display:flex}
+html body header #menuBtn{display:inline-grid;place-items:center}
+@media(max-width:760px){
+  html body header{grid-template-columns:auto 1fr auto}
+  html body header>*{grid-row:1}
+  html body header .hnav{display:flex;grid-column:1;margin-right:4px;pointer-events:none}
+  html body header .hnav>*{pointer-events:auto}
+  html body header .brand{grid-column:2;justify-self:start}
+}
+@media(max-width:389px){html body header .round:not(#_):not(#__):not(#___){width:40px;height:42px}html body header .hr:not(#_):not(#__){gap:3px}html body header .brand:not(#_):not(#__):not(#___){padding-left:8px;padding-right:8px}}
+@media(max-width:359px){html body header .round:not(#_):not(#__):not(#___){width:34px;height:40px}html body header .hr:not(#_):not(#__){gap:2px}}
+/* menu lateral */
+.menu{position:fixed;inset:0 auto 0 0;margin:0;padding:10px;border:0;background:transparent;width:min(360px,92vw);height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;box-sizing:border-box}
+.menu::backdrop{background:rgba(8,16,36,.45);animation:menu-fundo .4s ease both}
+.menu-card{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:30px;color:#102246;background:rgba(242,243,247,.92);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid rgba(255,255,255,.8)}
+.menu-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.menu-logo{display:flex;align-items:center;gap:10px}
+.menu-logo img{width:34px;height:34px;object-fit:contain}
+.menu-logo b{font-family:var(--brand);font-weight:500;font-size:13px;letter-spacing:.3em;text-transform:uppercase;line-height:1.1}
+.menu-logo small{display:block;font-weight:300;font-size:8px;letter-spacing:.62em;margin-top:3px}
+.menu-top button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#102246;color:#fff;font-size:15px}
+.menu-nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+.menu-nav>*{flex:none}
+.menu-nav p{margin:12px 0 0;padding:0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.menu-nav a,.menu-nav .mi{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#102246;text-decoration:none;font:500 15px var(--font);text-align:left;cursor:pointer;transition:background .25s,color .25s,padding .25s}
+.menu-nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu-nav a span::after,.menu-nav .mi span::after{content:none}
+.menu-nav a.m2{min-height:38px;background:transparent;font-size:14px;font-weight:400}
+@media(hover:hover){.menu-nav a:hover,.menu-nav .mi:hover,.menu-nav a.m2:hover{background:#102246;color:#fff;padding-left:24px}}
+.menu-zap{flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:#102246;color:#fff;text-decoration:none;font:600 14px var(--font)}
+.menu[open] .menu-card{animation:menu-entra .5s cubic-bezier(.22,1,.36,1) both}
+.menu.saindo::backdrop{animation:menu-fundo .28s ease reverse both}
+@keyframes menu-entra{from{transform:translateX(-108%)}to{transform:none}}
+@keyframes menu-sai{from{transform:none}to{transform:translateX(-108%)}}
+@keyframes menu-fundo{from{opacity:0}to{opacity:1}}
+
+/* nome da marca no topo: largo, letras bem separadas */
+html body header .brand:not(#_):not(#__):not(#___) .brand-t{text-align:center;font-weight:500;letter-spacing:.42em;margin-right:-.42em;white-space:nowrap;line-height:1.05}
+html body header .brand:not(#_):not(#__):not(#___) .brand-t small{letter-spacing:.8em;margin:3px -.38em 0 0;font-size:.62em}
+@media(min-width:861px){
+  html body header .brand:not(#_):not(#__):not(#___){min-height:38px;height:38px;padding:0 16px;gap:12px;font-size:15px}
+  html body header .brand:not(#_):not(#__) .brand-logo{width:24px;height:24px}
+}
+/* no celular, conta e pedidos ficam dentro do menu para o nome ter espaço */
+@media(max-width:760px){
+  html body header #accBtn:not(#_):not(#__):not(#___),html body header #ordBtn:not(#_):not(#__):not(#___){display:none}
+  html body header .brand:not(#_):not(#__):not(#___){justify-self:stretch;justify-content:center;margin:0 8px 0 2px;padding:0 8px;gap:10px;font-size:13px;min-width:0}
+}
+@media(max-width:389px){html body header .brand:not(#_):not(#__):not(#___){font-size:11px;gap:7px;margin:0 4px 0 0}html body header .brand:not(#_):not(#__) .brand-logo{width:20px;height:20px}}
+@media(max-width:339px){html body header .brand:not(#_):not(#__) .brand-logo{display:none}}
+
+/* botões do menu: lista limpa com linhas finas, sem ícones nem pílulas brancas */
+.menu-card .menu-top button{background:transparent;color:#102246;font-size:18px;font-weight:300}
+.menu-nav{gap:0;padding:0 6px}
+.menu-nav svg{display:none}
+.menu .menu-nav a,.menu .menu-nav .mi{min-height:50px;padding:0 2px;border-radius:0;background:transparent;border-bottom:1px solid rgba(16,34,70,.12);font:400 13px var(--font);letter-spacing:.16em;text-transform:uppercase;transition:opacity .2s,padding .25s}
+.menu .menu-nav a.m2{min-height:34px;border:0;letter-spacing:0;text-transform:none;font-size:14px;opacity:.75}
+.menu-nav p{margin:20px 0 4px;padding:0 2px;font-size:10px}
+html body .menu .menu-nav :is(a,.mi):not(#_):not(#__):not(#___){translate:none;scale:1}
+@media(hover:hover){html body .menu .menu-nav :is(a,.mi):hover:not(#_):not(#__):not(#___){translate:none;scale:1;background:transparent;color:#102246;padding-left:10px;opacity:1}}
+.menu .menu-zap{min-height:48px;border-radius:999px;font:500 11px var(--font);letter-spacing:.18em;text-transform:uppercase}
+
+/* skeleton enquanto o menu abre */
+.menu-corpo{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.menu-corpo>.menu-nav,.menu-corpo>.menu-zap{transition:opacity .3s}
+.menu.carregando .menu-corpo>.menu-nav,.menu.carregando .menu-corpo>.menu-zap{opacity:0;pointer-events:none;transition:none}
+.menu-esq{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 6px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu.carregando .menu-esq{opacity:1;visibility:visible;transition:none}
+.menu-esq i{flex:none;display:block;height:50px;border-bottom:1px solid rgba(16,34,70,.08);position:relative}
+.menu-esq i::before{content:"";position:absolute;left:2px;top:19px;height:12px;width:var(--w,40%);border-radius:6px;background:linear-gradient(90deg,rgba(16,34,70,.09) 30%,rgba(16,34,70,.2) 50%,rgba(16,34,70,.09) 70%) 0 0/220% 100%;animation:menu-brilho .9s linear infinite}
+.menu-esq b{margin-top:auto;flex:none;height:48px;border-radius:999px;background:rgba(16,34,70,.12)}
+@keyframes menu-brilho{from{background-position:120% 0}to{background-position:-100% 0}}
+
+/* acento azul marinho nos elementos de ação do menu */
+.menu-top button,.menu .menu-zap{background:#102246!important;color:#fff!important}
+.menu .menu-nav a:focus-visible,.menu .menu-nav .mi:focus-visible{outline:2px solid #102246!important;outline-offset:3px}
+.menu .menu-nav a:hover,.menu .menu-nav .mi:hover{color:#102246!important}
+
+
+/* Cabeçalho mobile: exibe somente o isotipo da Resider */
+@media (max-width:760px){
+  html body header .brand{
+    justify-self:center!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    box-sizing:border-box;
+    margin:0 auto!important;
+    padding:8px!important;
+    gap:0!important;
+  }
+  html body header .brand .brand-t{display:none!important}
+  html body header .brand .brand-logo{
+    display:block!important;
+    width:24px!important;
+    height:24px!important;
+  }
+}
+
+/* celular: isotipo maior (mesmo formato dos outros); busca e sacola empilhadas à direita */
+@media (max-width:760px){
+  html body header:not(#_){align-items:start}
+  html body header .brand:not(#_):not(#__):not(#___):not(#____):not(#_____){width:66px!important;min-width:66px!important;height:54px!important;min-height:54px!important;padding:0!important;border-radius:999px}
+  html body header .brand .brand-logo:not(#_):not(#__):not(#___):not(#____){width:34px!important;height:34px!important}
+  html body header .hr:not(#_):not(#__):not(#___){flex-direction:column;gap:8px}
+}
+
+/* celular: carrossel menor e mais alto */
+@media (max-width:760px){
+  html body .hero{--w:60vw}
+  html body .hero .dots{bottom:30vh}
+  html body .hero:not(.detail) .floor{bottom:40vh}
+}
+
+/* carrossel: luz suave atrás da peça da frente, brilhos finos parados e "RESIDER" ao fundo */
+html body .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.75;transition:opacity .5s;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 9% 22%/46px 68px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 84% 18%/34px 49px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 21% 38%/24px 34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 93% 50%/44px 65px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 6% 66%/27px 42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 76% 76%/36px 54px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 27% 82%/41px 61px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 67% 14%/24px 34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 14% 50%/17px 27px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 88% 70%/20px 31px no-repeat,radial-gradient(ellipse 34% 40% at 50% 46%,#fff 0,rgba(255,255,255,.85) 28%,transparent 70%),radial-gradient(ellipse 62% 55% at 50% 46%,rgba(16,34,70,.16),transparent 72%)}
+html body .hero.detail::before{opacity:0}
+html body .hero:not(.detail) .ghost{top:22%;z-index:2;color:rgba(16,34,70,.11)}
+html body .hero:not(.detail) .ghost.sw2{opacity:0}
+@media (max-width:760px){
+  html body .hero::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 8% 17%/34px 49px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 88% 24%/24px 34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 17% 30%/17px 27px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 94% 50%/31px 46px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 5% 58%/20px 31px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 80% 70%/26px 37px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 22% 74%/31px 46px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%20-15%2020%2030%22%3E%3Cpath%20fill%3D%22%23c4c6cd%22%20d%3D%22M0-15C0%200%200%200%2010%200C0%200%200%200%200%2015C0%200%200%200-10%200C0%200%200%200%200-15Z%22/%3E%3C/svg%3E") 63% 14%/15px 24px no-repeat,radial-gradient(ellipse 62% 28% at 50% 48%,#fff 0,rgba(255,255,255,.85) 28%,transparent 70%),radial-gradient(ellipse 100% 42% at 50% 48%,rgba(16,34,70,.17),transparent 72%)}
+  html body .hero:not(.detail) .ghost{top:19%;font-size:23vw!important}
+}
+
+/* "RESIDER" na horizontal, esticado para cima e inteiro acima das camisetas */
+html body .hero #stage{transition:translate .9s cubic-bezier(.22,1,.36,1)}
+html body .hero:not(.detail) #stage{translate:0 40px}
+html body .hero:not(.detail) .ghost{top:405px;color:rgba(16,34,70,.05);line-height:1;font-size:13vw!important;transform:translate(-50%,-50%) scaleY(4.9)}
+@media (max-width:760px){
+  html body .hero:not(.detail) #stage{translate:0 72px}
+  html body .hero:not(.detail) .floor{bottom:calc(40vh - 72px)}
+  html body .hero:not(.detail) .ghost{top:383px;font-size:17.6vw!important;transform:translate(-50%,-50%) scaleY(10.6)}
+}
+
+/* "RESIDER" com letras quadradas (desenho próprio), centralizado no carrossel */
+html body .hero:not(.detail) .ghost{left:50%;top:57%;width:90vw;height:528px;max-height:70%;color:transparent!important;transform:translate(-50%,-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20820%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23102246%22%20opacity%3D%22.055%22%3E%3Cg%20transform%3D%22translate%280%200%29%22%3E%3Cpath%20d%3D%22M0%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20183h100v34h-100z%22/%3E%3Cpath%20d%3D%22M56%200h44v217h-44z%22/%3E%3Cpath%20d%3D%22M30%20217H74L100%20400H56z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%200%29%22%3E%3Cpath%20d%3D%22M0%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20183h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20366h100v34h-100z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28240%200%29%22%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20183h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20366h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%200h44v217h-44z%22/%3E%3Cpath%20d%3D%22M56%20183h44v217h-44z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28360%200%29%22%3E%3Cpath%20d%3D%22M28%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20366h100v34h-100z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28480%200%29%22%3E%3Cpath%20d%3D%22M0%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200H86L100%2022V378L86%20400H0V366H56V34H0z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28600%200%29%22%3E%3Cpath%20d%3D%22M0%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20183h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20366h100v34h-100z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28720%200%29%22%3E%3Cpath%20d%3D%22M0%200h44v400h-44z%22/%3E%3Cpath%20d%3D%22M0%200h100v34h-100z%22/%3E%3Cpath%20d%3D%22M0%20183h100v34h-100z%22/%3E%3Cpath%20d%3D%22M56%200h44v217h-44z%22/%3E%3Cpath%20d%3D%22M30%20217H74L100%20400H56z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat;overflow:hidden}
+@media (max-width:760px){html body .hero:not(.detail) .ghost{top:50%;height:436px;transform:translate(-50%,-50%)}}
+
+/* celular: carrossel 23% maior */
+@media (max-width:760px){html body .hero{--w:73.8vw}}
+@media (max-width:760px){html body .hero .dots{bottom:20vh;z-index:30}}
+
+/* "RESIDER" bem grosso, com cantos levemente arredondados */
+html body .hero:not(.detail) .ghost{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20796%20400%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23102246%22%20opacity%3D%22.03%22%3E%3Cg%20transform%3D%22translate%280%200%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22400%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22174%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%2257%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22226%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Cpath%20d%3D%22M30%20210H70L100%20390Q100%20400%2090%20400H62Z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28116%200%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22400%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22174%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22348%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28232%200%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22174%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22348%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22226%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%2257%22%20y%3D%22174%22%20width%3D%2243%22%20height%3D%22226%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28348%200%29%22%3E%3Crect%20x%3D%2228%22%20y%3D%220%22%20width%3D%2244%22%20height%3D%22400%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22348%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28464%200%29%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M14%200H62Q100%200%20100%2040V360Q100%20400%2062%20400H14Q0%20400%200%20393V7Q0%200%2014%200ZM43%2052V348H57V52Z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28580%200%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22400%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22174%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22348%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28696%200%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22400%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%220%22%20y%3D%22174%22%20width%3D%22100%22%20height%3D%2252%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Crect%20x%3D%2257%22%20y%3D%220%22%20width%3D%2243%22%20height%3D%22226%22%20rx%3D%2214%22%20ry%3D%227%22/%3E%3Cpath%20d%3D%22M30%20210H70L100%20390Q100%20400%2090%20400H62Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}

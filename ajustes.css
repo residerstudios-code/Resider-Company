@@ -1,0 +1,78 @@
+/* Meus pedidos no topo: no celular os botões ficam um pouco mais estreitos para caber */
+@media(max-width:700px){html body header .round,html body header #curBtn{width:44px}html body header .hr{gap:5px}html body header .brand{padding-left:10px;padding-right:10px}}
+@media(max-width:420px){html body header .round,html body header #curBtn{width:38px;height:38px}html body header .hr{gap:4px}}
+/* ===== botões minimalistas: vidro transparente e liso, sem degradê ===== */
+html body :is(.hero .glass:not(.panel),.nav-arrow,.sz:not(.sel),.sd:not(.sel),.qty button,.sw,.pill:not(.abtn):not(.dark):not(.sel),.round,.modal .glass:not(.panel):not(.dark):not(.sel),.drawer .glass:not(.panel):not(.abtn):not(.dark)):not(.panel):not(header *){background-color:rgba(255,255,255,.16)!important;background-image:none!important;text-decoration:none!important;border:1px solid rgba(16,34,70,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 2px 10px rgba(16,34,70,.06)!important}
+html body :is(.hero .glass:not(.panel),.nav-arrow,.sz,.sw,.sd):not(header *)::after{background-image:none!important;box-shadow:none!important;opacity:0!important}
+html body :is(.sz:not(.sel),.sd:not(.sel)):not(#_){color:#102246!important}
+html body .sw.sel:not(#_){border:2px solid #102246!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel){background-color:rgba(16,34,70,.9)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 2px 10px rgba(16,34,70,.14)!important}
+html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button){transition:transform .18s ease,background-color .18s ease!important}
+html body :is(.btn,.abtn,.sz,.sw,.mp-btn,.mp-aba,.mp-x,.mp-link,.ck-b button):active{transform:scale(.96)}
+/* azul: cor chapada e parada, sem brilho, degradê ou lente */
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__){background:#102246!important;border:1px solid #102246!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;text-shadow:none!important;filter:none!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::before,html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.mp-aba[aria-pressed=true],.rcpix button,.sz.sel,.sd.sel):not(#_):not(#__)::after{content:none!important}
+html body :is(.btn.dark,.abtn,.sz.sel,.sd.sel)>canvas{display:none!important}
+/* demais botões fora do topo: vidro simples, só um desfoque leve */
+html body :is(.glass,.nav-arrow,.sz,.sd,.qty button,.sw):not(header *):not(.panel):not(.dark):not(.abtn):not(.sel):not(.toast):not(#_){background:rgba(255,255,255,.3)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 0 0 1px rgba(16,34,70,.09)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}
+html body :is(.glass,.nav-arrow,.sz,.sd,.sw):not(header *):not(.panel):not(#_)::after{content:none!important}
+html body .sw.sw.sw.sel:not(#_):not(#__){border:2px solid #102246!important}
+/* contorno azul de foco: só para quem navega pelo teclado (Tab) */
+html:not(.teclado) body :is(a,button,input,select,summary):focus,html:not(.teclado) body :is(a,button,input,select,summary):focus-visible{outline:0!important}
+html body .auth .af:focus-within,html body .auth .ff:focus-within{box-shadow:inset 0 1px 1px #fff,0 8px 22px rgba(20,20,40,.1)!important}
+/* tamanhos menores no celular (no computador já são compactos) */
+@media(max-width:860px){html body .sizes button.sz,html body .hero .sizes button.sz{height:34px!important;min-height:0!important;min-width:0!important;max-width:52px!important;font-size:12px!important}}
+/* PC: banner na horizontal, com o nome bem grande sobre o lado esquerdo da foto */
+@media(min-width:861px){
+  html body .rb-in{display:block;position:relative;max-width:1800px}
+  html body .rb-in .rb-3d{width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:2/1}
+  html body .rb-in .rb-card{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+  html body .rb-card .rb-face.front img{object-fit:cover}
+  html body .rb-in .rb-txt{position:absolute;left:2.4%;top:50%;transform:translateY(-50%);z-index:4;text-align:left;pointer-events:none}
+  html body .rb-in .rb-txt h2{font-size:clamp(52px,7vw,130px);line-height:1;color:#fff;margin:.18em 0 .28em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+  html body .rb-in .rb-txt .k{color:#fff;font-size:clamp(11px,1vw,16px)}
+  html body .rb-in .rb-txt .btn{pointer-events:auto;border:1px solid rgba(255,255,255,.4)!important}
+  html body .rb-card .rb-tag{display:none}
+  html body .rb-in .rb-txt{display:none!important} /* sem a escrita Resider Company no banner do PC */
+}
+
+/* botão de moeda retirado (a loja vende só em reais) */
+html body header #curBtn{display:none!important}
+
+/* escolha do frete */
+.frete-box{margin:14px 0 4px;font-size:13px;line-height:1.5}
+.frete-box fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.frete-box legend{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.frete-box label{display:flex;align-items:center;gap:10px;border:1px solid rgba(16,34,70,.18);border-radius:12px;padding:10px 12px;cursor:pointer}
+.frete-box label span{flex:1;min-width:0}
+.frete-box input{accent-color:#102246}
+.frete-total{font-weight:600;margin-top:10px}
+#acard .frete-box{overflow-wrap:anywhere}
+
+/* traço amarelo desenhado pelo mouse no banner */
+#banner .rb-in,#abertura{position:relative}
+#banner .rb-risco,#abertura .rb-risco{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+/* aviso vermelho embaixo de cada campo do formulário de dados (validacao.js) */
+html body .ff .ferr{display:block;margin-top:2px;color:#c0392b!important;font-size:12.5px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;line-height:1.3}
+html body .ff[data-ok="true"] .ferr::after{content:none}
+
+/* botões do topo maiores: celular e, um pouco, computador */
+@media(max-width:700px){html body header .round:not(#_):not(#__){width:50px;height:46px}html body header .round svg:not(#_):not(#__){width:20px;height:20px}html body header .brand:not(#_):not(#__){min-height:46px}}
+@media(max-width:420px){html body header .round:not(#_):not(#__){width:44px;height:44px}html body header .brand:not(#_):not(#__){min-height:44px}}
+@media(max-width:359px){html body header .round:not(#_):not(#__){width:40px;height:42px}html body header .hr:not(#_){gap:2px}html body header .brand:not(#_):not(#__){padding-left:7px;padding-right:7px}}
+@media(min-width:861px){html body header .round:not(#_):not(#__){width:58px;height:38px}html body header .round svg:not(#_):not(#__){width:18px;height:18px}html body header .pill:not(#_):not(#__){height:38px;padding:0 20px;font-size:11px}html body header .pill span:not(#_):not(#__){font-size:11px!important}html body header .brand:not(#_):not(#__){min-height:38px;padding:6px 18px;font-size:11px}}
+
+
+/* ===== identidade Resider: azul marinho nos controles e estados interativos ===== */
+:root{--resider-accent:#102246;--resider-accent-hover:#1b3566;--resider-accent-ink:#fff}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,.sz.sel,.sd.sel,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta){background:var(--resider-accent)!important;background-color:var(--resider-accent)!important;border-color:var(--resider-accent)!important;color:var(--resider-accent-ink)!important;box-shadow:none!important;text-shadow:none!important}
+html body :is(.btn.dark,.abtn,.ck-b button,.mp-btn:not(.sec),.rcpix button,#checkout,#addBtn,#hAdd,#rbCta,.rb-cta):hover{background:var(--resider-accent-hover)!important;border-color:var(--resider-accent-hover)!important;color:var(--resider-accent-ink)!important}
+html body :is(.sz.sel,.sd.sel,.sw.sel){outline:2px solid var(--resider-accent)!important;outline-offset:2px}
+html body .sw.sel{border-color:var(--resider-accent)!important}
+html body :is(.dots button.on,.bn-dots button.on){background:var(--resider-accent)!important}
+html body :is(a,button,input,select,summary):focus-visible{outline-color:#102246!important}
+html body .af:focus-within,html body .ff:focus-within,html body .news input:focus{border-color:#102246!important}
+html body .frete-box input{accent-color:#102246!important}
+/* selecionado: azul marinho inteiro, sem contorno/anel */
+html body :is(.sz.sel,.sd.sel,.sw.sel,.mbox .sizes button.on,.mbox .sizes button[aria-pressed=true]):not(#_):not(#__):not(#___){outline:0!important;outline-offset:0!important;box-shadow:none!important;border:0!important;background:#102246!important;background-color:#102246!important;color:#fff!important}
+html body .sw.sel i:not(#_):not(#__){border-color:rgba(255,255,255,.55)!important}
