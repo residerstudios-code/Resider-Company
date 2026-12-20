@@ -205,7 +205,7 @@ html body main #marca .sec-txt{max-width:62ch;margin-left:auto;margin-right:auto
 html:not(.lg) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____){-webkit-backdrop-filter:blur(.4px)!important;backdrop-filter:blur(.4px)!important}
 
 /* iPhone: vidro nativo, desfoque leve e brilho na borda */
-html.vidro-nativo:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3)!important;backdrop-filter:blur(10px) saturate(1.3)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 16px rgba(16,34,70,.10)!important;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)!important}
+html.vidro-nativo:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:rgba(255,255,255,.03)!important;-webkit-backdrop-filter:blur(3px) saturate(1.2)!important;backdrop-filter:blur(3px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(16,34,70,.07)!important;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)!important}
 
 /* Guia de medidas: no celular as 3 tabelas lado a lado, sem deslizar */
 html body main .mgrid s{text-decoration:none}
