@@ -2087,7 +2087,8 @@ fetch(SB+'products?select=id,price_cents',{headers:SBH}).then(r=>r.ok?r.json():[
   try{
     var de=document.documentElement;
     if(de.classList.contains('lg')||!window.ResizeObserver)return;
-    /* iPhone/iPad: lente real em canvas religada a pedido (distorção igual ao PC) */
+    /* iPhone/iPad: vidro simples em CSS (sem lente em canvas) */
+    if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){de.classList.add('vidro-nativo');return}
     de.classList.add('lgjs');
     var CO=matchMedia('(pointer:coarse)').matches,DPR=Math.min(CO?1.15:1.5,window.devicePixelRatio||1),SS=CO?.7:.85,items=[],seen=new WeakSet(),maps={},bg='#f1f1f3',dead=false;
     try{bg=getComputedStyle(document.body).backgroundColor||bg}catch(e){}
