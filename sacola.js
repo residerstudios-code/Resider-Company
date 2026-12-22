@@ -124,11 +124,53 @@ $('#addBtn').addEventListener('click', e => {
   if (selSize) { adding = true; setTimeout(() => adding = false, 1500); }
 }, true);
 
-/* cupom: aparece só com as vendas abertas; o desconto é calculado e conferido no banco */
+/* cupom: aparece só com as vendas abertas; a prévia confere no banco sem
+   consumir o uso — quem consome é só o create_order, com trava. */
 if (L.vendasAtivas) {
-  const wrap = el('label', 'cupom', 'Cupom de desconto (aplicado no pagamento)'), input = el('input');
+  const wrap = el('div', 'cupom'), label = el('label', null, 'Cupom de desconto');
+  label.htmlFor = 'cupom';
+  const row = el('div'), input = el('input'), btn = el('button', 'alink', 'Aplicar');
+  row.style.cssText = 'display:flex;gap:8px;align-items:center';
   input.id = 'cupom'; input.maxLength = 30; input.autocomplete = 'off';
-  wrap.append(input); $('.dfoot').prepend(wrap);
+  input.style.cssText = 'flex:1;min-width:0';
+  btn.type = 'button';
+  const msg = el('p'); msg.setAttribute('aria-live', 'polite');
+  msg.style.cssText = 'margin:0;font-size:12px';
+  row.append(input, btn); wrap.append(label, row, msg); $('.dfoot').prepend(wrap);
+  let appliedSig = '', busy = false;
+  const sig = () => input.value.trim().toUpperCase() + '|' + guestSig();
+  const show = (text, ok) => { msg.textContent = text; msg.style.color = ok ? '#137333' : '#b3261e'; };
+  input.addEventListener('input', () => { if (sig() !== appliedSig) msg.textContent = ''; });
+  const drawBag = renderBag;
+  renderBag = function () {
+    drawBag();
+    if (appliedSig && sig() !== appliedSig) { appliedSig = ''; show('A sacola mudou: toque em Aplicar para recalcular o cupom.', false); }
+  };
+  async function aplicar() {
+    const code = input.value.trim();
+    if (!code) { show('Digite o código do cupom.', false); return; }
+    if (!bag.length) { show('Adicione uma peça primeiro.', false); return; }
+    if (typeof sess === 'undefined' || !sess) { show('Entre na sua conta para aplicar o cupom.', false); return; }
+    if (busy) return; busy = true; btn.disabled = true;
+    try {
+      const r = await rest('rpc/preview_coupon', {method: 'POST', body: {
+        coupon: code,
+        items: bag.map(b => ({product_id: b.p.id, color: b.c, size: b.s, quantity: b.q}))
+      }});
+      appliedSig = sig();
+      const pct = r.percent ? '−' + r.percent + '% nos produtos ' : '';
+      show('Cupom aplicado: ' + pct + '(−' + brl(r.discount_cents / 100) +
+           '). Total estimado sem frete: ' + brl(r.total_cents / 100) + '.', true);
+    } catch (e) {
+      appliedSig = '';
+      const t = JSON.stringify([e && e.message, e && e.data, e && e.body]);
+      show(t.includes('Muitas tentativas') ? 'Muitas tentativas. Aguarde um pouco e tente de novo.'
+           : t.includes('Cupom invalido') ? 'Cupom inválido ou já usado.'
+           : 'Não foi possível conferir o cupom agora. Tente de novo.', false);
+    } finally { busy = false; btn.disabled = false; }
+  }
+  btn.onclick = aplicar;
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicar(); } });
 }
 
 /* volta do Mercado Pago: a confirmação de verdade vem do servidor, não deste endereço */
