@@ -207,21 +207,17 @@ html:not(.lg) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand
 /* iPhone: vidro nativo, desfoque leve e brilho na borda */
 html.vidro-nativo:not(.sobre-abre) body header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,0)) padding-box,linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.12) 32%,rgba(255,255,255,.06) 62%,rgba(255,255,255,.75) 100%) border-box!important;-webkit-backdrop-filter:blur(1.5px) saturate(1.1)!important;backdrop-filter:blur(1.5px) saturate(1.1)!important;border:1.5px solid transparent!important;box-shadow:inset 3px 3px 6px -4px rgba(255,255,255,.9),inset -3px -3px 6px -4px rgba(255,255,255,.6),0 3px 12px rgba(16,34,70,.07)!important;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)!important}
 
-/* Guia de medidas: no celular as 3 tabelas lado a lado, sem deslizar */
+/* Guia de medidas: tabela ocupando a largura toda */
 html body main .mgrid s{text-decoration:none}
-html body main .mgrid u{display:none;text-decoration:none}
-html body main .mnota{display:none}
-@media(min-width:900px){html body main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body main .mgrid u,html body main .mnota{display:none}
+html body main .mgrid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:899px){
- html body main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 8px;align-items:start}
- html body main .mcard{padding:8px 3px;border-radius:12px}
- html body main .mcard h4{font-size:8.5px;letter-spacing:.08em;text-align:center;margin-bottom:6px}
- html body main .mcard .sec-txt{display:none}
- html body main .mgrid s,html body main .mcard .gtab-wrap+.sec-txt{display:none}
- html body main .mgrid u{display:inline}
+ html body main .mgrid{padding:0 10px}
+ html body main .mcard{padding:18px 10px;border-radius:16px}
+ html body main .mgrid s{display:none}
+ html body main .mgrid u{display:inline;text-decoration:none}
  html body main .mcard .gtab-wrap{overflow:visible}
- html body main .mcard .gtab{table-layout:fixed;margin:0;border:0;border-radius:0;font-size:10px}
- html body main .mcard .gtab :is(th,td){padding:9px 0;letter-spacing:0;font-size:10px;white-space:nowrap;text-transform:none}
- html body main .mcard .gtab th{font-size:8.5px}
- html body main .mnota{display:block;font-size:11.5px;margin-top:10px}
+ html body main .mcard .gtab{width:100%;table-layout:fixed;margin:0}
+ html body main .mcard .gtab :is(th,td){padding:16px 0;font-size:16px;letter-spacing:0;text-transform:none;white-space:nowrap}
+ html body main .mcard .gtab th{font-size:13px}
 }
