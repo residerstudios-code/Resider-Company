@@ -130,9 +130,15 @@ header>*{pointer-events:auto}
 .hero.detail .ct:not(.sel){pointer-events:none}
 .hero.detail .ct.sel{cursor:default}
 .hero.detail .ct.sel.flip{cursor:pointer}
-.ct .glow{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:var(--glow,0);background:radial-gradient(circle,rgba(38,78,160,.34) 0%,rgba(16,34,70,.20) 38%,rgba(16,34,70,.07) 58%,transparent 72%);filter:blur(18px)}
+/* feixe azul aprovado: degrade acompanhando as linhas da camiseta, com leve espacinho transparente
+   entre a peca e o degrade (filtro SVG dilata a silhueta e recorta o miolo). So na selecionada (.front). */
+.ct[data-pc="company"]{--shirt:url(img/company-preta-v9.webp)}
+.ct[data-pc="woman"]{--shirt:url(img/woman-branca-v14.webp)}
+.ct[data-pc="1996"]{--shirt:url(img/1996-preta-v9.webp)}
+.ct .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;background-image:var(--shirt);background-size:contain;background-position:center;background-repeat:no-repeat;filter:url(#feixeAzul)}
 .hero.detail .ct .glow{opacity:0!important}
-@media(min-width:861px){.hero{--w:41vw}.ct .glow{display:none}.hero:not(.detail) .ct img{filter:none!important}.hero:not(.detail) .ct.front img,.hero:not(.detail) .ct.front:hover img{filter:drop-shadow(0 0 30px rgba(30,64,140,.55))!important}}
+@media(min-width:861px){.hero{--w:41vw}.hero:not(.detail) .ct img{filter:none!important}}
+@media(max-width:860px){.ct .glow{filter:url(#feixeAzulMob)}}
 .hero:not(.detail) .ct.front .glow{opacity:1}.hero:not(.detail) .ct:not(.front) .glow{opacity:0}
 .floor{position:absolute;left:50%;bottom:21vh;width:46vw;height:6vh;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(16,34,70,.28),rgba(16,34,70,.10) 45%,transparent 68%);filter:blur(8px);transition:transform 1.3s cubic-bezier(.65,0,.25,1),width 1.3s}
 .hero.detail .floor{transform:translateX(calc(-50% - 20vw));width:38vw;bottom:var(--fb,21vh)}
@@ -935,6 +941,10 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
 </style>
 
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="feixeAzul" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="16" result="gap"/><feMorphology in="SourceAlpha" operator="dilate" radius="62" result="outer"/><feGaussianBlur in="outer" stdDeviation="22" result="outerBlur"/><feComposite in="outerBlur" in2="gap" operator="out" result="ring"/><feFlood flood-color="#4687ff" flood-opacity=".95" result="blue"/><feComposite in="blue" in2="ring" operator="in"/></filter>
+<filter id="feixeAzulMob" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="gap"/><feMorphology in="SourceAlpha" operator="dilate" radius="22" result="outer"/><feGaussianBlur in="outer" stdDeviation="8" result="outerBlur"/><feComposite in="outerBlur" in2="gap" operator="out" result="ring"/><feFlood flood-color="#4687ff" flood-opacity=".95" result="blue"/><feComposite in="blue" in2="ring" operator="in"/></filter>
+</defs></svg>
 <header>
   <div class="hl hnav"><button class="glass round" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <a class="brand glass" href="#top" aria-label="Resider Company"><img class="brand-logo" src="img/logo-resider.webp" alt="" draggable="false"><span class="brand-t">Resider<small>Company</small></span></a>
