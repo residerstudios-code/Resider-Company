@@ -134,8 +134,12 @@ header>*{pointer-events:auto}
    drop-shadow suave na silhueta (o de antes), sem feixe/filtro SVG pesado,
    sem adesivo/dourado, sem tingir e sem azul no centro. Permanente, some no detalhe. */
 .ct .glow{display:none}
-.hero:not(.detail) .ct img{filter:drop-shadow(0 0 26px rgba(30,64,140,.38)) drop-shadow(0 24px 20px rgba(0,0,0,.18))!important}
-.hero:not(.detail) .ct.black img{filter:drop-shadow(0 0 26px rgba(30,64,140,.42)) drop-shadow(0 24px 20px rgba(0,0,0,.30))!important}
+.hero:not(.detail) .ct img{filter:drop-shadow(0 0 30px rgba(35,75,160,.48)) drop-shadow(0 24px 20px rgba(0,0,0,.18))!important}
+.hero:not(.detail) .ct.black img{filter:drop-shadow(0 0 30px rgba(35,75,160,.52)) drop-shadow(0 24px 20px rgba(0,0,0,.30))!important}
+@media(max-width:860px){
+.hero:not(.detail) .ct img{filter:drop-shadow(0 0 34px rgba(45,90,190,.62)) drop-shadow(0 24px 20px rgba(0,0,0,.18))!important}
+.hero:not(.detail) .ct.black img{filter:drop-shadow(0 0 34px rgba(45,90,190,.68)) drop-shadow(0 24px 20px rgba(0,0,0,.30))!important}
+}
 .hero.detail .ct img{filter:drop-shadow(0 24px 20px rgba(0,0,0,.2))!important}
 .hero.detail .ct.black img{filter:drop-shadow(0 24px 20px rgba(0,0,0,.34))!important}
 @media(min-width:861px){.hero{--w:41vw}}
