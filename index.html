@@ -2675,6 +2675,8 @@ html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite
   html body .intro .intro-ui{gap:11px}
 }
 @media(prefers-reduced-motion:reduce){html body .intro.in h1.intro-logo{animation:none!important}}
+/* banner de baixo PC: container na mesma proporcao da foto v28 (2240x944), sem cortar os textos dos cantos; banner mais baixo, menos azul */
+@media(min-width:861px){html body .rb-in .rb-3d{aspect-ratio:2240/944!important}}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
   <b>Cookies e privacidade</b>
