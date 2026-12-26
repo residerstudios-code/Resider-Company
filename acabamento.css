@@ -221,3 +221,9 @@ html body main .mgrid{grid-template-columns:minmax(0,1fr)}
  html body main .mcard .gtab :is(th,td){padding:16px 0;font-size:16px;letter-spacing:0;text-transform:none;white-space:nowrap}
  html body main .mcard .gtab th{font-size:13px}
 }
+
+/* Guia de medidas: letras e linhas menores dentro do quadro */
+html body main .mcard .gtab :is(th,td){padding:10px 0;font-size:13px}
+html body main .mcard .gtab th{font-size:11px}
+html body .guia .gtab :is(th,td){padding:8px 4px;font-size:12px}
+html body .guia .gtab th{font-size:10px;letter-spacing:.04em}
