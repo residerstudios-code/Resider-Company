@@ -64,7 +64,7 @@ renderBag = function () {
     plus.disabled = b.q >= limit(b.p, b.c, b.s);
   });
   if (bag.length) box.append(el('p', 'frete', 'Frete não incluído no total.'));
-  if (bag.length) box.append(el('p', 'frete', 'Pix ou cartão na finalização.'));
+  if (bag.length) box.append(el('p', 'frete', 'Pix, cartão ou boleto na finalização.'));
   if (bag.length && !authUser) {
     const sig = guestSig();
     if (sig !== guestQuoteKey) guestQuote = null;

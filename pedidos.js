@@ -39,7 +39,7 @@ async function carrega() {
   lista.replaceChildren(el('p', 'mp-vazio', 'Carregando pedidos…'));
   try {
     const dados = await Promise.all([
-      rest('orders?select=id,status,total_cents,shipping_cents,discount_cents,created_at,paid_at,tracking_code,carrier,received_at,order_items(product_name,color,size,quantity,unit_price_cents)&order=created_at.desc&limit=50'),
+      rest('orders?select=id,status,total_cents,shipping_cents,discount_cents,created_at,paid_at,tracking_code,carrier,received_at,boleto_ate,order_items(product_name,color,size,quantity,unit_price_cents)&order=created_at.desc&limit=50'),
       rest('order_requests?select=order_id,kind,status,reason,admin_reply,refund_cents,created_at&order=created_at.desc&limit=200')]);
     if (minha !== vez) return;
     pedidos = dados[0] || []; pedidosReq = dados[1] || [];
@@ -144,6 +144,7 @@ function cartao(o) {
   const acoes = [];
   if (o.status === 'aguardando_pagamento') {
     if (!window.LOJA.vendasAtivas || !window.rcPagar) acoes.push(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
+    else if (o.boleto_ate && new Date(o.boleto_ate) > Date.now()) acoes.push(el('p', 'mp-fraco', 'Boleto gerado. Depois de pago, a confirmação pode levar até 3 dias úteis.'));
     else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora', () => window.rcPagar(o.id)));
     else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
   }

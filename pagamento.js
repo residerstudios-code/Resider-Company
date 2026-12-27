@@ -226,8 +226,8 @@
       const x = make("button", "rcpix-close", "×"); x.type = "button"; x.setAttribute("aria-label", "Fechar");
       head.append(make("h2", null, "Como quer pagar?"), x);
       const pix = make("button", "rcpix-btn", "Pix"); pix.type = "button";
-      const cc = make("button", "rcpix-btn secondary", "Cartão ou saldo Mercado Pago"); cc.type = "button";
-      card.append(head, make("p", "rcpix-note", "No cartão, você é levado à página segura do Mercado Pago."), pix, cc);
+      const cc = make("button", "rcpix-btn secondary", "Cartão, boleto ou saldo Mercado Pago"); cc.type = "button";
+      card.append(head, make("p", "rcpix-note", "Cartão e boleto abrem a página segura do Mercado Pago."), pix, cc);
       chooser.append(card); document.body.append(chooser);
       const hide = () => chooser.classList.remove("on");
       x.addEventListener("click", hide);
@@ -243,14 +243,14 @@
             body: JSON.stringify({ order_id: Number(chooser.orderId) })
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || !data.url) throw new Error(data.error === "order_already_paid" ? "Este pedido já está pago." : "Não foi possível abrir o pagamento com cartão.");
+          if (!response.ok || !data.url) throw new Error(data.error === "order_already_paid" ? "Este pedido já está pago." : "Não foi possível abrir o pagamento.");
           location.assign(data.url);
         } catch (error) {
           if (typeof toast === "function") toast(error.message);
-          cc.disabled = false; cc.textContent = "Cartão ou saldo Mercado Pago";
+          cc.disabled = false; cc.textContent = "Cartão, boleto ou saldo Mercado Pago";
         }
       });
-      addEventListener("pageshow", () => { cc.disabled = false; cc.textContent = "Cartão ou saldo Mercado Pago"; });
+      addEventListener("pageshow", () => { cc.disabled = false; cc.textContent = "Cartão, boleto ou saldo Mercado Pago"; });
     }
     chooser.orderId = orderId;
     chooser.classList.add("on");
