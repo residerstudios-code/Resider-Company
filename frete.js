@@ -33,7 +33,7 @@ async function calcula() {
       lista.append(linha);
     });
     caixa.replaceChildren(lista, total);
-    if (document.getElementById('cupom')?.value.trim()) caixa.append(el('p', null, 'O desconto do cupom é aplicado no valor do Pix.'));
+    if (document.getElementById('cupom')?.value.trim()) caixa.append(el('p', null, 'O desconto do cupom é aplicado no total do pedido.'));
     escolhe(d.options[0]);
   } catch {
     if (minha !== vez) return;

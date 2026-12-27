@@ -1,6 +1,7 @@
-/* Checkout Pix transparente Resider — cobrança e confirmação sempre no servidor. */
+/* Pagamento Resider (Pix no site; cartão pelo Checkout Pro) — cobrança e confirmação sempre no servidor. */
 (() => {
   let pending = null;
+  try { pending = JSON.parse(sessionStorage.getItem("rc_pedido")); } catch {}
   let overlay = null;
   let pollTimer = null;
   let countdownTimer = null;
@@ -130,6 +131,7 @@
         try { localStorage.removeItem("rc_bag"); } catch {}
         if (typeof renderBag === "function") renderBag();
         pending = null;
+        try { sessionStorage.removeItem("rc_pedido"); } catch {}
       }
       clearPix(); letSleep();
       if (document.hidden) document.title = "✓ Pix confirmado · Resider Company";
@@ -212,7 +214,63 @@
     }
   }
 
-  window.rcPagar = startPayment;
+  /* Escolha da forma de pagamento */
+  let chooser = null;
+  function choosePayment(orderId) {
+    ensurePixModal();
+    if (!chooser) {
+      chooser = make("div", "rcpix");
+      chooser.setAttribute("role", "dialog"); chooser.setAttribute("aria-modal", "true"); chooser.setAttribute("aria-label", "Forma de pagamento");
+      const card = make("section", "rcpix-card");
+      const head = make("div", "rcpix-head");
+      const x = make("button", "rcpix-close", "×"); x.type = "button"; x.setAttribute("aria-label", "Fechar");
+      head.append(make("h2", null, "Como quer pagar?"), x);
+      const pix = make("button", "rcpix-btn", "Pix"); pix.type = "button";
+      const cc = make("button", "rcpix-btn secondary", "Cartão ou saldo Mercado Pago"); cc.type = "button";
+      card.append(head, make("p", "rcpix-note", "No cartão, você é levado à página segura do Mercado Pago."), pix, cc);
+      chooser.append(card); document.body.append(chooser);
+      const hide = () => chooser.classList.remove("on");
+      x.addEventListener("click", hide);
+      chooser.addEventListener("click", e => { if (e.target === chooser) hide(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+      pix.addEventListener("click", () => { hide(); startPayment(chooser.orderId); });
+      cc.addEventListener("click", async () => {
+        cc.disabled = true; cc.textContent = "Abrindo o Mercado Pago…";
+        try {
+          const response = await fetch(window.LOJA.supabaseUrl + "/functions/v1/create-checkout", {
+            method: "POST",
+            headers: { apikey: window.LOJA.supabaseKey, Authorization: "Bearer " + await token(), "Content-Type": "application/json" },
+            body: JSON.stringify({ order_id: Number(chooser.orderId) })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.url) throw new Error(data.error === "order_already_paid" ? "Este pedido já está pago." : "Não foi possível abrir o pagamento com cartão.");
+          location.assign(data.url);
+        } catch (error) {
+          if (typeof toast === "function") toast(error.message);
+          cc.disabled = false; cc.textContent = "Cartão ou saldo Mercado Pago";
+        }
+      });
+      addEventListener("pageshow", () => { cc.disabled = false; cc.textContent = "Cartão ou saldo Mercado Pago"; });
+    }
+    chooser.orderId = orderId;
+    chooser.classList.add("on");
+  }
+
+  window.rcPagar = choosePayment;
+
+  /* Voltou da página do Mercado Pago */
+  const volta = new URLSearchParams(location.search).get("checkout");
+  if (volta) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    addEventListener("load", () => {
+      if (volta !== "falhou") {
+        try { localStorage.removeItem("rc_bag"); sessionStorage.removeItem("rc_pedido"); } catch {}
+        if (typeof bag !== "undefined") bag = [];
+        if (typeof renderBag === "function") renderBag();
+      }
+      setTimeout(() => { if (typeof toast === "function") toast(volta === "falhou" ? "Pagamento não concluído. Tente de novo em “Meus pedidos”." : "Pagamento enviado! Acompanhe em “Meus pedidos”."); }, 800);
+    });
+  }
 
   /* Voltou ao site (ligação, app do banco, Central de Controle, notificação, tela bloqueada, app fechado):
      confere o Pix na hora, sem esperar o próximo ciclo. */
@@ -273,7 +331,8 @@
           throw new Error(known ? known.replace("invalido", "inválido").replace("indisponivel", "indisponível") : "Não foi possível registrar o pedido agora.");
         });
       pending = { signature, id: orderId };
-      await startPayment(orderId);
+      try { sessionStorage.setItem("rc_pedido", JSON.stringify(pending)); } catch {}
+      choosePayment(orderId);
     } catch (error) {
       if (typeof toast === "function") toast(error.message || "Falha ao iniciar pagamento.");
     } finally {

@@ -144,7 +144,7 @@ function cartao(o) {
   const acoes = [];
   if (o.status === 'aguardando_pagamento') {
     if (!window.LOJA.vendasAtivas || !window.rcPagar) acoes.push(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
-    else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora com Pix', () => window.rcPagar(o.id)));
+    else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora', () => window.rcPagar(o.id)));
     else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
   }
   if (['aguardando_pagamento', 'pago'].includes(o.status)) acoes.push(botao('mp-btn sec perigo', 'Cancelar pedido', e => cancela(o, e.currentTarget)));
