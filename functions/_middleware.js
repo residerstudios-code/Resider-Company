@@ -1,10 +1,10 @@
 // Resider: pre-lancamento publico, site normal so com senha (Cloudflare Pages).
 // A senha NAO esta aqui: so o hash PBKDF2 dela e o hash do cookie.
-const SALT_B64 = "vaXoys9Arzb/p3QlWL2frw==";
-const HASH_B64 = "9hp71suxzAugFTHmu8TtCX67+NiMdtQsS0yFKHA16nw=";
+const SALT_B64 = "gqZMVKCCff1BPQYkLuB57w==";
+const HASH_B64 = "O5zW/D5Zkxc8A4t+wt83zzGIiygmlFhdPsh9T1QdHPs=";
 const ITERATIONS = 100000;
-const COOKIE_HASH = "9b43da0f16529dd8e16446baf4904f8062a795e08c5a20e1e8ec3668cc2a57f3";
-const COOKIE_SALT_B64 = "+XQmUOFyhZwCz/NUm+mUTw==";
+const COOKIE_HASH = "2d9c5d0a85e6720943237de0b51f390428b8d6d4de4fe55a4c8c0112eb279185";
+const COOKIE_SALT_B64 = "rXLAvYFZ+r2+KbiS4wobVw==";
 const COOKIE = "resider_acesso";
 const PUBLICO = /^\/(pre-lancamento\.html|img\/pre-20261227-[^/]+)$/;
 
