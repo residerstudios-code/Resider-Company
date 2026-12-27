@@ -1,9 +1,8 @@
 {
-  // ATENCAO: "name" tem que ser o nome EXATO do Worker que tem o dominio
-  // residercompany.com.br no painel Cloudflare (ha dois ligados ao repo:
-  // "resider-company" e "residercompany"). Conferir antes de publicar;
-  // o outro build vai falhar por nome diferente e deve ser desconectado.
-  "name": "residercompany",
+  // Nome EXATO do Worker que detem residercompany.com.br no Cloudflare
+  // (confirmado no painel em 2026-12-27; o outro Worker "residercompany",
+  // sem dominio, nao deve receber deploy deste repo).
+  "name": "resider-company",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-27",
   "assets": {
