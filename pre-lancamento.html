@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-tS2fr/wPxS4VG+Qp1IPUmjIyiDKOvRp0PZkVOYpabfU='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-MPkdVVdepS1kE2JSYVgbirfbLZFcw3Q3Oc2de6XXnno='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <title>RESIDER COMPANY — Drop 01 · 15 de março</title>
-<meta name="description" content="Resider Company: camisetas premium com história. Drop 01 — 1936, Casbah e Copista. Lançamento em 15 de março de 2027: entre na lista e seja avisado primeiro.">
+<meta name="description" content="Resider Company: camisetas autorais. O primeiro drop chega em 15 de março de 2027. Entre na lista.">
 <meta property="og:title" content="RESIDER COMPANY — Drop 01 · 15 de março">
-<meta property="og:description" content="Três peças, três histórias. Lançamento em 15 de março de 2027. Entre na lista.">
+<meta property="og:description" content="Camisetas autorais. O primeiro drop chega em 15 de março de 2027.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/pre-20261227-logo-resider.png">
 <style>
@@ -92,6 +92,48 @@ form.lista input{padding-left:26px}
 .data-drop{margin-top:18px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .limitado{margin-top:14px;font-size:14px;line-height:1.65;color:var(--muted);max-width:540px}
 @media(max-width:640px){.contagem{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:8px}.contagem div{min-width:0;padding:12px 4px}.contagem b{font-size:22px}}
+
+/* efeitos */
+body{background:radial-gradient(900px 600px at 85% -5%,#2457a855,transparent 70%),radial-gradient(700px 500px at -10% 45%,#1b468c44,transparent 70%),var(--navy)}
+.quadro{background:#07182ecc;box-shadow:0 30px 80px #0008}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.texto{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.logo{width:64px;height:auto;margin-bottom:28px;filter:drop-shadow(0 0 18px #8fbaff99)}
+h1{font-size:clamp(48px,7.4vw,100px);margin:20px 0}
+h1 em{background:linear-gradient(100deg,#f7f5ef 30%,#8fbaff 50%,#f7f5ef 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;animation:brilho 5s linear infinite}
+.foto{position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 70px #3b7be055}
+.foto img{display:block;width:100%;height:auto;animation:zoom 14s ease-in-out infinite alternate}
+.faixa{overflow:hidden;border-top:1px solid var(--line);padding:16px 0;white-space:nowrap}
+.faixa div{display:inline-flex;gap:28px;padding-right:28px;animation:faixa 40s linear infinite;font:700 12px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.faixa i{font-style:normal;color:#8fbaff}
+.grade article{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s;background:linear-gradient(160deg,#12315c,#0a1e39)}
+.grade article:hover{transform:translateY(-8px);border-color:#8fbaff88;box-shadow:0 20px 50px #0007,0 0 40px #3b7be044}
+.peca{align-items:center!important;text-align:center}
+.palco{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#ffffff2b,transparent 65%)}
+.palco img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s,transform .8s}
+.cam{object-fit:contain;filter:drop-shadow(0 18px 18px #0008)}
+.mod{object-fit:cover;opacity:0}
+.peca h3{font-size:28px}
+.peca .selo{margin:0}
+@media(hover:hover){.peca:hover .mod{opacity:1;transform:scale(1.04)}.peca:hover .cam{opacity:0}}
+@media(hover:none){.mod{animation:troca 8s ease-in-out infinite}.cam{animation:troca2 8s ease-in-out infinite}}
+form.lista button{position:relative;overflow:hidden}
+form.lista button::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#8fbaff88 50%,transparent 65%);transform:translateX(-100%);animation:passa 3.5s ease-in-out infinite}
+.js .bloco>*{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .bloco.visto>*{opacity:1;transform:none}
+.bloco.visto>:nth-child(3){transition-delay:.15s}
+.texto>*{animation:sobe .9s cubic-bezier(.2,.8,.2,1) backwards}
+.texto>:nth-child(2){animation-delay:.08s}.texto>:nth-child(3){animation-delay:.16s}.texto>:nth-child(4){animation-delay:.24s}.texto>:nth-child(n+5){animation-delay:.32s}
+.foto{animation:sobe 1.2s .2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes sobe{from{opacity:0;transform:translateY(34px)}}
+@keyframes brilho{to{background-position:-250% 0}}
+@keyframes zoom{to{transform:scale(1.07)}}
+@keyframes faixa{to{transform:translateX(-100%)}}
+@keyframes passa{60%,100%{transform:translateX(100%)}}
+@keyframes troca{0%,40%,100%{opacity:0}55%,85%{opacity:1}}
+@keyframes troca2{0%,40%,100%{opacity:1}55%,85%{opacity:0}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.foto{max-width:420px;width:100%;justify-self:center}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.js .bloco>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -99,9 +141,11 @@ form.lista input{padding-left:26px}
 <header class="top"><span>Resider Company</span><nav><a href="#pecas">Peças</a><a href="#como">Como vai funcionar</a><a href="#duvidas">Dúvidas</a><a href="/entrar">Tenho senha</a></nav></header>
 <main>
   <div class="hero">
+  <div class="texto">
+  <img class="logo" src="img/pre-20261227-logo-resider.png" alt="" width="64" height="60">
   <div class="kicker">Drop 01 · Pré-lançamento</div>
-  <h1>Três peças.<br><em>Três histórias.</em></h1>
-  <p class="lead">Camisetas premium com estampas autorais. O Drop 01 está em desenvolvimento, com lançamento em <strong>15 de março de 2027</strong>.</p>
+  <h1>O primeiro<br><em>drop.</em></h1>
+  <p class="lead">Camisetas autorais. Lançamento em <strong>15 de março de 2027</strong>.</p>
   <div class="contagem" aria-label="Contagem regressiva para 15 de março de 2027">
     <div><b data-dias>--</b><span>Dias</span></div>
     <div><b data-horas>--</b><span>Horas</span></div>
@@ -117,10 +161,13 @@ form.lista input{padding-left:26px}
   <p class="msg" data-msg role="status" aria-live="polite"></p>
   <p class="note">Só o aviso de lançamento, sem spam. Pra sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
   </div>
+  <figure class="foto"><img src="img/pre-20261227-hero-casbah.jpg" alt="Modelo vestindo a camiseta Casbah" width="900" height="1125"></figure>
+  </div>
+<div class="faixa" aria-hidden="true"><div><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i></div></div>
 <section class="bloco" id="pecas"><div class="kicker">Drop 01</div><h2>As três peças</h2><div class="grade">
-<article><span class="num">01</span><h3>1936</h3><p>Numa aldeia de oliveiras, alguém sobe todo fim de tarde a colina mais alta para olhar a estrada. A estampa é essa figura: de pé, atenta, num tempo em que defender o que é seu virou o trabalho de cada dia.</p><span class="selo">Em breve</span></article>
-<article><span class="num">02</span><h3>Casbah</h3><p>Inspirada na Batalha de Argel (1956–57), quando mulheres da resistência argelina usavam o véu para passar pelos postos de controle. Perigo e alvo no mesmo segundo.</p><span class="selo">Em breve</span></article>
-<article><span class="num">03</span><h3>Copista</h3><p>Há coisas que não se dizem, se escrevem. A estrela marca o começo; dela parte a linha longa que atravessa o peito e segue até as mangas.</p><span class="selo">Em breve</span></article>
+<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-1936-preta.webp" alt="Camiseta 1936" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-1936-preta.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>1936</h3><span class="selo">Em breve</span></article>
+<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-casbah-branca.webp" alt="Camiseta Casbah" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-casbah-andando.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>Casbah</h3><span class="selo">Em breve</span></article>
+<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-copista-branca.webp" alt="Camiseta Copista" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-copista-branca.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>Copista</h3><span class="selo">Em breve</span></article>
 </div></section>
 <section class="bloco" id="como"><div class="kicker">Passo a passo</div><h2>Como vai funcionar</h2><div class="grade">
 <article><span class="num">01</span><h3>Entre na lista</h3><p>Deixe seu e-mail no topo desta página.</p></article>
@@ -139,6 +186,12 @@ form.lista input{padding-left:26px}
 </footer>
 </div>
 <script>
+// Surgir ao rolar
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.bloco').forEach(function(b){io.observe(b);});
+  document.documentElement.classList.add('js');
+}
 // Contagem regressiva: 15/03/2027 00:00 America/Sao_Paulo (UTC-3).
 (function(){
   var alvo=new Date('2027-03-15T00:00:00-03:00').getTime();
