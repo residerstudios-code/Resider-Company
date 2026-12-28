@@ -74,6 +74,11 @@ header>*{pointer-events:auto}
 
 /* ===== HERO: cluster flutuante ===== */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw;background:radial-gradient(ellipse 72% 42% at 50% 80%,rgba(16,34,70,.13),rgba(16,34,70,.05) 48%,transparent 72%),#fff}
+/* fundo do carrossel: sem estrelinhas/escrita; anel fino atras das pecas */
+.hero .ghost,.hero .dots{display:none!important}
+.hero::before{content:"";position:absolute;left:50%;top:47%;width:min(78vmin,760px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(16,34,70,.16);border-radius:50%;pointer-events:none;z-index:0}
+.hero::after{content:"";position:absolute;left:50%;top:47%;width:min(92vmin,900px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(16,34,70,.07);border-radius:50%;pointer-events:none;z-index:0}
+.hero.detail::before,.hero.detail::after{opacity:.35}
 #stage{position:absolute;inset:0;z-index:5}
 .ct{position:absolute;left:50%;top:47%;width:var(--w);aspect-ratio:1.19/1;cursor:pointer;will-change:transform,opacity;
   transition:transform 1.3s cubic-bezier(.65,0,.25,1),opacity .04s linear;opacity:1}
