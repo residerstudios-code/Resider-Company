@@ -7,7 +7,7 @@ window.LOJA={
   whatsapp:'(42) 99809-8551',    // com DDD
   contasAtivas:true, // cadastro/login habilitado
   vendasAtivas:true, // Checkout Mercado Pago ativo; confirmação exclusivamente pelo webhook
-  mpPublicKey:'',   // chave PÚBLICA do Mercado Pago (APP_USR-...). Com ela o cartão é pago dentro do site
+  mpPublicKey:'APP_USR-3837390a-aa4f-4e14-9548-d406b2512b73',   // chave PÚBLICA do Mercado Pago (APP_USR-...). Com ela o cartão é pago dentro do site
   supabaseUrl:'https://mxnrxgrlrhofllesgxzm.supabase.co',
   supabaseKey:'sb_publishable_IaUsvSTxzuOqLFLBHyd4gg_-8bm9qR4' // chave pública. Nunca coloque a service_role aqui.
 };
