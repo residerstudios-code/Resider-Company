@@ -29,6 +29,11 @@ async function handle(request,env){
   if(path==="/entrar"){
     if(request.method==="GET")return paginaLogin(false);
     if(request.method==="POST"){
+      // forca bruta: 5 tentativas por minuto por IP
+      if(env.LIMITE_SENHA){
+        const {success}=await env.LIMITE_SENHA.limit({key:request.headers.get("cf-connecting-ip")||"sem-ip"});
+        if(!success)return new Response("Muitas tentativas. Aguarde 1 minuto.",{status:429,headers:{"retry-after":"60","cache-control":"no-store","content-type":"text/plain; charset=utf-8"}});
+      }
       const form=await request.formData().catch(()=>null);
       const senha=form?String(form.get("senha")||""):"";
       if(senha&&await senhaOk(senha)){
