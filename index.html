@@ -75,18 +75,18 @@ header>*{pointer-events:auto}
 /* ===== HERO: cluster flutuante ===== */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw;background:radial-gradient(circle 62vmin at 50% 46%,rgba(16,34,70,.16),rgba(16,34,70,.07) 55%,transparent 72%),radial-gradient(ellipse 72% 42% at 50% 80%,rgba(16,34,70,.13),rgba(16,34,70,.05) 48%,transparent 72%),#fff}
 /* fundo do carrossel: sem estrelinhas/escrita/aneis; nome da peca no topo, sem preco */
-.hero .ghost,.hero .dots{display:none!important}
+.hero .ghost,.hero .dots,.hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .hero{height:94vh;min-height:580px}
 .hero.detail{height:100vh}
 .hero .ct{top:45%}
-.hero .hcount{left:50%;right:auto;top:calc(108px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%);align-items:center;z-index:6;pointer-events:none}
+.hero .hcount{left:50%;right:auto;top:calc(142px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%);align-items:center;z-index:6;pointer-events:none}
 .hero .hcount b{display:none}
 .hero .hcount span{display:inline-block;font-family:var(--brand);font-weight:300;font-size:clamp(13px,1.5vw,19px);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:#8a8a92;white-space:nowrap}
 .hero .hcount span.in{animation:hNameIn .9s cubic-bezier(.22,1,.36,1) both}
 @keyframes hNameIn{from{opacity:0;transform:translateY(8px);letter-spacing:.64em}to{opacity:1;transform:translateY(0);letter-spacing:.42em}}
 .hero.detail .hcount{display:none}
-.hero .hint-arrows{top:152px}
-@media(max-width:760px){.hero{height:92svh;min-height:540px}.hero.detail{height:100svh}.hero .hcount{display:flex;top:calc(96px + env(safe-area-inset-top,0px))}.hero .hcount span{font-size:14px}.hero .hint-arrows{top:138px}}
+.hero .hint-arrows{top:186px}
+@media(max-width:760px){.hero{height:92svh;min-height:540px}.hero.detail{height:100svh}.hero .hcount{display:flex;top:calc(130px + env(safe-area-inset-top,0px))}.hero .hcount span{font-size:14px}.hero .hint-arrows{top:172px}}
 #stage{position:absolute;inset:0;z-index:5}
 .ct{position:absolute;left:50%;top:47%;width:var(--w);aspect-ratio:1.19/1;cursor:pointer;will-change:transform,opacity;
   transition:transform 1.3s cubic-bezier(.65,0,.25,1),opacity .04s linear;opacity:1}
