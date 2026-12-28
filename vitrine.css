@@ -1,8 +1,0 @@
-/* preço e botão da peça da frente + sombra no chão */
-.vit{position:absolute;left:50%;bottom:var(--vit-b,9vh);transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;white-space:nowrap;transition:opacity .25s}
-.vit p{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#102246}
-.vit p span{opacity:.6;margin-left:10px}
-.vit button{border:0;border-radius:999px;background:#102246;color:#fff;padding:12px 30px;font:600 11px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 20px #10224633}
-.hero.detail .vit{opacity:0;visibility:hidden}
-@media(min-width:761px){.vit{bottom:var(--vit-b,18px)}}
-.hero .scrollhint,.hero .hcount{display:none}
