@@ -5,55 +5,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-YrMWiIcZK7tPdADi5hkDvlVPaUqIi/qWgLrWdyxsTRo='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <title>RESIDER COMPANY — Drop 01 em breve</title>
-<meta name="description" content="Resider Company: camisetas boxy com história. Drop 01 — 1936, Casbah e Copista. Pré-lançamento: entre na lista e seja avisado primeiro.">
+<meta name="description" content="Resider Company: camisetas premium com história. Drop 01 — 1936, Casbah e Copista. Pré-lançamento: entre na lista e seja avisado primeiro.">
 <meta property="og:title" content="RESIDER COMPANY — Drop 01 em breve">
 <meta property="og:description" content="Vista a história. Carregue a rua. Entre na lista do Drop 01.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/pre-20261227-logo-resider.png">
 <style>
-:root{--navy:#07182e;--white:#f7f5ef;--line:#f7f5ef2e;--muted:#f7f5efb3}
+:root{--navy:#07182e;--panel:#0b2140;--white:#f7f5ef;--line:#f7f5ef26;--muted:#f7f5efa8}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:var(--navy);color:var(--white);font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column}
+body{min-height:100vh;background:var(--navy);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;padding:16px}
 a{color:inherit}
-.top{display:flex;justify-content:space-between;gap:16px;padding:26px 6vw;font:700 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 6vw 56px}
-.kicker{font:700 11px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(46px,8vw,104px);line-height:1.02;font-weight:400;margin:28px 0 24px;max-width:900px}
-h1 em{font-style:italic}
-.lead{font-size:clamp(17px,2vw,21px);line-height:1.6;color:var(--muted);max-width:560px}
-form.lista{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:42px;width:100%}
-form.lista input{padding:16px 24px;border-radius:999px;border:1px solid #f7f5ef66;background:transparent;color:var(--white);width:min(360px,88vw);font-size:16px;font-family:Arial,sans-serif;text-align:center}
-form.lista input::placeholder{color:#f7f5ef88}
-form.lista input:focus{outline:1px solid var(--white);outline-offset:2px}
-form.lista button{padding:16px 30px;border-radius:999px;border:1px solid var(--white);background:var(--white);color:var(--navy);font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-form.lista button:hover{background:transparent;color:var(--white)}
-form.lista button:disabled{opacity:.55;cursor:wait}
-.msg{font:14px Arial,sans-serif;margin-top:16px;min-height:20px}
+.quadro{flex:1;display:flex;flex-direction:column;width:100%;max-width:1120px;margin:0 auto;border:1px solid var(--line)}
+.top,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 28px;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.top{border-bottom:1px solid var(--line);font-weight:700}
+.top span:last-child{border:1px solid var(--line);padding:7px 12px;font-weight:500;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero{display:flex;flex-direction:column;align-items:center;padding:80px 24px 64px;width:100%}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(36px,6.6vw,84px);line-height:1;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:24px 0}
+h1 em{font-style:normal;font-weight:200}
+.lead{font-size:16px;line-height:1.65;color:var(--muted);max-width:500px}
+form.lista{display:flex;margin-top:36px;width:min(520px,100%);border:1px solid var(--white);border-radius:4px;overflow:hidden}
+form.lista input{flex:1;min-width:0;padding:17px 18px;border:0;border-radius:0;background:transparent;color:var(--white);font:16px inherit;font-family:inherit}
+form.lista input::placeholder{color:#f7f5ef80}
+form.lista input:focus{outline:2px solid var(--white);outline-offset:-5px}
+form.lista button{padding:0 24px;border:0;background:var(--white);color:var(--navy);font:700 11px inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+form.lista button:hover{background:#dcd9d0}
+form.lista button:disabled{opacity:.6;cursor:wait}
+.msg{font-size:14px;margin-top:14px;min-height:20px}
 .msg.ok{color:#9fe3b1}.msg.erro{color:#ffb3a7}
-.note{font:13px Arial,sans-serif;color:var(--muted);margin-top:8px;line-height:1.6;max-width:520px}
-.pecas{width:min(880px,100%);margin-top:72px;border-top:1px solid var(--line)}
-.pecas div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);text-align:left}
-.pecas .num{font-style:italic;color:var(--muted);font-size:15px}
-.pecas b{font-weight:400;font-size:clamp(24px,3.4vw,36px);flex:1}
-.pecas span:last-child{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 6vw;border-top:1px solid var(--line);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-footer a{text-decoration:none;margin-right:22px}
+.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7;max-width:480px}
+.pecas{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.pecas div{display:flex;flex-direction:column;align-items:flex-start;gap:28px;padding:24px 28px;background:var(--panel);text-align:left}
+.pecas .num{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.pecas b{font-size:clamp(22px,2.6vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pecas span:last-child{font-size:10px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+footer a{text-decoration:none;margin-right:20px}footer a:last-child{margin-right:0}
 footer a:hover{color:var(--white)}
-@media(max-width:640px){.top span:last-child{display:none}main{padding-top:56px}.pecas{margin-top:56px}footer{justify-content:center;text-align:center}}
+@media(max-width:640px){body{padding:8px}.top,footer{padding:16px}.top{gap:10px;letter-spacing:.16em}.top span:last-child{font-size:9px}.hero{padding:52px 18px 44px}form.lista{flex-direction:column}form.lista input{text-align:center}form.lista button{padding:17px}.pecas{grid-template-columns:1fr}.pecas div{flex-direction:row;align-items:center;gap:14px;padding:18px}.pecas b{flex:1}footer{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
+<div class="quadro">
 <header class="top"><span>Resider Company</span><span>Drop 01 · Em breve</span></header>
 <main>
+  <div class="hero">
   <div class="kicker">Pré-lançamento</div>
   <h1>Vista a história.<br><em>Carregue a rua.</em></h1>
-  <p class="lead">Três camisetas boxy, três histórias reais. O Drop 01 está em desenvolvimento, com lançamento previsto até março/abril de 2027.</p>
+  <p class="lead">Três camisetas premium, três histórias reais. O Drop 01 está em desenvolvimento, com lançamento previsto até março/abril de 2027.</p>
   <form class="lista" data-lista>
     <input type="email" name="email" required placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email">
     <button type="submit">Entrar na lista ↗</button>
   </form>
   <p class="msg" data-msg role="status" aria-live="polite"></p>
   <p class="note">Só o aviso de lançamento, sem spam. Pra sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
+  </div>
   <div class="pecas">
     <div><span class="num">01</span><b>1936</b><span>Em breve</span></div>
     <div><span class="num">02</span><b>Casbah</b><span>Em breve</span></div>
@@ -64,6 +71,7 @@ footer a:hover{color:var(--white)}
   <span>© 2026 Resider Company · Porto União/SC</span>
   <span><a href="https://www.instagram.com/residercompany/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@residercompany" target="_blank" rel="noopener">TikTok</a><a href="mailto:resider.studios@gmail.com">E-mail</a></span>
 </footer>
+</div>
 <script>
 // Lista do Drop 01 -> tabela public.newsletter (Supabase).
 // Chave publishable pública, a mesma já usada no site (loja.js). Anon só insere; não lê nada.
