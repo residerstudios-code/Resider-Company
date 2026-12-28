@@ -74,11 +74,17 @@ header>*{pointer-events:auto}
 
 /* ===== HERO: cluster flutuante ===== */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw;background:radial-gradient(ellipse 72% 42% at 50% 80%,rgba(16,34,70,.13),rgba(16,34,70,.05) 48%,transparent 72%),#fff}
-/* fundo do carrossel: sem estrelinhas/escrita; anel fino atras das pecas */
+/* fundo do carrossel: sem estrelinhas/escrita/aneis; nome da peca no topo, sem preco */
 .hero .ghost,.hero .dots{display:none!important}
-.hero::before{content:"";position:absolute;left:50%;top:47%;width:min(78vmin,760px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(16,34,70,.16);border-radius:50%;pointer-events:none;z-index:0}
-.hero::after{content:"";position:absolute;left:50%;top:47%;width:min(92vmin,900px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(16,34,70,.07);border-radius:50%;pointer-events:none;z-index:0}
-.hero.detail::before,.hero.detail::after{opacity:.35}
+.hero{height:94vh;min-height:580px}
+.hero.detail{height:100vh}
+.hero .ct{top:45%}
+.hero .hcount{left:50%;right:auto;top:calc(78px + env(safe-area-inset-top,0px));bottom:auto;transform:translateX(-50%);align-items:center;z-index:6;pointer-events:none}
+.hero .hcount b{display:none}
+.hero .hcount span{font-family:var(--brand);font-weight:500;font-size:clamp(20px,2.6vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.hero.detail .hcount{display:none}
+.hero .hint-arrows{top:132px}
+@media(max-width:760px){.hero{height:92svh;min-height:540px}.hero.detail{height:100svh}.hero .hcount{display:flex;top:calc(70px + env(safe-area-inset-top,0px))}.hero .hcount span{font-size:22px}.hero .hint-arrows{top:118px}}
 #stage{position:absolute;inset:0;z-index:5}
 .ct{position:absolute;left:50%;top:47%;width:var(--w);aspect-ratio:1.19/1;cursor:pointer;will-change:transform,opacity;
   transition:transform 1.3s cubic-bezier(.65,0,.25,1),opacity .04s linear;opacity:1}
