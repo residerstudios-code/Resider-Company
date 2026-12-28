@@ -73,7 +73,7 @@ header>*{pointer-events:auto}
 .badge.on{transform:scale(1)}
 
 /* ===== HERO: cluster flutuante ===== */
-.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw;background:#fff}
 #stage{position:absolute;inset:0;z-index:5}
 .ct{position:absolute;left:50%;top:47%;width:var(--w);aspect-ratio:1.19/1;cursor:pointer;will-change:transform,opacity;
   transition:transform 1.3s cubic-bezier(.65,0,.25,1),opacity .04s linear;opacity:1}
@@ -147,11 +147,11 @@ header>*{pointer-events:auto}
 @media(min-width:861px){.hero{--w:41vw}}
 .floor{position:absolute;left:50%;bottom:21vh;width:46vw;height:6vh;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(16,34,70,.28),rgba(16,34,70,.10) 45%,transparent 68%);filter:blur(8px);transition:transform 1.3s cubic-bezier(.65,0,.25,1),width 1.3s}
 .hero.detail .floor{transform:translateX(calc(-50% - 20vw));width:38vw;bottom:var(--fb,21vh)}
-.ghost{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--brand);font-weight:700;font-size:clamp(90px,22vw,380px);letter-spacing:-.05em;color:rgba(0,0,0,.04);white-space:nowrap;pointer-events:none;user-select:none;text-transform:uppercase;transition:opacity .5s}
+.ghost{display:none;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--brand);font-weight:700;font-size:clamp(90px,22vw,380px);letter-spacing:-.05em;color:rgba(0,0,0,.04);white-space:nowrap;pointer-events:none;user-select:none;text-transform:uppercase;transition:opacity .5s}
 .ghost.sw2{opacity:0}
 .scrollhint{transition:opacity .5s}
 .hero.detail .scrollhint{opacity:0}
-.dots{position:absolute;left:0;right:0;bottom:15vh;display:flex;justify-content:center;gap:12px;transition:opacity .5s}
+.dots{display:none;position:absolute;left:0;right:0;bottom:15vh;justify-content:center;gap:12px;transition:opacity .5s}
 .dots button{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.2);padding:0;transition:background .4s,transform .4s}
 .dots button.on{background:var(--navy);transform:scale(1.35)}
 .dots button::before{content:"";position:absolute;inset:-9px}
