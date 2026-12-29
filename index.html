@@ -2719,14 +2719,10 @@ html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite
    por isso especificidade maior (#hero) + !important aqui, senao as estrelas voltam. */
 html body .hero .dots,html body .hero .dots button,html body .hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 html body .hero .ghost{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;background:none!important}
-html body .hero{background:linear-gradient(180deg,#fff 0,#fff 24%,rgba(255,255,255,0) 46%),radial-gradient(circle 58vmin at 50% 56%,rgba(16,34,70,.18),rgba(16,34,70,.08) 55%,transparent 72%),radial-gradient(ellipse 72% 42% at 50% 82%,rgba(16,34,70,.12),rgba(16,34,70,.04) 48%,transparent 72%),#fff}
-html body section.hero#hero::before{content:""!important;position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:min(118vmin,140vw)!important;height:auto!important;aspect-ratio:1/1!important;transform:translate(-50%,-50%)!important;background:url("img/logo-resider-sem-estrela-v1.webp") center/contain no-repeat!important;opacity:.06!important;pointer-events:none!important;z-index:0!important}
-html body section.hero#hero.detail::before{opacity:.045!important}
-/* circulo cinza grosso MAIOR, em volta da camiseta da frente (um so, atras das pecas);
-   centro alinhado na peca: .ct top 45% + translate do #stage (40px PC / 72px celular, menu.css) */
-html body section.hero#hero::after{content:""!important;position:absolute!important;left:50%!important;top:calc(45% + 40px)!important;width:min(98vw,92vh,1040px)!important;height:auto!important;aspect-ratio:1/1!important;transform:translate(-50%,-50%)!important;border:3px solid rgba(122,126,134,.55)!important;border-radius:50%!important;background:none!important;pointer-events:none!important;z-index:0!important}
-@media(max-width:760px){html body section.hero#hero::after{top:calc(45% + 72px)!important;width:min(98vw,92svh)!important}}
-html body section.hero#hero.detail::after{opacity:.35!important;top:47%!important}
+html body .hero{background:#fff}
+html body section.hero#hero::before{content:""!important;position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:min(118vmin,140vw)!important;height:auto!important;aspect-ratio:1/1!important;transform:translate(-50%,-50%)!important;background:url("img/marca-fundo-v1.webp") center/contain no-repeat!important;opacity:.13!important;pointer-events:none!important;z-index:0!important}
+html body section.hero#hero.detail::before{opacity:.08!important}
+html body section.hero#hero::after{content:none!important}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
   <b>Cookies e privacidade</b>
