@@ -2713,6 +2713,11 @@ html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite
 @media(max-width:860px){html body .rb-in .rb-3d{aspect-ratio:1136/1710!important}}
 /* banner celular v36: a foto ja traz RESIDER COMPANY / 1o DROP / estrelinha; sem overlay HTML duplicado nem titulo gigante acima */
 @media(max-width:860px){html body .rb-in .rb-txt,html body .rb-card .rb-tag{display:none!important}}
+
+/* fundo do carrossel: simbolo da Resider bem grandao, quase transparente; sem estrelinhas/pontinhos */
+html body .hero .ghost,html body .hero .dots,html body .hero .dots button,html body .hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html body .hero::before{content:"";position:absolute;left:50%;top:46%;width:min(118vmin,140vw);aspect-ratio:1/1;transform:translate(-50%,-50%);background:url("img/logo-resider.webp") center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
+html body .hero.detail::before{opacity:.045}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
   <b>Cookies e privacidade</b>
