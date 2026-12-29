@@ -134,6 +134,24 @@ form.lista button::after{content:'';position:absolute;inset:0;background:linear-
 @keyframes troca2{0%,40%,100%{opacity:1}55%,85%{opacity:0}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.foto{max-width:420px;width:100%;justify-self:center}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.js .bloco>*{opacity:1;transform:none}}
+
+/* cor: areia, vinho, oliva e azul, em blocos lisos */
+:root{--areia:#efe9de;--vinho:#4a1c22;--sand:#d8b98c;--tinta:#1a2233}
+h1 em{background:none;color:var(--sand);animation:none}
+.logo{filter:none}
+.faixa{background:var(--vinho);border-color:transparent}.faixa i{color:var(--sand)}
+.foto{box-shadow:0 30px 60px #0006;border:0}
+.contagem b{color:var(--sand)}
+form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:hover{background:#e6cba3}form.lista button::after{display:none}
+.peca:nth-child(1){background:#414732}
+.peca:nth-child(2){background:var(--vinho)}
+.peca:nth-child(3){background:#1d3157}
+.grade .peca{border:0}
+.grade .peca:hover{box-shadow:0 20px 40px #0006}
+#como,#duvidas{background:var(--areia);color:var(--tinta);--muted:#1a2233b3;--line:#1a223326}
+#como{border-top:0}
+#como .grade article{background:#fff9;box-shadow:none}
+#como .num{color:var(--vinho);font-weight:700}
 </style>
 </head>
 <body>
