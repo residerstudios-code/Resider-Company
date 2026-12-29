@@ -1,10 +1,15 @@
-/* Cenários do carrossel: imagem realista por peça + véu escuro + holofote; só a opacidade anima */
-.cena{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;background-repeat:no-repeat;
-  -webkit-mask-image:linear-gradient(180deg,transparent 40px,#000 120px,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 40px,#000 120px,#000 86%,transparent)}
-.cena-casbah{background-image:radial-gradient(ellipse 58vmin 66vmin at 50% 50%,rgba(138,42,48,.28),rgba(138,42,48,0) 100%),linear-gradient(rgba(23,6,10,.34),rgba(23,6,10,.42)),url("/img/cenario-casbah-realista-v1.webp")}
-.cena-copista{background-image:radial-gradient(ellipse 58vmin 66vmin at 50% 50%,rgba(44,74,148,.30),rgba(44,74,148,0) 100%),linear-gradient(rgba(6,10,26,.30),rgba(6,10,26,.40)),url("/img/cenario-copista-realista-v1.webp")}
-.cena-oliva{background-image:radial-gradient(ellipse 58vmin 66vmin at 50% 50%,rgba(107,115,56,.26),rgba(107,115,56,0) 100%),linear-gradient(rgba(17,19,10,.32),rgba(17,19,10,.42)),url("/img/cenario-1936-realista-v1.webp")}
+/* Cenário do carrossel: parede lisa e fosca, luz lateral de janela e sombra suave da peça */
+.cena{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;background-color:var(--parede);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%20.14%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"),linear-gradient(112deg,rgba(255,244,230,.20) 0%,rgba(255,244,230,.09) 30%,rgba(255,244,230,0) 58%,rgba(0,0,0,.28) 100%)}
+.cena-casbah{--parede:#45403d}
+.cena-copista{--parede:#1b2742}
+.cena-oliva{--parede:#474c41}
 .hero[data-cena=casbah]:not(.detail) .cena-casbah,.hero[data-cena=copista]:not(.detail) .cena-copista,.hero[data-cena=oliva]:not(.detail) .cena-oliva{opacity:1}
-.hero[data-cena]:not(.detail) .floor{opacity:0}
-.hero[data-cena]:not(.detail) .hcount span{color:rgba(255,255,255,.82)}
+html body .hero[data-cena]:not(.detail)::before,.hero[data-cena]:not(.detail) .floor,.hero[data-cena]:not(.detail) .ct .sh{opacity:0!important}
+html body .hero[data-cena]:not(.detail) #stage .ct img{filter:drop-shadow(22px 26px 24px rgba(0,0,0,.42))!important}
+.hero[data-cena]:not(.detail) .hcount span{color:rgba(255,255,255,.88)}
+html body .hero[data-cena]:not(.detail) .scrollhint{color:rgba(255,255,255,.75)}
 @media(prefers-reduced-motion:reduce){.cena{transition:none}}
+/* topo legível sobre a parede */
+html body:has(.hero[data-cena]:not(.detail)) header :is(#menuBtn,#searchBtn,#accBtn,#ordBtn,#bagBtn,.brand):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){background:rgba(255,255,255,.88)!important}
+@media(min-width:861px){html body .hero:not(.detail) .hcount{top:64px}}
