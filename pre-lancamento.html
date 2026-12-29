@@ -152,6 +152,10 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
 #como{border-top:0}
 #como .grade article{background:#fff9;box-shadow:none}
 #como .num{color:var(--vinho);font-weight:700}
+/* sem fotos */
+.hero{grid-template-columns:1fr}
+.tres{font-size:clamp(22px,3vw,32px);font-style:italic;color:var(--sand);margin:0 0 16px}
+.grade .peca{justify-content:center;min-height:180px}
 </style>
 </head>
 <body>
@@ -162,7 +166,8 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
   <div class="texto">
   <img class="logo" src="img/pre-20261227-logo-resider.png" alt="" width="64" height="60">
   <div class="kicker">Drop 01 · Pré-lançamento</div>
-  <h1>O primeiro<br><em>drop.</em></h1>
+  <h1>Primeiro<br><em>drop.</em></h1>
+  <p class="tres">3 peças, 3 histórias.</p>
   <p class="lead">Camisetas autorais. Lançamento em <strong>15 de março de 2027</strong>.</p>
   <div class="contagem" aria-label="Contagem regressiva para 15 de março de 2027">
     <div><b data-dias>--</b><span>Dias</span></div>
@@ -179,13 +184,12 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
   <p class="msg" data-msg role="status" aria-live="polite"></p>
   <p class="note">Só o aviso de lançamento, sem spam. Pra sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
   </div>
-  <figure class="foto"><img src="img/pre-20261227-hero-casbah.jpg" alt="Modelo vestindo a camiseta Casbah" width="900" height="1125"></figure>
   </div>
 <div class="faixa" aria-hidden="true"><div><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>Primeiro drop</span><i>✦</i><span>15.03.2027</span><i>✦</i></div></div>
-<section class="bloco" id="pecas"><div class="kicker">Drop 01</div><h2>As três peças</h2><div class="grade">
-<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-1936-preta.webp" alt="Camiseta 1936" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-1936-preta.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>1936</h3><span class="selo">Em breve</span></article>
-<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-casbah-branca.webp" alt="Camiseta Casbah" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-casbah-andando.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>Casbah</h3><span class="selo">Em breve</span></article>
-<article class="peca"><div class="palco"><img class="cam" src="img/pre-20261227-peca-copista-branca.webp" alt="Camiseta Copista" width="1200" height="968" loading="lazy"><img class="mod" src="img/pre-20261227-ensaio-copista-branca.jpg" alt="" width="900" height="1125" loading="lazy"></div><h3>Copista</h3><span class="selo">Em breve</span></article>
+<section class="bloco" id="pecas"><div class="kicker">Drop 01</div><h2>3 peças, 3 histórias</h2><div class="grade">
+<article class="peca"><h3>1936</h3><span class="selo">Em breve</span></article>
+<article class="peca"><h3>Casbah</h3><span class="selo">Em breve</span></article>
+<article class="peca"><h3>Copista</h3><span class="selo">Em breve</span></article>
 </div></section>
 <section class="bloco" id="como"><div class="kicker">Passo a passo</div><h2>Como vai funcionar</h2><div class="grade">
 <article><span class="num">01</span><h3>Entre na lista</h3><p>Deixe seu e-mail no topo desta página.</p></article>
