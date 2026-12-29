@@ -75,7 +75,7 @@ header>*{pointer-events:auto}
 /* ===== HERO: cluster flutuante ===== */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;--w:31.05vw;background:radial-gradient(circle 62vmin at 50% 46%,rgba(16,34,70,.30),rgba(16,34,70,.14) 55%,transparent 72%),radial-gradient(ellipse 72% 42% at 50% 80%,rgba(16,34,70,.13),rgba(16,34,70,.05) 48%,transparent 72%),#fff}
 /* fundo do carrossel: sem estrelinhas/escrita/aneis; nome da peca no topo, sem preco */
-.hero .ghost,.hero .dots,.hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.hero .dots,.hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .hero{height:94vh;min-height:580px}
 .hero.detail{height:100vh}
 .hero .ct{top:45%}
@@ -162,7 +162,7 @@ header>*{pointer-events:auto}
 @media(min-width:861px){.hero{--w:41vw}}
 .floor{position:absolute;left:50%;bottom:21vh;width:46vw;height:6vh;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(16,34,70,.38),rgba(16,34,70,.14) 45%,transparent 68%);filter:blur(8px);transition:transform 1.3s cubic-bezier(.65,0,.25,1),width 1.3s}
 .hero.detail .floor{transform:translateX(calc(-50% - 20vw));width:38vw;bottom:var(--fb,21vh)}
-.ghost{display:none;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--brand);font-weight:700;font-size:clamp(90px,22vw,380px);letter-spacing:-.05em;color:rgba(0,0,0,.04);white-space:nowrap;pointer-events:none;user-select:none;text-transform:uppercase;transition:opacity .5s}
+.ghost{display:block;z-index:1;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:var(--brand);font-weight:700;font-size:clamp(90px,22vw,380px);letter-spacing:-.05em;color:rgba(0,0,0,.04);white-space:nowrap;pointer-events:none;user-select:none;text-transform:uppercase;transition:opacity .5s}
 .ghost.sw2{opacity:0}
 .scrollhint{transition:opacity .5s}
 .hero.detail .scrollhint{opacity:0}
@@ -2714,8 +2714,8 @@ html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite
 /* banner celular v36: a foto ja traz RESIDER COMPANY / 1o DROP / estrelinha; sem overlay HTML duplicado nem titulo gigante acima */
 @media(max-width:860px){html body .rb-in .rb-txt,html body .rb-card .rb-tag{display:none!important}}
 
-/* fundo do carrossel: simbolo bem grandao quase transparente, SEM a estrela do simbolo; topo limpo sem mancha escura */
-html body .hero .ghost,html body .hero .dots,html body .hero .dots button,html body .hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* fundo do carrossel: escrita fantasma de volta + simbolo bem grandao quase transparente, SEM estrelas; topo limpo sem mancha escura */
+html body .hero .dots,html body .hero .dots button,html body .hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 html body .hero{background:linear-gradient(180deg,#fff 0,#fff 24%,rgba(255,255,255,0) 46%),radial-gradient(circle 58vmin at 50% 56%,rgba(16,34,70,.18),rgba(16,34,70,.08) 55%,transparent 72%),radial-gradient(ellipse 72% 42% at 50% 82%,rgba(16,34,70,.12),rgba(16,34,70,.04) 48%,transparent 72%),#fff}
 html body .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(118vmin,140vw);aspect-ratio:1/1;transform:translate(-50%,-50%);background:url("img/logo-resider-sem-estrela-v1.webp") center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
 html body .hero.detail::before{opacity:.045}
