@@ -2714,9 +2714,10 @@ html body .intro.in h1.intro-logo{animation:introFloat 4.2s ease-in-out infinite
 /* banner celular v36: a foto ja traz RESIDER COMPANY / 1o DROP / estrelinha; sem overlay HTML duplicado nem titulo gigante acima */
 @media(max-width:860px){html body .rb-in .rb-txt,html body .rb-card .rb-tag{display:none!important}}
 
-/* fundo do carrossel: simbolo da Resider bem grandao, quase transparente; sem estrelinhas/pontinhos */
+/* fundo do carrossel: simbolo bem grandao quase transparente, SEM a estrela do simbolo; topo limpo sem mancha escura */
 html body .hero .ghost,html body .hero .dots,html body .hero .dots button,html body .hero .hint-arrows{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-html body .hero::before{content:"";position:absolute;left:50%;top:46%;width:min(118vmin,140vw);aspect-ratio:1/1;transform:translate(-50%,-50%);background:url("img/logo-resider.webp") center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
+html body .hero{background:linear-gradient(180deg,#fff 0,#fff 24%,rgba(255,255,255,0) 46%),radial-gradient(circle 58vmin at 50% 56%,rgba(16,34,70,.18),rgba(16,34,70,.08) 55%,transparent 72%),radial-gradient(ellipse 72% 42% at 50% 82%,rgba(16,34,70,.12),rgba(16,34,70,.04) 48%,transparent 72%),#fff}
+html body .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(118vmin,140vw);aspect-ratio:1/1;transform:translate(-50%,-50%);background:url("img/logo-resider-sem-estrela-v1.webp") center/contain no-repeat;opacity:.06;pointer-events:none;z-index:0}
 html body .hero.detail::before{opacity:.045}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
