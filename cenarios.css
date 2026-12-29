@@ -1,9 +1,9 @@
 /* Cenário do carrossel: foto suavizada (desfoque e menos cor) + escurecido leve; sem névoa, halo ou estrelas */
 .cena{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;background:var(--foto) center/cover no-repeat}
 .cena::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62vmin 70vmin at 50% 48%,rgba(235,232,225,.20),rgba(235,232,225,0)),radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
-.cena-casbah{--foto:url("/img/cenario-casbah-suave-v1.webp")}
-.cena-copista{--foto:url("/img/cenario-copista-suave-v1.webp")}
-.cena-oliva{--foto:url("/img/cenario-1936-suave-v1.webp")}
+.cena-casbah{--foto:url("/img/cenario-casbah-suave-v2.webp")}
+.cena-copista{--foto:url("/img/cenario-copista-suave-v2.webp")}
+.cena-oliva{--foto:url("/img/cenario-1936-suave-v2.webp")}
 .hero[data-cena=casbah]:not(.detail) .cena-casbah,.hero[data-cena=copista]:not(.detail) .cena-copista,.hero[data-cena=oliva]:not(.detail) .cena-oliva{opacity:1}
 html body .hero[data-cena]:not(.detail)::before,.hero[data-cena]:not(.detail) .floor,.hero[data-cena]:not(.detail) .ct .sh{opacity:0!important}
 html body .hero[data-cena]:not(.detail) #stage .ct img{filter:drop-shadow(22px 26px 24px rgba(0,0,0,.42))!important}
