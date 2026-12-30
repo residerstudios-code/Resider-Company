@@ -40,3 +40,4 @@ html body main #novidades .rowhead h3{font-family:var(--font);font-weight:600;le
 html body main #novidades .track .card .quick{border-radius:999px;white-space:nowrap}
 html body main #envio .sec-txt{font-size:17px}
 @media(max-width:860px){html body main #novidades .track .card .quick{font-size:12px;left:8px;right:8px;width:auto;padding-inline:6px;transform:none}}
+html body main #novidades .rowhead h3{font-weight:300;font-size:clamp(17px,2.4vw,24px);text-transform:uppercase;letter-spacing:.3em;text-indent:.3em}
