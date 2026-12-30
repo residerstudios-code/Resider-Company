@@ -1,0 +1,42 @@
+/* Camada visual estilo Apple (carrega por último). Só aparência. */
+html:root{
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter Tight',system-ui,sans-serif;
+  --brand:var(--font);
+  --bg:#f5f5f7; --ink:#1d1d1f; --mute:#6e6e73; --card:#fff;
+}
+html body{font-size:15px;line-height:1.47;letter-spacing:-.011em;text-rendering:optimizeLegibility}
+
+/* cabeçalhos grandes e centralizados */
+html body main .rowsec .rowhead{display:block;text-align:center;padding-bottom:clamp(24px,3vw,40px)}
+html body main .rowsec .rowhead h3{font-family:var(--font);font-size:clamp(32px,5vw,56px);font-weight:600;letter-spacing:-.028em;line-height:1.07;color:var(--ink);margin-top:10px}
+html body main .rowsec .rowhead .k{justify-content:center;font-size:13px;letter-spacing:.01em;text-transform:none;font-weight:600;color:var(--mute)}
+html body main .rowsec:not(#marca) .rowhead .k::before{display:none}
+html body main #marca .rowhead .k{text-transform:uppercase;letter-spacing:.22em;font-size:11px}
+html body main .rowsec + .rowsec{border-top:0;margin-top:0}
+html body main .rowsec#novidades ~ .rowsec{margin-top:0;padding-top:clamp(72px,9vw,128px)}
+html body main .sec-txt{color:var(--mute);font-size:clamp(17px,1.8vw,21px);line-height:1.45;text-align:center;max-width:640px;margin-inline:auto}
+html body main #marca .sec-txt{color:var(--ink);font-weight:500}
+
+/* produtos */
+html body main #novidades .rowtools{display:none}
+html body main #novidades .track .card .ph{background:#fff;border-radius:28px;overflow:hidden}
+html body main #novidades .track .card .meta{flex-direction:column;align-items:center;gap:4px;padding-top:16px;text-transform:none;letter-spacing:-.01em}
+html body main #novidades .track .card .meta span:first-child{font-size:20px;font-weight:600;color:var(--ink)}
+html body main #novidades .track .card .meta span:last-child{font-size:15px;color:var(--mute)}
+html body main #novidades .track .card .quick{text-transform:none;letter-spacing:-.01em;font-size:14px;font-weight:500}
+@media(min-width:861px){
+  html body main #novidades .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin-inline:auto;overflow:visible}
+  html body main #novidades .track .card{width:auto;max-width:none;min-width:0}
+}
+
+/* cartões limpos, sem borda nem sombra */
+html body main :is(.mcard,.passos>*){background:#fff;border:0;box-shadow:none;border-radius:28px}
+html body main .gtab-wrap{border-color:#e8e8ed;border-radius:18px}
+
+/* botões e links */
+html body main :is(.alink){color:#0066cc;text-decoration:none;font-weight:500}
+html body main .sec-cep input{border-radius:14px;border:1px solid #d2d2d7;background:#fff}
+html body main #novidades .rowhead h3{font-family:var(--font);font-weight:600;letter-spacing:-.028em;font-size:clamp(32px,5vw,56px)}
+html body main #novidades .track .card .quick{border-radius:999px;white-space:nowrap}
+html body main #envio .sec-txt{font-size:17px}
+@media(max-width:860px){html body main #novidades .track .card .quick{font-size:12px;left:8px;right:8px;width:auto;padding-inline:6px;transform:none}}
