@@ -41,3 +41,13 @@ html body main #novidades .track .card .quick{border-radius:999px;white-space:no
 html body main #envio .sec-txt{font-size:17px}
 @media(max-width:860px){html body main #novidades .track .card .quick{font-size:12px;left:8px;right:8px;width:auto;padding-inline:6px;transform:none}}
 html body main #novidades .rowhead h3{font-weight:300;font-size:clamp(17px,2.4vw,24px);text-transform:uppercase;letter-spacing:.3em;text-indent:.3em}
+/* fontes menores */
+html body{font-size:13.5px}
+html body main .rowsec .rowhead h3{font-size:clamp(20px,2.4vw,28px)}
+html body main #novidades .rowhead h3{font-size:clamp(14px,1.6vw,18px)}
+html body main .rowsec .rowhead .k{font-size:11px}
+html body main #marca .rowhead .k{font-size:10px}
+html body main .rowsec .sec-txt,html body main #envio .sec-txt{font-size:14px}
+html body main #novidades .track .card .meta span:first-child{font-size:15px}
+html body main #novidades .track .card .meta span:last-child{font-size:13px}
+html body main #novidades .track .card .quick{font-size:11px}
