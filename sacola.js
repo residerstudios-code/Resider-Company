@@ -30,7 +30,7 @@ function restore() {
 }
 
 /* frete sem login: calcula a cotação na sacola com o CEP digitado (só exibição; o frete da compra é recalculado no login) */
-let guestCep = '', guestQuote = null, guestQuoteKey = '', guestBusy = false;
+let guestCep = (() => { try { return localStorage.getItem('rc_cep') || ''; } catch { return ''; } })(), guestQuote = null, guestQuoteKey = '', guestBusy = false;
 const guestSig = () => bag.map(b => b.p.id + '|' + b.c + '|' + b.s + '|' + b.q).sort().join(',');
 async function calcGuestFrete() {
   const cep = guestCep.replace(/\D/g, '');
@@ -72,7 +72,7 @@ renderBag = function () {
     const row = el('div'); row.style.cssText = 'display:flex;gap:8px;align-items:center';
     const inp = el('input'); inp.placeholder = 'Seu CEP'; inp.inputMode = 'numeric'; inp.maxLength = 9; inp.value = guestCep;
     inp.style.cssText = 'flex:1;min-width:0;border:1px solid rgba(16,34,70,.18);border-radius:12px;padding:10px 12px;font:inherit';
-    inp.addEventListener('input', () => { guestCep = inp.value.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'); inp.value = guestCep; });
+    inp.addEventListener('input', () => { guestCep = inp.value.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'); inp.value = guestCep; if (guestCep.length === 9) try { localStorage.setItem('rc_cep', guestCep); } catch {} });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); calcGuestFrete(); } });
     const btn = el('button', 'alink', 'Calcular'); btn.type = 'button'; btn.onclick = () => calcGuestFrete();
     row.append(inp, btn); g.append(row);
