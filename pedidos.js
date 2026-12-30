@@ -144,7 +144,7 @@ function cartao(o) {
   const acoes = [];
   if (o.status === 'aguardando_pagamento') {
     if (!window.LOJA.vendasAtivas || !window.rcPagar) acoes.push(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
-    else if (o.boleto_ate && new Date(o.boleto_ate) > Date.now()) acoes.push(el('p', 'mp-fraco', 'Boleto gerado. Depois de pago, a confirmação pode levar até 3 dias úteis.'));
+    else if (o.boleto_ate && new Date(o.boleto_ate) > Date.now()) acoes.push(el('p', 'mp-fraco', 'Boleto gerado. Depois de pago, a confirmação pode levar até 3 dias úteis.'), botao('mp-btn', 'Ver boleto', () => window.rcPagar(o.id)));
     else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora', () => window.rcPagar(o.id)));
     else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
   }
