@@ -227,3 +227,4 @@ html body main .mcard .gtab :is(th,td){padding:10px 0;font-size:13px}
 html body main .mcard .gtab th{font-size:11px}
 html body .guia .gtab :is(th,td){padding:8px 4px;font-size:12px}
 html body .guia .gtab th{font-size:10px;letter-spacing:.04em}
+html body main #novidades .rowhead h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,44px);letter-spacing:.04em}
