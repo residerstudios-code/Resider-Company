@@ -23,6 +23,13 @@
     return node;
   };
 
+  const makeClose = (onClick) => {
+    const close = make("button", "rcpix-close"); close.type = "button"; close.setAttribute("aria-label", "Fechar");
+    close.innerHTML = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    if (onClick) close.addEventListener("click", onClick);
+    return close;
+  };
+
   function ensurePixModal() {
     if (overlay) return;
     const style = make("style");
@@ -30,7 +37,7 @@
       .rcpix{position:fixed;inset:0;z-index:99999;background:rgba(8,10,16,.64);display:none;align-items:center;justify-content:center;padding:18px;font-family:inherit}
       .rcpix.on{display:flex}.rcpix-card{width:min(100%,440px);max-height:92dvh;overflow:auto;background:#f7f7f8;color:#101014;border-radius:22px;padding:24px;box-shadow:0 24px 90px #0005}
       .rcpix-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.rcpix-head h2{font-size:20px;font-weight:650}
-      .rcpix-close{font-size:25px;width:36px;height:36px;border-radius:50%;background:#e9e9ed;cursor:pointer}
+      .rcpix-close{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;padding:0;margin:0;border-radius:50%;background:#e9e9ed;cursor:pointer;line-height:1}.rcpix-close svg{display:block;width:16px;height:16px}
       .rcpix-note{color:#60606a;font-size:13px;margin:8px 0 16px;line-height:1.5}
       .rcpix-status{padding:11px 13px;border-radius:12px;background:#ececf0;font-size:13px;margin:12px 0;text-align:center}
       .rcpix-countdown{display:none;text-align:center;font-size:14px;font-weight:700;letter-spacing:.04em;margin:8px 0;color:#17171b}
@@ -50,8 +57,7 @@
     const card = make("section", "rcpix-card");
     const head = make("div", "rcpix-head");
     const title = make("h2", null, "Pague com Pix"); title.id = "rcpixTitle";
-    const close = make("button", "rcpix-close", "×"); close.type = "button"; close.setAttribute("aria-label", "Fechar");
-    close.addEventListener("click", closeModal);
+    const close = makeClose(closeModal);
     head.append(title, close);
     const note = make("p", "rcpix-note", "Abra o aplicativo do seu banco, escolha Pix e escaneie o QR Code ou copie o código abaixo.");
     const status = make("div", "rcpix-status", "Gerando seu Pix…"); status.id = "rcpixStatus";
@@ -154,7 +160,20 @@
 
   function showPayment(data) {
     ensurePixModal();
-    if (data.method === "boleto" && String(data.status) === "pending") { setMode("boleto"); showBoleto(data); return; }
+    if (data.method === "boleto" || currentMethod === "boleto") {
+      setMode("boleto");
+      const line = data.digitable_line || data.barcode || "";
+      if (["pending", "in_process"].includes(String(data.status)) && (line || data.boleto_url)) { showBoleto(data); }
+      else {
+        overlay.querySelector(".rcpix-qr").hidden = true;
+        overlay.querySelector(".rcpix-code").hidden = true;
+        overlay.querySelector(".rcpix-btn").hidden = true;
+        overlay.querySelector(".rcpix-link").hidden = true;
+        overlay.querySelector(".rcpix-retry").hidden = false;
+        setStatus("Este boleto não foi gerado. Toque em “Gerar outro boleto” ou pague com Pix ou cartão.");
+      }
+      return;
+    }
     const qr = overlay.querySelector(".rcpix-qr");
     const code = overlay.querySelector(".rcpix-code");
     const copy = overlay.querySelector(".rcpix-btn");
@@ -289,8 +308,7 @@
       cardBox.setAttribute("role", "dialog"); cardBox.setAttribute("aria-modal", "true"); cardBox.setAttribute("aria-label", "Cartão de crédito");
       const card = make("section", "rcpix-card");
       const head = make("div", "rcpix-head");
-      const x = make("button", "rcpix-close", "×"); x.type = "button"; x.setAttribute("aria-label", "Fechar");
-      x.addEventListener("click", closeCard);
+      const x = makeClose(closeCard);
       head.append(make("h2", null, "Cartão de crédito"), x);
       const status = make("div", "rcpix-status"); const form = make("div"); form.id = "rcCardForm";
       card.append(head, status, form); cardBox.append(card); document.body.append(cardBox);
@@ -369,7 +387,7 @@
       chooser.setAttribute("role", "dialog"); chooser.setAttribute("aria-modal", "true"); chooser.setAttribute("aria-label", "Forma de pagamento");
       const card = make("section", "rcpix-card");
       const head = make("div", "rcpix-head");
-      const x = make("button", "rcpix-close", "×"); x.type = "button"; x.setAttribute("aria-label", "Fechar");
+      const x = makeClose(null);
       head.append(make("h2", null, "Como quer pagar?"), x);
       const pix = make("button", "rcpix-btn", "Pix"); pix.type = "button";
       const cc = make("button", "rcpix-btn", "Cartão de crédito"); cc.type = "button";
