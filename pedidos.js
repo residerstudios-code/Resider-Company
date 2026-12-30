@@ -7,7 +7,7 @@ const dia = d => new Date(d).toLocaleDateString('pt-BR');
 const NOME = {aguardando_pagamento:'Aguardando pagamento', pago:'Preparando', enviado:'Enviado', entregue:'Entregue', cancelado:'Cancelado'};
 const KIND = {cancelamento:'Cancelamento ou reembolso', troca:'Troca', devolucao:'Devolução e reembolso'};
 const REQ = {aberto:'em análise', aprovado:'aprovado', recusado:'recusado', concluido:'concluído'};
-const FILTROS = [['todos','Todos'],['aguardando_pagamento','A pagar'],['andamento','Em andamento'],['entregue','Concluídos'],['cancelado','Cancelados']];
+const FILTROS = [['todos','Todos'],['aguardando_pagamento','A pagar'],['andamento','Em andamento'],['entregue','Concluídos']];
 const PRAZO_PAGAR = 24 * 3600e3;   // depois disso a tela pede um pedido novo (preços podem ter mudado)
 
 let tela, lista, abas, filtro = 'todos', pedidos = [], pedidosReq = [], vez = 0, volta = null;
@@ -42,7 +42,9 @@ async function carrega() {
       rest('orders?select=id,status,total_cents,shipping_cents,discount_cents,created_at,paid_at,tracking_code,carrier,received_at,boleto_ate,order_items(product_name,color,size,quantity,unit_price_cents)&order=created_at.desc&limit=50'),
       rest('order_requests?select=order_id,kind,status,reason,admin_reply,refund_cents,created_at&order=created_at.desc&limit=200')]);
     if (minha !== vez) return;
-    pedidos = dados[0] || []; pedidosReq = dados[1] || [];
+    pedidosReq = dados[1] || [];
+    // cancelado sai do histórico (continua no banco); só fica enquanto houver reembolso a receber
+    pedidos = (dados[0] || []).filter(o => o.status !== 'cancelado' || (o.paid_at && pedidosReq.some(r => r.order_id === o.id && r.kind === 'cancelamento' && r.status === 'aprovado' && r.refund_cents > 0)));
     desenha();
   } catch {
     if (minha !== vez) return;
@@ -144,7 +146,7 @@ function cartao(o) {
   const acoes = [];
   if (o.status === 'aguardando_pagamento') {
     if (!window.LOJA.vendasAtivas || !window.rcPagar) acoes.push(el('p', 'mp-fraco', 'O pagamento está indisponível agora.'));
-    else if (o.boleto_ate && new Date(o.boleto_ate) > Date.now()) acoes.push(el('p', 'mp-fraco', 'Boleto gerado. Depois de pago, a confirmação pode levar até 3 dias úteis.'), botao('mp-btn', 'Ver boleto', () => window.rcPagar(o.id)));
+    else if (o.boleto_ate && new Date(o.boleto_ate) > Date.now()) acoes.push(el('p', 'mp-fraco', 'Boleto gerado. Depois de pago, a confirmação pode levar até 3 dias úteis.'), botao('mp-btn', 'Ver boleto', () => window.rcBoleto(o.id)));
     else if (Date.now() - new Date(o.created_at) < PRAZO_PAGAR) acoes.push(botao('mp-btn', 'Pagar agora', () => window.rcPagar(o.id)));
     else acoes.push(el('p', 'mp-fraco', 'O prazo para pagar este pedido acabou. Faça um novo pedido.'));
   }

@@ -15,7 +15,7 @@ openAccount = async function () {
   desenha(profile || {}, null, !profile);
   clearErrs(); closeAll(); setMode('m-acct'); AU.classList.add('on'); lock(true);
   try {
-    const [pr, pedidos] = await Promise.all([carregaPerfil(), rest('orders?select=id,total_cents,status&order=created_at.desc&limit=3')]);
+    const [pr, pedidos] = await Promise.all([carregaPerfil(), rest('orders?select=id,total_cents,status&status=neq.cancelado&order=created_at.desc&limit=3')]);
     if (minha === contaVez && sess) desenha(pr, pedidos || [], false);
   } catch (x) {
     if (!sess || x.status === 401) { setSess(null); openAuth('li', null); return; }

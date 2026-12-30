@@ -411,6 +411,7 @@
   }
 
   window.rcPagar = choosePayment;
+  window.rcBoleto = (id) => startPayment(id, "boleto");
 
   /* Voltou da página do Mercado Pago */
   const volta = new URLSearchParams(location.search).get("checkout");
