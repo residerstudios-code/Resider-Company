@@ -3,164 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-NG+VT3aRrXDpX85lV3mrAWaY4KahbVS84MUoqLoSY0k='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-g39rY3Y15vqM8ruj7ecgKJgOwvl49CJYi+y0xMS1VvU='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <title>RESIDER COMPANY — Drop 01 · 15 de março</title>
-<meta name="description" content="Resider Company: camisetas autorais. O 1° drop chega em 15 de março de 2027. Entre na lista.">
+<meta name="description" content="Resider Company: camisetas autorais. O 1º drop chega em 15 de março de 2027. Entre na lista.">
 <meta property="og:title" content="RESIDER COMPANY — Drop 01 · 15 de março">
-<meta property="og:description" content="Camisetas autorais. O 1° drop chega em 15 de março de 2027.">
+<meta property="og:description" content="Camisetas autorais. O 1º drop chega em 15 de março de 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://residercompany.com.br/">
 <link rel="canonical" href="https://residercompany.com.br/">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="/img/pre-20261227-icone-v3-192.png">
 <style>
-:root{--navy:#07182e;--panel:#0b2140;--white:#f7f5ef;--line:#f7f5ef26;--muted:#f7f5efa8}
+@font-face{font-family:Bodoni;src:url(img/pre-20261227-bodoni.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jost;src:url(img/pre-20261227-jost.woff2) format('woff2');font-display:swap}
+:root{--navy:#0a1628;--papel:#e9e6df;--tinta:#141c2b;--claro:#ece9e2;--fraco:#ece9e29e;--fio:#ece9e22e;--x:56px;--serif:Bodoni,'Bodoni 72',Didot,Georgia,serif;--sans:Jost,Futura,'Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;background:var(--navy);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;padding:16px}
-a{color:inherit}
-.quadro{flex:1;display:flex;flex-direction:column;width:100%;max-width:1120px;margin:0 auto;border:1px solid var(--line)}
-.top,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 28px;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
-.top{border-bottom:1px solid var(--line);font-weight:700}
-.top span:last-child{border:1px solid var(--line);padding:7px 12px;font-weight:500;color:var(--muted)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.hero{display:flex;flex-direction:column;align-items:center;padding:80px 24px 64px;width:100%}
-.kicker{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(36px,6.6vw,84px);line-height:1;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:24px 0}
-h1 em{font-style:normal;font-weight:200}
-.lead{font-size:16px;line-height:1.65;color:var(--muted);max-width:500px}
-form.lista{display:flex;margin-top:36px;width:min(520px,100%);border:1px solid var(--white);border-radius:4px;overflow:hidden}
-form.lista input{flex:1;min-width:0;padding:17px 18px;border:0;border-radius:0;background:transparent;color:var(--white);font:16px inherit;font-family:inherit}
-form.lista input::placeholder{color:#f7f5ef80}
-form.lista input:focus{outline:2px solid var(--white);outline-offset:-5px}
-form.lista button{padding:0 24px;border:0;background:var(--white);color:var(--navy);font:700 11px inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-form.lista button:hover{background:#dcd9d0}
-form.lista button:disabled{opacity:.6;cursor:wait}
-.msg{font-size:14px;margin-top:14px;min-height:20px}
-.msg.ok{color:#9fe3b1}.msg.erro{color:#ffb3a7}
-.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7;max-width:480px}
-.pecas{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.pecas div{display:flex;flex-direction:column;align-items:flex-start;gap:28px;padding:24px 28px;background:var(--panel);text-align:left}
-.pecas .num{font-size:11px;letter-spacing:.2em;color:var(--muted)}
-.pecas b{font-size:clamp(22px,2.6vw,30px);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
-.pecas span:last-child{font-size:10px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
-footer{border-top:1px solid var(--line);color:var(--muted)}
-footer a{text-decoration:none;margin-right:20px}footer a:last-child{margin-right:0}
-footer a:hover{color:var(--white)}
-@media(max-width:640px){body{padding:8px}.top,footer{padding:16px}.top{gap:10px;letter-spacing:.16em}.top span:last-child{font-size:9px}.hero{padding:52px 18px 44px}form.lista{flex-direction:column}form.lista input{text-align:center}form.lista button{padding:17px}.pecas{grid-template-columns:1fr}.pecas div{flex-direction:row;align-items:center;gap:14px;padding:18px}.pecas b{flex:1}footer{justify-content:center;text-align:center}}
-
-/* alinhamento: tudo começa na mesma linha à esquerda (--x) */
-:root{--x:40px}
-.top,.hero,.bloco,footer{padding-left:var(--x);padding-right:var(--x)}
-main{justify-content:flex-start;align-items:stretch;text-align:left}
-.hero{align-items:flex-start;padding-top:88px;padding-bottom:72px}
-.lead,.note{max-width:540px}
-form.lista{margin-left:0}
-nav{display:flex;gap:24px;align-items:center;font-weight:500}
-nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--white)}
-.top span:last-child{border:0;padding:0}
-.top nav a:last-child{border:1px solid var(--line);padding:7px 12px;color:var(--white)}
-.bloco{border-top:1px solid var(--line);padding-top:56px;padding-bottom:56px}
-h2{font-size:clamp(24px,3vw,34px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 28px}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.grade article{background:var(--panel);padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.grade .num{font-size:11px;letter-spacing:.2em;color:var(--muted)}
-.grade h3{font-size:22px;text-transform:uppercase;letter-spacing:.02em}
-.grade p{font-size:14px;line-height:1.7;color:var(--muted)}
-.selo{margin-top:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
-details{border-top:1px solid var(--line);max-width:720px}details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font-weight:300}details[open] summary::after{content:'–'}
-details p{padding-bottom:18px;font-size:14px;line-height:1.7;color:var(--muted)}
 html{scroll-behavior:smooth}
-@media(max-width:760px){.grade{grid-template-columns:1fr}}
-@media(max-width:640px){:root{--x:20px}.top{flex-direction:column;align-items:flex-start;gap:14px}nav{gap:16px;flex-wrap:wrap;align-items:center}.hero{padding-top:52px;padding-bottom:48px}form.lista input{text-align:left}footer{justify-content:flex-start;text-align:left}.bloco{padding-top:40px;padding-bottom:40px}}
-/* fonte original (serifada) */
-body,form.lista input,summary,.grade p,details p{font-family:Georgia,'Times New Roman',serif}
-h1,h2,.grade h3,.pecas b{font-family:Georgia,'Times New Roman',serif;font-weight:400;text-transform:none;letter-spacing:0}
-h1 em{font-style:italic;font-weight:400}
-.top,.kicker,footer,.selo,.num,form.lista button{font-family:Arial,sans-serif}
-/* cantos arredondados */
-.quadro{border-radius:28px;overflow:hidden}
-form.lista{border-radius:999px}
-form.lista input{padding-left:26px}
-.grade{background:none;border:0;gap:14px}
-.grade article{border:1px solid var(--line);border-radius:22px}
-.selo,.top nav a:last-child{border-radius:999px;padding-left:14px;padding-right:14px}
-@media(max-width:640px){.quadro{border-radius:24px}form.lista{border:0;border-radius:0;gap:10px;overflow:visible}form.lista input{flex:none;border:1px solid var(--white);border-radius:999px}form.lista button{border-radius:999px}}
-.contagem{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
-.contagem div{border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:82px;text-align:center;background:#ffffff08}
-.contagem b{display:block;font-family:Arial,sans-serif;font-size:30px;line-height:1;font-weight:800}
-.contagem span{display:block;margin-top:7px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.data-drop{margin-top:18px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.limitado{margin-top:14px;font-size:14px;line-height:1.65;color:var(--muted);max-width:540px}
-@media(max-width:640px){.contagem{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:8px}.contagem div{min-width:0;padding:12px 4px}.contagem b{font-size:22px}}
-
-/* efeitos */
-body{background:radial-gradient(900px 600px at 85% -5%,#2457a855,transparent 70%),radial-gradient(700px 500px at -10% 45%,#1b468c44,transparent 70%),var(--navy)}
-.quadro{background:#07182ecc;box-shadow:0 30px 80px #0008}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.texto{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.logo{width:64px;height:auto;margin-bottom:28px;filter:drop-shadow(0 0 18px #8fbaff99)}
-h1{font-size:clamp(48px,7.4vw,100px);margin:20px 0}
-h1 em{background:linear-gradient(100deg,#f7f5ef 30%,#8fbaff 50%,#f7f5ef 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em;animation:brilho 5s linear infinite}
-.foto{position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 70px #3b7be055}
-.foto img{display:block;width:100%;height:auto;animation:zoom 14s ease-in-out infinite alternate}
-.faixa{overflow:hidden;border-top:1px solid var(--line);padding:16px 0;white-space:nowrap}
-.faixa div{display:inline-flex;gap:28px;padding-right:28px;animation:faixa 40s linear infinite;font:700 12px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
-.faixa i{font-style:normal;color:#8fbaff}
-.grade article{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s;background:linear-gradient(160deg,#12315c,#0a1e39)}
-.grade article:hover{transform:translateY(-8px);border-color:#8fbaff88;box-shadow:0 20px 50px #0007,0 0 40px #3b7be044}
-.peca{align-items:center!important;text-align:center}
-.palco{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#ffffff2b,transparent 65%)}
-.palco img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s,transform .8s}
-.cam{object-fit:contain;filter:drop-shadow(0 18px 18px #0008)}
-.mod{object-fit:cover;opacity:0}
-.peca h3{font-size:28px}
-.peca .selo{margin:0}
-@media(hover:hover){.peca:hover .mod{opacity:1;transform:scale(1.04)}.peca:hover .cam{opacity:0}}
-@media(hover:none){.mod{animation:troca 8s ease-in-out infinite}.cam{animation:troca2 8s ease-in-out infinite}}
-form.lista button{position:relative;overflow:hidden}
-form.lista button::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#8fbaff88 50%,transparent 65%);transform:translateX(-100%);animation:passa 3.5s ease-in-out infinite}
-.js .bloco>*{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .bloco.visto>*{opacity:1;transform:none}
-.bloco.visto>:nth-child(3){transition-delay:.15s}
-.texto>*{animation:sobe .9s cubic-bezier(.2,.8,.2,1) backwards}
-.texto>:nth-child(2){animation-delay:.08s}.texto>:nth-child(3){animation-delay:.16s}.texto>:nth-child(4){animation-delay:.24s}.texto>:nth-child(n+5){animation-delay:.32s}
-.foto{animation:sobe 1.2s .2s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes sobe{from{opacity:0;transform:translateY(34px)}}
-@keyframes brilho{to{background-position:-250% 0}}
-@keyframes zoom{to{transform:scale(1.07)}}
-@keyframes faixa{to{transform:translateX(-100%)}}
-@keyframes passa{60%,100%{transform:translateX(100%)}}
-@keyframes troca{0%,40%,100%{opacity:0}55%,85%{opacity:1}}
-@keyframes troca2{0%,40%,100%{opacity:1}55%,85%{opacity:0}}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.foto{max-width:420px;width:100%;justify-self:center}}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.js .bloco>*{opacity:1;transform:none}}
-
-/* cor: azul bem claro no lugar do amarelo/dourado */
-:root{--areia:#eef0f3;--vinho:#4a1c22;--sand:#d7dce3;--tinta:#1a2233}
-h1 em{background:none;color:var(--sand);animation:none}
-.logo{filter:none}
-.faixa{background:var(--vinho);border-color:transparent}.faixa i{color:var(--sand)}
-.foto{box-shadow:0 30px 60px #0006;border:0}
-.contagem b{color:var(--sand)}
-form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:hover{background:#e9edf2}form.lista button::after{display:none}
-.peca:nth-child(1),.peca:nth-child(2),.peca:nth-child(3){background:var(--panel)}
-.grade .peca{border:0}
-.grade .peca:hover{box-shadow:0 20px 40px #0006}
-#como,#duvidas{background:var(--areia);color:var(--tinta);--muted:#1a2233b3;--line:#1a223326}
-#como{border-top:0}
-#como .grade article{background:#fff9;box-shadow:none}
-#como .num{color:var(--vinho);font-weight:700}
-/* sem fotos */
-.hero{grid-template-columns:1fr}
-.tres{font-size:clamp(22px,3vw,32px);font-style:italic;color:var(--sand);margin:0 0 16px}
-.grade .peca{justify-content:center;min-height:180px}
-/* convite pro canal do WhatsApp, só depois do cadastro do e-mail */
-.canal{margin-top:18px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.6}
-.canal a{display:inline-block;margin-top:10px;padding:14px 24px;border-radius:999px;background:var(--sand);color:var(--tinta);font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
-.canal a:hover{background:#e9edf2}
+body{background:var(--navy);color:var(--claro);font:300 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+/* grão de papel/filme por cima de tudo */
+body::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.quadro,main{display:block}
+.top,.hero,.bloco,footer,.faixa{width:100%;max-width:1080px;margin:0 auto;padding-left:var(--x);padding-right:var(--x)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-top:24px;padding-bottom:20px;border-bottom:1px solid var(--fio);font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a,footer a{text-decoration:none;color:var(--fraco);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,footer a:hover{color:var(--claro);border-color:currentColor}
+.hero{padding-top:72px;padding-bottom:64px}
+.texto{max-width:560px}
+.logo{display:block;width:52px;height:auto;margin-bottom:56px}
+.kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--fraco)}
+h1{font:400 clamp(72px,16vw,150px)/.92 var(--serif);letter-spacing:-.015em;margin:18px 0 26px}
+h1 em{font-style:normal}
+.tres{font:400 clamp(21px,3vw,27px)/1.3 var(--serif);margin-bottom:6px}
+.lead{color:var(--fraco)}.lead strong{font-weight:300;color:var(--claro)}
+.contagem{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
+.contagem div{padding:18px 0 14px;text-align:center}
+.contagem div+div{border-left:1px solid var(--fio)}
+.contagem b{display:block;font:400 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.contagem span{display:block;margin-top:8px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--fraco)}
+.data-drop{display:none}
+.limitado{margin-top:22px;font-size:15px;color:var(--fraco)}
+.lista{display:flex;gap:16px;align-items:flex-end;margin-top:30px}
+.lista input{flex:1;min-width:0;padding:12px 0;border:0;border-bottom:1px solid var(--claro);border-radius:0;background:transparent;color:var(--claro);font:300 17px var(--sans)}
+.lista input::placeholder{color:var(--fraco)}
+.lista input:focus{outline:0;border-bottom-width:2px;padding-bottom:11px}
+.lista button,.canal a{border:0;border-radius:2px;background:var(--papel);color:var(--tinta);font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.lista button{padding:17px 26px}
+.lista button:hover,.canal a:hover{background:#fff}
+.lista button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:1px solid var(--claro);outline-offset:3px}
+.msg{min-height:22px;margin-top:10px;font-size:14px}.msg.ok{color:#b5d9bd}.msg.erro{color:#f0b4aa}
+.note,.canal{font-size:13px;color:var(--fraco)}
+.canal{margin-bottom:16px}.canal a{display:inline-block;margin-top:8px;padding:12px 20px;text-decoration:none}
+h2{font:400 clamp(30px,4.4vw,42px)/1.15 var(--serif);margin:10px 0 32px}
+.bloco{padding-top:64px;padding-bottom:64px;border-top:1px solid var(--fio)}
+/* índice das peças */
+.indice{list-style:none;padding:0}
+.indice li{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding:26px 0;border-top:1px solid var(--fio)}
+.indice li:last-child{border-bottom:1px solid var(--fio)}
+.num{font:400 14px var(--serif);color:var(--fraco)}
+.indice h3{font:400 clamp(34px,6vw,56px)/1 var(--serif)}
+.indice .selo{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--fraco)}
+/* folha clara */
+.claro{background:var(--papel);color:var(--tinta);--claro:#141c2b;--fraco:#141c2bb0;--fio:#141c2b2e}
+.claro .bloco{border-top:0}.claro .bloco+.bloco{border-top:1px solid var(--fio);max-width:968px}
+.passos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.passos li{border-top:1px solid var(--claro);padding-top:16px}
+.passos h3{font:400 22px/1.3 var(--serif);margin:14px 0 6px}
+.passos p,details p{font-size:15px;color:var(--fraco)}
+details{border-top:1px solid var(--fio)}details:last-child{border-bottom:1px solid var(--fio)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:19px 0;font:400 18px/1.4 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--sans)}details[open] summary::after{content:'–'}
+details p{padding-bottom:20px}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--fraco)}
+footer a{margin-right:22px}footer a:last-child{margin-right:0}
+.assina{width:100%;font:400 clamp(30px,10.4vw,100px)/1 var(--serif);letter-spacing:.14em;color:var(--claro);white-space:nowrap;margin-bottom:22px}
+@media(min-width:900px){.hero{position:relative}.hero::after{content:'';position:absolute;right:var(--x);top:150px;width:360px;aspect-ratio:64/60;background:url(img/pre-20261227-logo-resider.png) center/contain no-repeat;opacity:.07}}
+@media(max-width:700px){
+:root{--x:24px}
+.top{letter-spacing:.2em}nav{width:100%;gap:18px;letter-spacing:.16em}
+.hero{padding-top:44px;padding-bottom:52px}.logo{margin-bottom:40px}
+.lista{flex-direction:column;align-items:stretch}.lista input{flex:none}
+.passos{grid-template-columns:1fr;gap:28px}
+.bloco{padding-top:52px;padding-bottom:52px}
+.claro .bloco+.bloco{margin:0 24px;width:auto;padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -170,8 +100,8 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
   <div class="hero">
   <div class="texto">
   <img class="logo" src="img/pre-20261227-logo-resider.png" alt="Resider Company" width="64" height="60">
-  <div class="kicker">Drop 01 · Pré-lançamento</div>
-  <h1>1°<br><em>drop.</em></h1>
+  <div class="kicker">Pré-lançamento</div>
+  <h1>1º<br><em>Drop</em></h1>
   <p class="tres">3 peças, 3 histórias.</p>
   <p class="lead">Camisetas autorais. Lançamento em <strong>15 de março de 2027</strong>.</p>
   <div class="contagem" aria-label="Contagem regressiva para 15 de março de 2027">
@@ -181,34 +111,36 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
     <div><b data-segundos>--</b><span>Seg</span></div>
   </div>
   <p class="data-drop">15 de março de 2027 · Drop 01</p>
-  <p class="limitado">Tiragem limitada. Quando uma peça esgotar, não há reposição garantida neste drop — quem está na lista entra primeiro.</p>
+  <p class="limitado">Tiragem limitada. Quando uma peça esgotar, não há reposição garantida neste drop. Quem está na lista entra primeiro.</p>
   <form class="lista" data-lista>
     <input type="email" name="email" required placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email">
-    <button type="submit">Entrar na lista ↗</button>
+    <button type="submit">Entrar na lista</button>
   </form>
   <p class="msg" data-msg role="status" aria-live="polite"></p>
-  <p class="canal" data-canal hidden>Entra também no canal do WhatsApp da Resider: bastidores, contagem regressiva e o aviso do lançamento, sem spam.<br><a href="https://whatsapp.com/channel/0029Vb9VPlWC1Fu83kl9003y" target="_blank" rel="noopener">Entrar no canal do WhatsApp ↗</a></p>
-  <p class="note">Só o aviso de lançamento, sem spam. Pra sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
+  <p class="canal" data-canal hidden>Entra também no canal do WhatsApp da Resider: bastidores, contagem regressiva e o aviso do lançamento, sem spam.<br><a href="https://whatsapp.com/channel/0029Vb9VPlWC1Fu83kl9003y" target="_blank" rel="noopener">Entrar no canal do WhatsApp</a></p>
+  <p class="note">Só o aviso de lançamento, sem spam. Para sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
   </div>
   </div>
-<div class="faixa" aria-hidden="true"><div><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i><span>Camisetas autorais</span><i>✦</i><span>1° drop</span><i>✦</i><span>15.03.2027</span><i>✦</i></div></div>
-<section class="bloco" id="pecas"><div class="kicker">Drop 01</div><h2>3 peças, 3 histórias</h2><div class="grade">
-<article class="peca"><h3>1936</h3><span class="selo">Em breve</span></article>
-<article class="peca"><h3>Casbah</h3><span class="selo">Em breve</span></article>
-<article class="peca"><h3>Copista</h3><span class="selo">Em breve</span></article>
-</div></section>
-<section class="bloco" id="como"><div class="kicker">Passo a passo</div><h2>Como vai funcionar</h2><div class="grade">
-<article><span class="num">01</span><h3>Entre na lista</h3><p>Deixe seu e-mail no topo desta página.</p></article>
-<article><span class="num">02</span><h3>Receba o aviso</h3><p>Em 15 de março, quem está na lista recebe o aviso primeiro, antes da abertura geral.</p></article>
-<article><span class="num">03</span><h3>Garanta a sua</h3><p>Tiragem limitada, sem reposição garantida. Pague com Pix, cartão de crédito ou boleto. Envio para todo o Brasil.</p></article>
-</div></section>
-<section class="bloco" id="duvidas"><div class="kicker">Antes do lançamento</div><h2>Dúvidas</h2>
+<section class="bloco" id="pecas"><div class="kicker">Drop 01</div><h2>As peças</h2><ol class="indice">
+<li><span class="num">01</span><h3>1936</h3><span class="selo">Em breve</span></li>
+<li><span class="num">02</span><h3>Casbah</h3><span class="selo">Em breve</span></li>
+<li><span class="num">03</span><h3>Copista</h3><span class="selo">Em breve</span></li>
+</ol></section>
+<div class="claro">
+<section class="bloco" id="como"><h2>Como vai funcionar</h2><ol class="passos">
+<li><span class="num">01</span><h3>Entre na lista</h3><p>Deixe seu e-mail no topo desta página.</p></li>
+<li><span class="num">02</span><h3>Receba o aviso</h3><p>Em 15 de março, quem está na lista recebe o aviso primeiro, antes da abertura geral.</p></li>
+<li><span class="num">03</span><h3>Garanta a sua</h3><p>Tiragem limitada, sem reposição garantida. Pague com Pix, cartão de crédito ou boleto. Envio para todo o Brasil.</p></li>
+</ol></section>
+<section class="bloco" id="duvidas"><h2>Dúvidas</h2>
 <details><summary>Quando o Drop 01 sai?</summary><p>O Drop 01 abre em 15 de março de 2027. Quem está na lista recebe o aviso primeiro.</p></details>
-<details><summary>Quais peças vêm no 1° drop?</summary><p>1936, Casbah e Copista.</p></details>
+<details><summary>Quais peças vêm no 1º drop?</summary><p>1936, Casbah e Copista.</p></details>
 <details><summary>Como saio da lista?</summary><p>É só pedir pelo e-mail resider.studios@gmail.com.</p></details>
 </section>
+</div>
 </main>
 <footer>
+  <div class="assina" aria-hidden="true">RESIDER</div>
   <span>© 2026 Resider Company · Porto União/SC</span>
   <span><a href="https://www.instagram.com/residercompany/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@residercompany" target="_blank" rel="noopener">TikTok</a><a href="mailto:resider.studios@gmail.com">E-mail</a></span>
 </footer>
@@ -260,7 +192,7 @@ document.querySelectorAll('form[data-lista]').forEach(function(form){
     }).catch(function(){
       msg.textContent='Não deu pra cadastrar agora. Tenta de novo em instantes ou manda e-mail pra resider.studios@gmail.com.';
       msg.className='msg erro';if(canal)canal.hidden=true;
-    }).finally(function(){btn.disabled=false;btn.textContent='Entrar na lista ↗';});
+    }).finally(function(){btn.disabled=false;btn.textContent='Entrar na lista';});
   });
 });
 </script>
