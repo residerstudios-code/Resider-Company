@@ -12,7 +12,7 @@ const dec = c => ((c || 0) / 100).toFixed(2).replace('.', ',');
 const NAMES = {aguardando_pagamento:'Aguardando pagamento', pago:'Pago', enviado:'Enviado', entregue:'Entregue', cancelado:'Cancelado', aberto:'Aberto', aprovado:'Aprovado', recusado:'Recusado', concluido:'Concluído'};
 const tag = s => `<span class="tag ${esc(s)}">${esc(NAMES[s] || s)}</span>`;
 const PAID = ['pago','enviado','entregue'];
-let ses = null, timer;
+let ses = null, timer, launchList = [];
 try { ses = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
 
 function say(t) { $('#msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => $('#msg').textContent = '', 5000); }
@@ -133,6 +133,14 @@ const VIEWS = {
   },
   Pedidos: async () => card('Todos os pedidos', orderTable(await orders())),
   Clientes: async () => card('Clientes', table(['Nome','E-mail','Telefone','Cidade','Desde','Pedidos','Pago'], (await call('/rest/v1/rpc/admin_customers', {method:'POST', body:{}})).map(c => [esc(c.name || '—'), esc(c.email), esc(c.phone), esc([c.city, c.state].filter(Boolean).join('/')), day(c.created_at), c.orders, money(c.paid_cents)]))),
+  'Lista de lançamento': async () => {
+    launchList = await list('newsletter?select=email,created_at&order=created_at.desc&limit=10000');
+    const when = d => d ? new Date(d).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}) : '—';
+    return kpis([['E-mails cadastrados', launchList.length]])
+      + card('Lista de lançamento', '<p class="mut">E-mails deixados na tela de pré-lançamento, do mais recente para o mais antigo. Só o admin vê esta lista.</p>'
+        + `<div class="row"><button type="button" id="copyLaunch" ${launchList.length ? '' : 'disabled'}>Copiar todos</button><button type="button" class="sec" id="csvLaunch" ${launchList.length ? '' : 'disabled'}>Baixar CSV</button></div>`
+        + table(['E-mail','Cadastro'], launchList.map(r => [esc(r.email), esc(when(r.created_at))]), 'Ninguém entrou na lista ainda.'));
+  },
   Produtos: async () => {
     const ps = await list('products?select=id,name,description,price_cents,sort_order,active&order=sort_order');
     const form = (p, isNew) => `<form class="card" data-product="${isNew ? '' : esc(p.id)}"><h2>${isNew ? 'Adicionar produto' : esc(p.name)}</h2>${isNew ? '<label>Código (letras minúsculas, sem espaço)<input name="id" pattern="[a-z0-9\\-]{2,40}" required></label>' : ''}<label>Nome<input name="name" maxlength="80" value="${esc(p.name)}" required></label><label>Descrição<textarea name="description" maxlength="600" rows="3">${esc(p.description)}</textarea></label><div class="row"><label>Preço (R$)<input name="price" inputmode="decimal" value="${isNew ? '' : dec(p.price_cents)}" required></label><label>Ordem<input name="sort_order" type="number" value="${p.sort_order || 0}"></label><label>Ativo<input name="active" type="checkbox" ${p.active ? 'checked' : ''}></label></div><button>Salvar</button></form>`;
@@ -275,6 +283,30 @@ async function show(name) {
 function wire() {
   document.querySelectorAll('.chart i').forEach(i => i.style.height = i.dataset.h + '%');
   if ($('#out2')) $('#out2').onclick = logout;
+  const copyLaunch = $('#copyLaunch');
+  if (copyLaunch) copyLaunch.addEventListener('click', () => busy(copyLaunch, async () => {
+    const text = launchList.map(r => r.email).join('\n');
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove();
+      if (!ok) throw new Error('Não deu para copiar automaticamente.');
+    }
+    say(launchList.length + (launchList.length === 1 ? ' e-mail copiado.' : ' e-mails copiados.'));
+  }));
+  const csvLaunch = $('#csvLaunch');
+  if (csvLaunch) csvLaunch.addEventListener('click', () => {
+    const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = '\ufeffemail;cadastro\n' + launchList.map(r => [cell(r.email), cell(r.created_at || '')].join(';')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'lista-lancamento-resider.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say('CSV baixado com ' + launchList.length + (launchList.length === 1 ? ' e-mail.' : ' e-mails.'));
+  });
   wireFrete();
   document.querySelectorAll('form[data-product]').forEach(el => onSubmit(el, async f => {
     const price_cents = cents(f.price);
