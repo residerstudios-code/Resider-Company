@@ -66,25 +66,43 @@ afterLogin = function () {
   d.addEventListener('keydown', e => e.stopPropagation());              // Esc fecha só a pergunta
 })();
 
-/* Excluir a conta: pergunta antes; a exclusão é pedida por e-mail à loja (LGPD),
-   porque apagar a conta no servidor exige confirmação da loja. */
+/* Excluir a conta de verdade: confirmação forte (digitar EXCLUIR) e chamada
+   à Edge Function delete-account, que identifica o usuário só pelo JWT,
+   bloqueia o admin, anonimiza pedidos retidos por lei e apaga o resto.
+   O e-mail continua como canal alternativo (LGPD). */
 (() => {
   const btn = document.getElementById('acDel');
   if (!btn) return;
   const d = document.createElement('dialog');
   d.className = 'sair';
   d.setAttribute('aria-labelledby', 'delTit');
-  d.innerHTML = '<div class="sair-card"><h2 id="delTit">Excluir minha conta?</h2><p>Seu cadastro e seus dados da conta serão apagados. Pedidos já feitos seguem guardados só pelo tempo exigido por lei. Esta ação não pode ser desfeita.</p><div class="sair-bts"><button type="button" class="nao" autofocus>Voltar</button><button type="button" class="sim">Excluir minha conta</button></div></div>';
+  d.innerHTML = '<div class="sair-card"><h2 id="delTit">Excluir minha conta?</h2>'
+    + '<p>Seu cadastro e seus dados da conta serão apagados. Pedidos já feitos seguem guardados de forma anonimizada, só pelo tempo exigido por lei. Esta ação não pode ser desfeita.</p>'
+    + '<p>Para confirmar, digite <b>EXCLUIR</b> abaixo:</p>'
+    + '<input id="delConf" type="text" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(16,34,70,.25);border-radius:12px;font:inherit;margin:6px 0 12px">'
+    + '<p class="aerr" id="delErr" role="alert"></p>'
+    + '<div class="sair-bts"><button type="button" class="nao" autofocus>Voltar</button><button type="button" class="sim" disabled>Excluir minha conta</button></div>'
+    + '<p style="font-size:12px;margin-top:12px">Prefere pedir por e-mail? <a href="mailto:resider.studios@gmail.com?subject=Excluir%20minha%20conta%20%E2%80%94%20LGPD">resider.studios@gmail.com</a></p></div>';
   document.body.append(d);
   const fecha = () => { d.classList.remove('on'); if (d.open) d.close(); };
-  btn.onclick = () => { d.showModal(); d.classList.add('on'); };
+  const inp = d.querySelector('#delConf'), sim = d.querySelector('.sim'), err = d.querySelector('#delErr');
+  btn.onclick = () => { inp.value = ''; sim.disabled = true; err.textContent = ''; d.showModal(); d.classList.add('on'); };
+  inp.oninput = () => { sim.disabled = inp.value.trim() !== 'EXCLUIR'; };
   d.querySelector('.nao').onclick = fecha;
-  d.querySelector('.sim').onclick = () => {
-    fecha();
-    const assunto = encodeURIComponent('Excluir minha conta — LGPD');
-    const corpo = encodeURIComponent('Olá, quero excluir minha conta da Resider Company.\n\nE-mail da conta: ' + (typeof authUser !== 'undefined' ? authUser : '') + '\n\nEntendo que pedidos já feitos seguem guardados só pelo tempo exigido por lei.');
-    location.href = 'mailto:resider.studios@gmail.com?subject=' + assunto + '&body=' + corpo;
-    toast('Abrimos seu e-mail com o pedido de exclusão pronto para enviar.');
+  sim.onclick = async () => {
+    sim.disabled = true; err.textContent = 'Excluindo…';
+    try {
+      await api('/functions/v1/delete-account', { method: 'POST', body: { confirmacao: 'EXCLUIR' }, token: await token() });
+      fecha(); setSess(null); closeAuth();
+      toast('Conta excluída. Obrigado por ter feito parte da Resider.');
+    } catch (x) {
+      sim.disabled = false;
+      err.textContent = x.status === 409
+        ? 'Você tem um pedido em andamento. Finalize ou cancele o pedido antes de excluir a conta, ou peça pelo e-mail.'
+        : x.status === 403
+          ? 'Esta conta não pode ser excluída por aqui. Fale com a loja pelo e-mail.'
+          : 'Não foi possível excluir agora. Tente de novo ou peça pelo e-mail.';
+    }
   };
   d.addEventListener('close', () => d.classList.remove('on'));
   d.addEventListener('click', e => { if (e.target === d) fecha(); });

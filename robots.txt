@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /c/
+Disallow: /entrar
 Disallow: /senha.txt
 Disallow: /backup/
 Disallow: /arquivos-internos/
