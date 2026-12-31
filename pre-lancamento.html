@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-MPkdVVdepS1kE2JSYVgbirfbLZFcw3Q3Oc2de6XXnno='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-NG+VT3aRrXDpX85lV3mrAWaY4KahbVS84MUoqLoSY0k='; connect-src https://mxnrxgrlrhofllesgxzm.supabase.co; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
 <title>RESIDER COMPANY — Drop 01 · 15 de março</title>
 <meta name="description" content="Resider Company: camisetas autorais. O 1° drop chega em 15 de março de 2027. Entre na lista.">
 <meta property="og:title" content="RESIDER COMPANY — Drop 01 · 15 de março">
@@ -157,6 +157,10 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
 .hero{grid-template-columns:1fr}
 .tres{font-size:clamp(22px,3vw,32px);font-style:italic;color:var(--sand);margin:0 0 16px}
 .grade .peca{justify-content:center;min-height:180px}
+/* convite pro canal do WhatsApp, só depois do cadastro do e-mail */
+.canal{margin-top:18px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.6}
+.canal a{display:inline-block;margin-top:10px;padding:14px 24px;border-radius:999px;background:var(--sand);color:var(--tinta);font:700 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.canal a:hover{background:#e9edf2}
 </style>
 </head>
 <body>
@@ -183,6 +187,7 @@ form.lista button{background:var(--sand);color:var(--tinta)}form.lista button:ho
     <button type="submit">Entrar na lista ↗</button>
   </form>
   <p class="msg" data-msg role="status" aria-live="polite"></p>
+  <p class="canal" data-canal hidden>Entra também no canal do WhatsApp da Resider: bastidores, contagem regressiva e o aviso do lançamento, sem spam.<br><a href="https://whatsapp.com/channel/0029Vb9VPlWC1Fu83kl9003y" target="_blank" rel="noopener">Entrar no canal do WhatsApp ↗</a></p>
   <p class="note">Só o aviso de lançamento, sem spam. Pra sair da lista, é só pedir pelo e-mail <a href="mailto:resider.studios@gmail.com">resider.studios@gmail.com</a>.</p>
   </div>
   </div>
@@ -237,9 +242,10 @@ document.querySelectorAll('form[data-lista]').forEach(function(form){
     var input=form.querySelector('input[name=email]');
     var btn=form.querySelector('button');
     var msg=form.parentElement.querySelector('[data-msg]');
+    var canal=form.parentElement.querySelector('[data-canal]');
     var email=(input.value||'').trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){
-      msg.textContent='Confere o e-mail e tenta de novo.';msg.className='msg erro';return;
+      msg.textContent='Confere o e-mail e tenta de novo.';msg.className='msg erro';if(canal)canal.hidden=true;return;
     }
     btn.disabled=true;btn.textContent='Entrando…';
     fetch(SB_URL+'/rest/v1/newsletter',{
@@ -249,11 +255,11 @@ document.querySelectorAll('form[data-lista]').forEach(function(form){
     }).then(function(r){
       if(r.status===201||r.status===409){
         msg.textContent='Pronto! Você entrou na lista do Drop 01. Te avisamos primeiro.';
-        msg.className='msg ok';form.reset();
+        msg.className='msg ok';form.reset();if(canal)canal.hidden=false;
       }else{throw new Error(r.status);}
     }).catch(function(){
       msg.textContent='Não deu pra cadastrar agora. Tenta de novo em instantes ou manda e-mail pra resider.studios@gmail.com.';
-      msg.className='msg erro';
+      msg.className='msg erro';if(canal)canal.hidden=true;
     }).finally(function(){btn.disabled=false;btn.textContent='Entrar na lista ↗';});
   });
 });
