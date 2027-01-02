@@ -157,12 +157,6 @@ html body .hero:not(.detail) .hcount::after{content:attr(data-preco);justify-con
 html body #banner .rb-txt h2{white-space:nowrap;font-size:clamp(17px,5.4vw,30px)!important;letter-spacing:.3em;margin-right:-.3em;text-align:center}
 html body #banner .rb-txt .rb-direitos{margin:10px 0 0;text-align:center;font:300 10px/1.6 var(--brand);letter-spacing:.14em;text-transform:uppercase;color:#6d6d76}
 @media (min-width:861px){html body #banner .rb-in .rb-txt{display:block!important;position:static;transform:none;margin:0 0 16px}html body #banner .rb-in .rb-txt h2{display:none}}
-#banner .rb-face.front .rb-det{position:absolute;inset:12px;z-index:3;pointer-events:none;border:1px solid rgba(255,255,255,.22);border-radius:16px;font:300 9px/1 var(--brand);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-#banner .rb-det span{position:absolute;white-space:nowrap}
-#banner .rb-det .e,#banner .rb-det .d{top:50%;writing-mode:vertical-rl}
-#banner .rb-det .e{left:10px;transform:translateY(-50%) rotate(180deg)}
-#banner .rb-det .d{right:10px;transform:translateY(-50%)}
-#banner .rb-det .p{left:50%;bottom:16px;transform:translateX(-50%)}
 html body #banner .rb-in .rb-txt{width:100%!important;max-width:none!important;text-align:center!important}
 html body #banner .rb-txt h2{font-size:clamp(16px,4.9vw,30px)!important;letter-spacing:.24em!important;margin-right:-.24em!important}
 html body #banner .rb-txt .rb-direitos{font-size:9px}
@@ -177,3 +171,4 @@ background:radial-gradient(ellipse 50% 34% at 50% 34%,rgba(16,34,70,.22),transpa
 box-shadow:0 1px 0 #fff inset,0 calc(var(--w)*.035) 0 -1px #dcdce1,0 calc(var(--w)*.07) calc(var(--w)*.06) rgba(16,34,70,.16);border:1px solid #e4e4e9}
 @media (max-width:760px){html body .hero:not(.detail) #stage::after{top:calc(45% - 6vw + var(--w)*.47)}}
 @media (min-width:761px){html body .hero{--w:36vw}html body .hero:not(.detail) #stage{translate:0 -20px}html body .hero:not(.detail) .hcount{top:auto!important;bottom:12px!important}}
+html body #banner .rb-txt h2{font-size:13px!important;letter-spacing:.34em!important;margin-right:-.34em!important}
