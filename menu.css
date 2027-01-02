@@ -152,3 +152,21 @@ html body .hero:not(.detail) .hcount b,html body .hero:not(.detail) .hcount::aft
 html body .hero:not(.detail) .hcount b::after{content:"";flex:1;height:1px;background:rgba(16,34,70,.16);order:2}
 html body .hero:not(.detail) .hcount b::before{content:'/ ' attr(data-total);order:1;margin-left:-6px}
 html body .hero:not(.detail) .hcount::after{content:attr(data-preco);justify-content:flex-end;height:14px;background:linear-gradient(rgba(16,34,70,.16),rgba(16,34,70,.16)) left center/calc(100% - 11ch) 1px no-repeat}
+
+/* banner: nome em uma linha, direitos embaixo e detalhes finos dentro da foto */
+html body #banner .rb-txt h2{white-space:nowrap;font-size:clamp(17px,5.4vw,30px)!important;letter-spacing:.3em;margin-right:-.3em;text-align:center}
+html body #banner .rb-txt .rb-direitos{margin:10px 0 0;text-align:center;font:300 10px/1.6 var(--brand);letter-spacing:.14em;text-transform:uppercase;color:#6d6d76}
+@media (min-width:861px){html body #banner .rb-in .rb-txt{display:block!important;position:static;transform:none;margin:0 0 16px}html body #banner .rb-in .rb-txt h2{display:none}}
+#banner .rb-face.front .rb-det{position:absolute;inset:12px;z-index:3;pointer-events:none;border:1px solid rgba(255,255,255,.22);border-radius:16px;font:300 9px/1 var(--brand);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+#banner .rb-det span{position:absolute;white-space:nowrap}
+#banner .rb-det .e,#banner .rb-det .d{top:50%;writing-mode:vertical-rl}
+#banner .rb-det .e{left:10px;transform:translateY(-50%) rotate(180deg)}
+#banner .rb-det .d{right:10px;transform:translateY(-50%)}
+#banner .rb-det .p{left:50%;bottom:16px;transform:translateX(-50%)}
+html body #banner .rb-in .rb-txt{width:100%!important;max-width:none!important;text-align:center!important}
+html body #banner .rb-txt h2{font-size:clamp(16px,4.9vw,30px)!important;letter-spacing:.24em!important;margin-right:-.24em!important}
+html body #banner .rb-txt .rb-direitos{font-size:9px}
+@media (min-width:861px){html body #banner .rb-in .rb-txt{margin-top:18px!important}html body #banner .rb-txt .rb-direitos{font-size:11px}}
+footer .copy{flex-wrap:wrap}footer .copy span{min-width:0;max-width:100%}
+@media (max-width:760px){footer .copy span{letter-spacing:.06em!important;padding-right:64px}}
+html body #banner .rb-txt p.rb-direitos{width:100%!important;max-width:none!important;margin:10px auto 0!important;text-align:center!important}
