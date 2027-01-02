@@ -1004,10 +1004,10 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
 </dialog>
 
 <main id="top">
-  <section class="abre" id="abertura" aria-label="Primeiro drop Resider">
+  <section class="abre" id="abertura" aria-label="1° drop Resider Company">
     <a href="#novidades" class="abre-link">
       <picture><source media="(max-width:760px)" srcset="img/abertura-cel-v11.webp"><img src="img/abertura-pc-v11.webp" alt="Fundo azul marinho com facho de luz" draggable="false" decoding="async"></picture>
-      <span class="abre-txt"><b>Primeiro Drop<br>Resider Company</b></span>
+      <span class="abre-txt"><b>1° Drop<br>Resider Company</b></span>
     </a>
   </section>
   <!-- ARARA -->
@@ -1055,6 +1055,7 @@ html .rb-card{position:absolute;inset:0;height:auto!important;width:auto!importa
     <div class="rb-in">
       <div class="rb-txt">
         <h2>Resider<br>Company</h2>
+        <p class="rb-manifesto">Cada peça carrega uma história que aconteceu de verdade.</p>
       </div>
       <div class="rb-3d"><div class="rb-card" id="rbCard"><div class="rb-face front">
         <picture><source media="(min-width:861px)" srcset="img/modelos-resider-v35-wide.webp"><img src="img/modelos-resider-v40-celular.webp" alt="Modelos usando camisetas Resider Company" draggable="false" decoding="async" loading="lazy"></picture>
@@ -2732,9 +2733,20 @@ html body section.hero#hero.detail::before{opacity:.08!important}
 html body section.hero#hero::after{content:none!important}
 
 @media(max-width:760px){html body section.hero#hero::before{top:250px!important}}
-/* nome da peca acima do carrossel: miudo e bem separado */
-html body .hero .hcount span{font-size:clamp(9px,.8vw,11px)!important;letter-spacing:.85em!important;margin-right:-.85em!important}
-@media(min-width:761px){html body .hero:not(.detail) .hcount{top:76px!important}}
+/* nome da peca ABAIXO do carrossel, maior, cinza/fino/separado, surgindo aos poucos (animacao hNameIn mantida) */
+html body .hero:not(.detail) .hcount{top:auto!important;bottom:clamp(30px,5vh,54px)!important;left:50%!important;transform:translateX(-50%)!important}
+html body .hero .hcount span{font-size:clamp(16px,1.7vw,23px)!important;letter-spacing:.5em!important;margin-right:-.5em!important;color:#8a8a92!important;font-weight:300!important}
+@media(max-width:760px){html body .hero:not(.detail) .hcount{bottom:34px!important}html body .hero .hcount span{font-size:16px!important;letter-spacing:.42em!important;margin-right:-.42em!important}}
+/* sem indicador "Rolar" */
+html body .hero .scrollhint{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* banner inicial/carrossel sem estrelas: simbolo de fundo na proporcao real do SVG (6787x740, era 6787/1184 e achatava as letras), centrado atras das pecas nos dois tamanhos */
+html body section.hero#hero::before{aspect-ratio:6787/740!important;top:52%!important;width:min(94%,1500px)!important;opacity:.12!important}
+@media(max-width:760px){html body section.hero#hero::before{top:46%!important;width:118%!important;max-width:none!important}}
+/* texto do banner inicial: legivel sobre o facho, fino e separado */
+html body .abre-txt b{text-shadow:0 1px 14px rgba(2,8,23,.65)}
+/* manifesto no 2o banner */
+html body .rb-txt .rb-manifesto{margin:14px auto 0;max-width:34ch;font-family:var(--brand);font-weight:300;font-size:clamp(12px,1.25vw,15px);line-height:1.7;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);opacity:.75;text-wrap:balance}
+@media(max-width:860px){html body .rb-txt .rb-manifesto{text-align:center}}
 /* banner: escrita Resider Company bem pequenininha e bem separada, em todos os dispositivos */
 html body .abre-txt b{font-size:clamp(8px,.8vw,10px)!important;letter-spacing:.55em!important;line-height:2!important;font-weight:300!important}
 html body .rb-in .rb-txt{display:block!important}
