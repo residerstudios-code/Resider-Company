@@ -170,3 +170,10 @@ html body #banner .rb-txt .rb-direitos{font-size:9px}
 footer .copy{flex-wrap:wrap}footer .copy span{min-width:0;max-width:100%}
 @media (max-width:760px){footer .copy span{letter-spacing:.06em!important;padding-right:64px}}
 html body #banner .rb-txt p.rb-direitos{width:100%!important;max-width:none!important;margin:10px auto 0!important;text-align:center!important}
+/* PEDESTAL: disco claro sob a camiseta da frente (vitrine) */
+html body .hero:not(.detail) .floor,html body .hero:not(.detail) .ct.front .sh{display:none!important}
+html body .hero:not(.detail) #stage::after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;transform:translateX(-50%);width:calc(var(--w)*.86);height:calc(var(--w)*.17);top:calc(45% + var(--w)*.47);border-radius:50%;
+background:radial-gradient(ellipse 50% 34% at 50% 34%,rgba(16,34,70,.22),transparent 100%),linear-gradient(#fff,#f4f4f6) top/100% 100%;
+box-shadow:0 1px 0 #fff inset,0 calc(var(--w)*.035) 0 -1px #dcdce1,0 calc(var(--w)*.07) calc(var(--w)*.06) rgba(16,34,70,.16);border:1px solid #e4e4e9}
+@media (max-width:760px){html body .hero:not(.detail) #stage::after{top:calc(45% - 6vw + var(--w)*.47)}}
+@media (min-width:761px){html body .hero{--w:36vw}html body .hero:not(.detail) #stage{translate:0 -20px}html body .hero:not(.detail) .hcount{top:auto!important;bottom:12px!important}}
