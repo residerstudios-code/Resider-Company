@@ -8,7 +8,7 @@ const COOKIE_SALT_B64 = "rXLAvYFZ+r2+KbiS4wobVw==";
 const COOKIE = "resider_acesso";
 // html_handling auto-trailing-slash redireciona /privacidade.html -> /privacidade/
 // (e /pre-lancamento.html -> /pre-lancamento/); liberar tambem as formas limpas.
-const PUBLICO = /^\/(pre-lancamento(\.html|\/)?|privacidade(\.html|\/)?|paginas\.css|loja\.js|robots\.txt|sitemap\.xml|img\/pre-20261227-[^/]+)$/;
+const PUBLICO = /^\/(pre-lancamento(\.html|\/)?|privacidade(\.html|\/)?|paginas\.css|loja\.js|robots\.txt|sitemap\.xml|img\/(pre-20261227-[^/]+|icone-resider-marinho-v4-[^/]+|favicon-v4\.ico))$/;
 
 function b64bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
 function igual(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a[i]^b[i];return d===0;}
